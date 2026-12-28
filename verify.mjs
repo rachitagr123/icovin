@@ -26,8 +26,8 @@ for (const path of pages) {
     path + " missing a unique heading",
   );
   assert(
-    html.includes("noindex"),
-    path + " needs noindex during the design review",
+    path === "404.html" || !html.includes("noindex"),
+    path + " blocks search engines with noindex",
   );
   for (const [, ref] of html.matchAll(/ (?:href|src)="([^"]+)"/g)) {
     const url = new URL(ref, page);

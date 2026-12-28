@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://icovin.in/sitemap.xml

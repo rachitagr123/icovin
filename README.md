@@ -4,7 +4,7 @@
 
 - `assets/originals/` contains generated source artwork. The concept board, brief, original logo, reference screens and walkthrough live under `assets/design/`, `assets/references/` and `assets/video/`.
 - Edit web images in `assets/images/`. Run `node sync-images.mjs` to copy updates to `public/images/` before rebuilding. The script preserves extra files. Remove retired files from both folders.
-- Deploy only the contents of `out/`. Source artwork and private references stay outside that folder.
+- Deploy only the contents of `out/`. Source artwork and private references stay outside that folder. On Hostinger, upload the contents of `out/` into `public_html`, including the hidden `.htaccess` that serves the custom 404.
 
 ## Open the design
 
@@ -44,7 +44,7 @@ The opening, guide and labels share dark cherry surfaces. A narrowly lit foil, t
 
 ## Validation
 
-Run `node verify.mjs` from the project directory to check 15 exported pages, local links and files, headings, anchors and noindex directives. This check runs without a server or packages.
+Run `node verify.mjs` from the project directory to check 15 exported pages, local links and files, headings, anchors and the absence of noindex directives. This check runs without a server or packages.
 
 The optional [browser checks](checks/browser.cjs) use Playwright 1.66.1, its Chromium installation and axe-core 4.14.1. The separate [WebKit check](checks/webkit.cjs) uses Playwright WebKit. Set WEBKIT_PATH if the installed executable is outside its default location. These QA packages are separate from the app. With the preview running, set `NODE_PATH` to the directory containing the installed packages if they are external to this project. Match `PORT` to the preview server in the test shell.
 
@@ -62,4 +62,4 @@ The browser checks also cover the collection filters, search, direct ingredient 
 
 1. Obtain approved panels for all five products. Snooz and Visionz come from storefront mockups. Zing, Bloom and Halo are fictional. Replace their names and descriptions before sale. Confirm ingredients, serving basis, plant species and parts, %RDA, cautions, storage, audience, duration, usage, pack count, FSSAI category and licence. Check the regulatory questions in the source audit with an Indian specialist.
 2. Photograph sealed front, back and side panels with calibrated colour. Capture the real crimp and tear notch, a partly opened sachet, the film against a neutral surface and dry fingers holding it for scale. Shoot a short, side-lit macro clip of the film flexing. Confirm use directions before staging the sequence.
-3. Confirm the business identity and contact details. Have Privacy and Terms reviewed. Agree on consent, data handling and retention before connecting the form. Set SITE_URL for social links and review the noindex setting only once release is approved.
+3. Confirm the business identity and contact details. Have Privacy and Terms reviewed. Agree on consent, data handling and retention before connecting the form. Search indexing is enabled. Social links, the sitemap and robots.txt use https://icovin.in unless SITE_URL is set at build time.

@@ -13,6 +13,7 @@ import "./find.css";
 import { Find } from "./find";
 import { MenuButton } from "./menu";
 import { Motion } from "./motion";
+import { site } from "./site";
 import type { Metadata } from "next";
 
 const description =
@@ -21,14 +22,14 @@ export const metadata: Metadata = {
   icons: { icon: "/images/mark.svg" },
   title: { default: "Icovin — Oral thin films", template: "%s · Icovin" },
   description,
-  robots: { index: false, follow: false },
+  robots: { index: true, follow: true },
   openGraph: {
     title: "Icovin — Oral thin films",
     description,
     images: ["/images/social.jpg"],
     type: "website",
   },
-  metadataBase: new URL(process.env.SITE_URL || "http://127.0.0.1:4173"),
+  metadataBase: new URL(site),
   twitter: {
     card: "summary_large_image",
     description,
