@@ -1,0 +1,612 @@
+/* Full bleed photography lifts out of the same cherry ground as the
+   reading pages. The last stop is shared with the start of the footer. */
+.intro.narrative,
+.folio {
+  --ground: var(--wine);
+  --warm: #ecc4a9;
+  --rule: #eacdba42;
+  isolation: isolate;
+  background: var(--ground);
+  position: relative;
+}
+.intro.narrative {
+  padding: var(--nav) 0 0;
+  min-height: 90svh;
+  margin-top: calc(-1 * var(--nav));
+  align-items: stretch;
+}
+.narrative > .wrap {
+  display: flex;
+  align-items: center;
+  padding-block: clamp(58px, 11vh, 138px) clamp(88px, 16vh, 180px);
+}
+.narrativeWords {
+  width: 49%;
+  z-index: 1;
+}
+.intro.narrative h1 {
+  font-size: clamp(82px, 10.4vw, 184px);
+  line-height: 0.96;
+}
+.intro.format h1 {
+  max-width: 7.2ch;
+}
+.intro.narrative p {
+  margin: clamp(26px, 2vw, 36px) 0 clamp(32px, 2.7vw, 52px);
+  max-width: 33ch;
+  font-size: clamp(17px, 1.42vw, 25px);
+  color: #f6e6da;
+  line-height: 1.51;
+}
+.intro.narrative figure {
+  /* Keep both edges offscreen throughout the seven-degree scroll turn. */
+  --bleed: max(6svh, 58px);
+  margin: 0;
+  width: calc(min(64%, 1160px) + var(--bleed));
+  position: absolute;
+  right: calc(-1 * var(--bleed));
+  top: -2%;
+  bottom: 0;
+  min-height: 0;
+  z-index: -1;
+  mask-image:
+    linear-gradient(90deg, transparent, black 35%),
+    linear-gradient(transparent, black 22%, black 72%, transparent 98%);
+  mask-composite: intersect;
+}
+.intro.narrative figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 49%;
+}
+.intro.narrative.format figure {
+  mask-image:
+    linear-gradient(90deg, transparent, black 25%),
+    linear-gradient(transparent, black 22%, black 69%, transparent 98%);
+  mask-composite: intersect;
+}
+.intro.narrative small {
+  position: absolute;
+  bottom: 8%;
+  right: var(--edge);
+  font-size: 13px;
+  text-shadow: 0 2px 6px #120203;
+}
+.intro.narrative::after {
+  content: "";
+  position: absolute;
+  inset: 82% 0 0;
+  pointer-events: none;
+  background: linear-gradient(transparent, var(--ground));
+  z-index: -1;
+}
+.intro.narrative .btn:hover svg,
+.correspondence .btn:hover svg {
+  transform: translateY(18%);
+}
+.folio {
+  padding-block: calc(var(--nav) + clamp(52px, 7.8vw, 150px))
+    clamp(94px, 12vw, 220px);
+  margin-top: calc(-1 * var(--nav));
+  min-height: 88svh;
+}
+.folio > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 8vw;
+  align-items: start;
+}
+.folio h1 {
+  letter-spacing: -0.04em;
+  font-size: clamp(78px, 9vw, 162px);
+}
+.folio .folioLink {
+  color: var(--warm);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.62em;
+  font-size: clamp(15px, 1.1vw, 21px);
+  font-weight: 500;
+  margin-top: 1.6em;
+  padding-block: 0.2em;
+  border-bottom: 1px solid var(--rule);
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+.folio .folioLink:hover {
+  color: var(--paper);
+  border-color: currentColor;
+}
+.folioLink svg {
+  width: 1.12em;
+  height: 1.12em;
+}
+.folioLead {
+  position: sticky;
+  top: 11vh;
+}
+/* A letter cut from the film artwork anchors the compact FAQ. */
+.folio.questions::before,
+.folio.correspondence::before,
+.folio.policy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/images/satin.webp") left top / cover;
+  opacity: 0.54;
+  mask-image: radial-gradient(
+    ellipse 66% 68% at 0 25%,
+    black 15%,
+    transparent 98%
+  );
+}
+.folio.questions h1 {
+  font-size: clamp(74px, 8.8vw, 164px);
+  line-height: 1.08;
+  letter-spacing: -0.047em;
+}
+.questions h1 span {
+  display: inline-block;
+  font-style: italic;
+  padding-inline: 0.05em;
+  color: var(--warm);
+}
+@supports (background-clip: text) {
+  .questions h1 span {
+    background:
+      linear-gradient(#fad0a270, #ffc3849e),
+      url("/images/step2.webp") 37% 36% / 156% auto,
+      var(--warm);
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 0.006em #ffdbab;
+    transition: background-position 1.4s ease;
+  }
+  .questions:has(details[open]) h1 span {
+    background-position: 48% 63%;
+  }
+}
+@media (forced-colors: active) {
+  .questions h1 span {
+    color: CanvasText;
+    -webkit-text-stroke: 0;
+  }
+}
+.folio.questions summary {
+  padding-inline: 0.36em;
+  margin-inline: -0.36em;
+  padding-block: 0.85em;
+  gap: 0.8em;
+  font-size: clamp(27px, 2.55vw, 50px);
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  outline-offset: -3px;
+}
+.questions details:first-child {
+  border-top: 1px solid var(--rule);
+}
+.questions details > div {
+  padding-bottom: 1.7em;
+}
+.folio.questions details p {
+  margin: 0;
+  color: #f4e2d8;
+}
+.questions details[open] > div {
+  animation: liftAnswer 0.38s ease;
+}
+.questions .folioLink {
+  margin-top: 0.9em;
+}
+@keyframes liftAnswer {
+  from {
+    opacity: 0;
+    translate: 0 0.4em;
+  }
+}
+.policy .folioLead p {
+  color: var(--warm);
+}
+.policy .policyBody h2 {
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.policy .policyBody p {
+  opacity: 1;
+  line-height: 1.65;
+  color: #f3e4db;
+}
+.policy .policyBody section + section {
+  margin-top: 2.4em;
+  border-top: 1px solid var(--rule);
+  padding-top: 2.4em;
+}
+
+/* Enquiry stationery. A chosen strip brings its wrapper into the margin. */
+.folio.correspondence {
+  padding-top: calc(var(--nav) + clamp(55px, 6.2vw, 135px));
+}
+.folio.correspondence::before {
+  mask-image: radial-gradient(
+    ellipse 68% 64% at -7% 34%,
+    black 10%,
+    transparent 95%
+  );
+  opacity: 0.85;
+}
+.folio.correspondence h1 {
+  font-size: clamp(65px, 7.5vw, 147px);
+}
+.correspondence .letterHead > p {
+  max-width: 32ch;
+  font-size: clamp(17px, 1.4vw, 25px);
+  line-height: 1.52;
+}
+.letterArt > a:not(.folioLink) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 2.65vw, 54px);
+  width: fit-content;
+  margin-top: 2.4em;
+  padding-left: 0.6em;
+  animation: liftAnswer 0.45s ease;
+}
+.letterArt img {
+  width: clamp(98px, 10vw, 160px);
+  height: auto;
+  transform: rotate(-10deg);
+  filter: drop-shadow(0 14px 14px #18000547);
+  transition: transform 0.58s ease;
+}
+.letterArt a:is(:hover, :focus-visible) img {
+  transform: rotate(-3deg);
+}
+.letterArt span {
+  font: italic 400 clamp(34px, 3.4vw, 60px)/1.04 var(--serif);
+  letter-spacing: -0.015em;
+  color: var(--tone);
+}
+.letterArt svg {
+  display: inline;
+  vertical-align: baseline;
+}
+.letterArt small {
+  display: block;
+  font: normal 400 13px/1.45 var(--sans);
+  margin-top: 0.4em;
+  color: var(--paper);
+  letter-spacing: normal;
+}
+.correspondence #notice {
+  color: #f4d1bc;
+  padding-left: 1em;
+  border-left: 1px solid #eeaf80;
+  line-height: 1.5;
+}
+.correspondence label {
+  font-size: clamp(14px, 1vw, 18px);
+  color: #f1d9c8;
+  margin-block: 1.8em;
+}
+.correspondence :is(input, select, textarea) {
+  padding: 0.5em 0 0.7em;
+  font-size: clamp(18px, 1.42vw, 24px);
+  line-height: 1.4;
+  border-bottom-color: #dcc5bba1;
+  transition: border-color 0.28s;
+}
+.correspondence :is(input, textarea)::placeholder {
+  color: #c5a8a6;
+  opacity: 1;
+}
+.correspondence :is(input, select, textarea):focus {
+  border-bottom-color: var(--tone, var(--warm));
+}
+.correspondence .draft {
+  padding-block: 1.6em;
+  border-block: 1px solid var(--rule);
+  color: var(--paper);
+  scroll-margin-block: 3rem;
+}
+.correspondence .draft strong {
+  font: 400 clamp(32px, 3vw, 56px)/1.1 var(--serif);
+}
+.correspondence .draft span {
+  display: block;
+  color: var(--warm);
+}
+.correspondence .draft span:not(:empty) {
+  margin-top: 0.75em;
+}
+@media (max-width: 880px) {
+  .intro.narrative {
+    min-height: 0;
+    display: block;
+  }
+  .narrative > .wrap {
+    padding-block: clamp(52px, 7vw, 85px) 0;
+    display: block;
+    text-align: center;
+  }
+  .narrativeWords {
+    width: 100%;
+  }
+  .intro.narrative h1 {
+    font-size: clamp(62px, 15vw, 102px);
+    max-width: 100%;
+  }
+  .intro.narrative p {
+    font-size: clamp(16px, 2.5vw, 20px);
+    margin: 1.25em auto 1.7em;
+  }
+  .intro.narrative figure {
+    position: relative;
+    width: 112vw;
+    height: min(80vw, 51svh);
+    min-height: 220px;
+    left: 50%;
+    right: auto;
+    margin-left: -56vw;
+    margin-top: 0.2em;
+  }
+  .intro.narrative figure,
+  .intro.narrative.format figure {
+    mask-image: linear-gradient(
+      transparent,
+      black 24%,
+      black 62%,
+      transparent 94%
+    );
+  }
+  .intro.narrative small {
+    bottom: 4%;
+    font-size: 12px;
+  }
+  .folio > .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(44px, 8vw, 82px);
+  }
+  .folioLead {
+    position: relative;
+    top: auto;
+  }
+  .folio {
+    min-height: 0;
+    padding-top: calc(var(--nav) + clamp(45px, 8vw, 82px));
+  }
+  .folio.questions h1 {
+    font-size: clamp(62px, 15vw, 99px);
+  }
+  .folio.questions summary {
+    font-size: clamp(24px, 4.6vw, 34px);
+  }
+  .folio.correspondence > .wrap {
+    gap: 36px;
+  }
+  .folio.correspondence h1 {
+    font-size: clamp(59px, 14vw, 86px);
+  }
+  .letterArt > a:not(.folioLink) {
+    margin-top: 1.45em;
+  }
+  .letterArt img {
+    width: 58px;
+  }
+  .letterArt small {
+    font-size: 12px;
+  }
+  .letterArt {
+    min-height: 98px;
+  }
+  .letterHead .folioLink {
+    margin-top: 1.2em;
+  }
+}
+
+.emblems {
+  position: relative;
+  isolation: isolate;
+  background: var(--wine);
+  padding: clamp(3rem, 7vw, 130px) 0 clamp(5rem, 9vw, 180px);
+}
+.emblems::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 52% 55% at 70% 50%,
+    color-mix(in srgb, var(--base) 86%, var(--tone)),
+    var(--base) 33%,
+    transparent 92%
+  );
+}
+.emblems > .wrap {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  align-items: center;
+}
+.engravingWords h2 {
+  font-size: clamp(70px, 8.6vw, 166px);
+  line-height: 0.94;
+}
+.engravingWords h2 em {
+  display: block;
+  color: var(--tone);
+}
+.chooseArt {
+  display: flex;
+  gap: 1.75em;
+  margin-block: clamp(30px, 3.3vw, 68px) 1.3em;
+}
+.chooseArt button,
+.foilSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.64em 0;
+}
+.chooseArt button {
+  border-bottom: 1px solid transparent;
+}
+.chooseArt button[aria-pressed="true"] {
+  color: var(--tone);
+  border-color: currentColor;
+}
+.chooseArt svg {
+  width: 1.45em;
+}
+.studyText {
+  max-width: 35ch;
+}
+.studyText p {
+  min-height: 4.8em;
+  animation: up 0.55s;
+}
+.studyArt {
+  text-align: center;
+}
+.studyLens {
+  position: relative;
+  width: min(100%, 75svh);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  isolation: isolate;
+}
+.artSwitch {
+  animation: up 0.65s ease both;
+}
+.artSwitch,
+.engraving,
+.foilCrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.engraving {
+  color: #f4c387;
+  stroke-width: 1;
+  filter: drop-shadow(0 2px 5px #f7bb7536);
+}
+.engraving .revolution {
+  transform-origin: center;
+  animation: emblemDial 100s linear infinite;
+}
+.engraving .flecks {
+  filter: drop-shadow(0 0 7px #fcd88a);
+  animation: emblemLight 3.8s ease-in-out infinite alternate;
+}
+.inscription {
+  stroke-dasharray: 1200;
+  animation: sketch 1.7s ease both;
+}
+.foilCrop {
+  inset: 15%;
+  width: 70%;
+  height: 70%;
+  overflow: hidden;
+  border-radius: 50%;
+  clip-path: circle(0%);
+  transition: clip-path 0.83s cubic-bezier(0.3, 0.75, 0.2, 1);
+}
+.studyLens[data-foil="true"] .foilCrop {
+  clip-path: circle(51%);
+}
+.foilCrop img {
+  width: 191%;
+  max-width: none;
+  translate: -23.82% -45.6%;
+  scale: 1.16;
+  transition: scale 0.85s ease;
+}
+.foilCrop[data-design="visionz"] img {
+  translate: -23.82% -43.55%;
+}
+.studyLens[data-foil="true"] .foilCrop img {
+  scale: 1;
+}
+.foilSwitch {
+  font-size: 16px;
+  border-bottom: 1px solid var(--tone);
+  padding: 0.55em 0;
+}
+.studyArt small {
+  display: block;
+  font-size: 13px;
+  color: #dbc5b5;
+  margin-top: 1.25em;
+}
+@keyframes sketch {
+  from {
+    stroke-dashoffset: 1200;
+  }
+}
+@keyframes emblemLight {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes emblemDial {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (max-width: 800px) {
+  .emblems {
+    padding-top: 42px;
+  }
+  .emblems::before {
+    background: radial-gradient(
+      ellipse 80% 40% at 50% 65%,
+      color-mix(in srgb, var(--base) 86%, var(--tone)),
+      transparent
+    );
+  }
+  .emblems > .wrap {
+    grid-template-columns: 100%;
+    text-align: center;
+  }
+  .engravingWords h2 {
+    font-size: clamp(44px, 12.5vw, 85px);
+  }
+  .engravingWords h2 em {
+    display: inline;
+  }
+  .chooseArt {
+    justify-content: center;
+    margin-block: 1.1em;
+  }
+  .studyText {
+    margin: auto;
+  }
+  .studyText p {
+    min-height: 5em;
+  }
+  .studyText .compareShortcut {
+    margin-top: 0.45em;
+  }
+  .studyLens {
+    max-width: 455px;
+  }
+}
+@media (scripting: none) {
+  .chooseArt,
+  .foilSwitch {
+    display: none;
+  }
+  .studyText {
+    margin-top: 2em;
+  }
+}
+.folio .folioNote {
+  color: #e1c7bd;
+  font-size: clamp(14px, 1vw, 18px);
+}

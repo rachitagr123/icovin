@@ -1,0 +1,175 @@
+.masthead .findTrigger {
+  margin-left: auto;
+  margin-right: clamp(7px, 1.2vw, 20px);
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  transition: background 0.24s;
+}
+.findTrigger:hover,
+.findBar button:hover {
+  background: #ffedd820;
+}
+html:has(.finder[open]) {
+  overflow: hidden;
+}
+.finder {
+  background: none;
+  margin: clamp(14px, 9dvh, 90px) auto auto;
+  width: min(610px, 94%);
+  max-width: none;
+  color: var(--paper);
+  max-height: none;
+  overflow: visible;
+}
+.finder::backdrop {
+  background: #0d0206b8;
+  backdrop-filter: blur(15px);
+}
+.findSheet {
+  --inset: clamp(17px, 4vw, 32px);
+  background: linear-gradient(144deg, #41171b, #22080c 68%);
+  padding: 0 var(--inset) 18px;
+  border-radius: 18px;
+  box-shadow:
+    0 20px 120px #0c00088a,
+    inset 0 0 0 1px #f7d2bd42;
+  max-height: 79dvh;
+  display: flex;
+  flex-direction: column;
+  animation: up 0.36s;
+}
+.findBar,
+.findList a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.findBar {
+  padding: 18px 0;
+  border-bottom: 1px solid #ffecd649;
+}
+.findBar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  margin-right: -8px;
+}
+.findBar input {
+  flex: 1;
+  min-width: 0;
+  outline-offset: 2px;
+  font: 400 clamp(30px, 4vw, 41px)/1.2 var(--serif);
+  caret-color: var(--gold);
+}
+.findBar input:focus-visible {
+  outline: none;
+}
+.findBar:focus-within {
+  border-color: var(--gold);
+}
+.findBar input::placeholder {
+  color: #d8bba9;
+}
+.findSheet > p {
+  padding: 19px 0 9px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+}
+.findList {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.findList a {
+  padding: 14px 7px;
+  line-height: 1.24;
+  font-size: 18px;
+  outline-offset: -2px;
+  transition: background 0.25s;
+}
+.findList a + a {
+  border-top: 1px solid #fbe3d01e;
+}
+.findList a:is(:hover, :focus-visible) {
+  background: #f1c99b10;
+}
+.findList a > :first-child {
+  width: 34px;
+  object-fit: contain;
+  flex: none;
+  color: var(--gold);
+}
+.findList a > img {
+  rotate: -7deg;
+}
+.findList a > svg:last-child {
+  margin-left: auto;
+}
+.findList small {
+  display: block;
+  color: #dfbeb0;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.noResults {
+  font-size: 16px;
+  padding-block: 12px;
+}
+.noResults button {
+  margin-top: 16px;
+  border-bottom: 1px solid var(--gold);
+  padding-block: 6px;
+}
+.questions details {
+  scroll-margin-top: 12svh;
+}
+@media (max-width: 960px) and (min-width: 761px) and (aspect-ratio > 4/5) {
+  .masthead .desktop {
+    gap: 1.8vw !important;
+    left: 47%;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .masthead .findTrigger {
+    margin: 0 5px 0 0;
+  }
+  .findBar {
+    padding: 12px 0;
+    gap: 10px;
+  }
+  .findList a {
+    gap: 12px;
+    padding: 12px 4px;
+    font-size: 16px;
+  }
+  .finder {
+    margin-top: 12px;
+  }
+  .findSheet {
+    max-height: calc(100dvh - 24px);
+  }
+}
+@media (max-width: 370px) {
+  .masthead .wordmark {
+    width: 87px;
+  }
+  .masthead .mobile {
+    margin-left: 10px;
+  }
+  .masthead > .outlineBtn {
+    padding-inline: 0.85em;
+  }
+}
+@media (scripting: none) {
+  .masthead .findTrigger {
+    display: none;
+  }
+}

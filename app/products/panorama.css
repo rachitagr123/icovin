@@ -1,0 +1,284 @@
+.panorama {
+  padding-block: clamp(35px, 5svh, 85px) clamp(35px, 5svh, 86px);
+  background: var(--wine);
+}
+.panoramaHead,
+.panoramaNote {
+  width: min(91.7%, 1820px);
+  margin: auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+}
+.panoramaHead h1 {
+  font-size: clamp(64px, min(8vw, 11svh), 160px);
+  letter-spacing: -0.035em;
+}
+.panoramaHead em {
+  color: var(--gold);
+}
+.panoramaFilter {
+  display: flex;
+  gap: clamp(15px, 2.35vw, 44px);
+}
+.panoramaFilter button {
+  font-size: clamp(14px, 1.15vw, 21px);
+  padding: 0.9em 0;
+  color: #e6c9bf;
+  position: relative;
+}
+.panoramaFilter button:after {
+  content: "";
+  background: var(--gold);
+  position: absolute;
+  inset: auto 0 0.5em;
+  height: 1px;
+  transform: scaleX(0);
+  transition: transform 0.36s;
+}
+.panoramaFilter button:is(:hover, [aria-pressed="true"]) {
+  color: var(--paper);
+}
+.panoramaFilter button:is(:hover, [aria-pressed="true"]):after {
+  transform: scaleX(1);
+}
+.panoramaScenes {
+  height: clamp(455px, 57svh, 920px);
+  margin: clamp(30px, 4.5svh, 65px) auto 0;
+  display: flex;
+  border-block: 1px solid #ffd2a12e;
+  overflow: hidden;
+  isolation: isolate;
+}
+.sceneLink {
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  background-color: var(--base);
+  transition: flex-grow 0.86s cubic-bezier(0.2, 0.7, 0.2, 1);
+  outline-offset: -7px;
+}
+.sceneLink + .sceneLink {
+  border-left: 1px solid #ffedc535;
+}
+.sceneLight,
+.sceneLink::before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 82% 50%;
+}
+.sceneLight {
+  scale: 1.12;
+  transition: scale 1s ease;
+}
+.sceneLink::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(
+    #1002057a,
+    transparent 28%,
+    #17040636 52%,
+    color-mix(in srgb, var(--base) 89%, transparent) 84%,
+    var(--base)
+  );
+}
+.sceneNumber,
+.sceneLink > svg {
+  position: absolute;
+  color: #fff4e1;
+  top: 6%;
+  opacity: 0.87;
+}
+.sceneNumber {
+  font: italic 400 clamp(20px, 1.7vw, 36px)/1 var(--serif);
+  left: 2vw;
+}
+.sceneLink > svg {
+  right: 2vw;
+  width: clamp(20px, 1.7vw, 36px);
+  height: auto;
+  transition: translate 0.5s;
+}
+.scenePack {
+  min-height: 0;
+  flex: 1;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.scenePack img {
+  position: absolute;
+  width: min(64%, 26svh);
+  max-height: 77%;
+  height: auto;
+  object-fit: contain;
+  top: 55%;
+  left: 50%;
+  translate: -50% -50%;
+  rotate: var(--angle);
+  filter: drop-shadow(0 15px 12px #08010294);
+  transition:
+    rotate 0.85s cubic-bezier(0.22, 0.6, 0.22, 1),
+    scale 0.85s;
+  animation: foilIn 0.85s both;
+}
+.sceneName {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  padding: 14px 0 clamp(30px, 5svh, 88px);
+}
+.sceneName .seal {
+  color: var(--tone);
+  margin-bottom: 9px;
+  width: clamp(21px, 1.85vw, 42px);
+  height: auto;
+}
+.sceneName strong {
+  font: 400 clamp(48px, min(5vw, 7.4svh), 118px)/1.05 var(--serif);
+  letter-spacing: -0.035em;
+}
+.sceneName > span {
+  font-size: clamp(12px, 1.04vw, 18px);
+  color: var(--tone);
+  margin-top: 0.56em;
+}
+.sceneName small {
+  font-size: clamp(13px, 1vw, 17px);
+  margin-top: 0.7em;
+}
+.panoramaNote {
+  align-items: center;
+  padding-top: clamp(18px, 2.5svh, 40px);
+}
+.panoramaNote small {
+  color: #e1c6bb;
+}
+.panoramaNote .compareShortcut {
+  margin-top: 0;
+}
+@media (hover: hover) and (min-width: 901px) {
+  .sceneLink:is(:hover, :focus-visible) {
+    flex-grow: 1.47;
+  }
+  .sceneLink:is(:hover, :focus-visible) .sceneLight {
+    scale: 1;
+  }
+  .sceneLink:is(:hover, :focus-visible) .scenePack img {
+    rotate: 0deg;
+    scale: 1.06;
+  }
+  .sceneLink:is(:hover, :focus-visible) > svg {
+    translate: 4px -4px;
+  }
+}
+@media (max-width: 900px) {
+  .panorama {
+    padding-top: 28px;
+  }
+  .panoramaHead,
+  .panoramaNote {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 92%;
+  }
+  .panoramaHead h1 {
+    font-size: clamp(56px, 12.7vw, 92px);
+  }
+  .panoramaFilter {
+    gap: clamp(15px, 5vw, 35px);
+  }
+  .panoramaScenes {
+    display: block;
+    height: auto;
+    margin-top: 1.4em;
+  }
+  .sceneLink {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 14px var(--edge);
+    min-height: clamp(118px, 16svh, 210px);
+  }
+  .sceneLink + .sceneLink {
+    border-left: 0;
+    border-top: 1px solid #ffedc535;
+  }
+  .sceneLink::before {
+    background: linear-gradient(
+      90deg,
+      #10020526,
+      var(--base) 76%,
+      color-mix(in srgb, var(--base) 65%, transparent)
+    );
+  }
+  .sceneLight {
+    scale: 1;
+    object-position: 65% 61%;
+  }
+  .sceneNumber,
+  .sceneName .seal {
+    display: none;
+  }
+  .sceneLink > svg {
+    inset: auto;
+    position: relative;
+    margin-left: auto;
+    width: 22px;
+  }
+  .sceneName {
+    padding: 0 12px 0 0;
+    justify-items: start;
+  }
+  .sceneName strong {
+    font-size: clamp(41px, 8vw, 66px);
+  }
+  .sceneName > span {
+    font-size: clamp(12px, 2.5vw, 17px);
+    margin-top: 5px;
+  }
+  .scenePack {
+    align-self: stretch;
+    flex: 0 0 33%;
+  }
+  .scenePack img {
+    width: 78%;
+    max-height: 96%;
+    top: 50%;
+    left: 37%;
+  }
+  .panoramaScenes[data-count="2"] .sceneLink {
+    min-height: clamp(184px, 26svh, 310px);
+  }
+  .panoramaScenes[data-count="2"] .sceneName small {
+    max-width: 24ch;
+    line-height: 1.5;
+  }
+  .panoramaNote {
+    flex-direction: column-reverse;
+  }
+}
+@media (max-width: 360px) {
+  .panoramaFilter button {
+    font-size: 13px;
+  }
+}
+@media (scripting: none) {
+  .panoramaFilter {
+    display: none;
+  }
+}

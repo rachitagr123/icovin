@@ -1,0 +1,482 @@
+// Optional browser QA for the exported site. Start npm run preview first.
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const base = "http://127.0.0.1:" + (process.env.PORT || 4173);
+const output = path.resolve(__dirname, "../outputs/screenshots");
+const products = ["snooz", "visionz", "zing", "bloom", "halo"];
+const routes = [
+  "",
+  "products",
+  "compare",
+  ...products.map((p) => "products/" + p),
+  "how-strips-work",
+  "about",
+  "faq",
+  "privacy",
+  "terms",
+  "contact",
+  "unknown",
+];
+const errors = [];
+const go = (p, route) => p.goto(base + "/" + route + (route ? "/" : ""));
+async function scroll(p, selector, offset = 0) {
+  await p.locator(selector).evaluate((el, dy) => {
+    scrollTo({
+      top: el.getBoundingClientRect().top + scrollY - dy,
+      behavior: "instant",
+    });
+  }, offset);
+  await p.waitForTimeout(525); // Allow the scroll-linked easing to settle.
+}
+
+// Sample actual composited pixels across the join. The median ignores fine
+// filaments and individual motes, while catching a full-width change of theme.
+async function checkJoin(p, selector, width, height) {
+  await scroll(p, selector, height / 2);
+  const png = await p.screenshot({
+    path: path.join(
+      output,
+      "chapters",
+      selector.slice(1) + "-join-" + width + ".png",
+    ),
+  });
+  const delta = await p.evaluate(
+    async ({ bytes, selector }) => {
+      const image = new Image();
+      image.src = "data:image/png;base64," + bytes;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(image, 0, 0);
+      const y = Math.round(
+        document.querySelector(selector).getBoundingClientRect().top,
+      );
+      const row = (y) => ctx.getImageData(0, y, image.width, 1).data;
+      const a = row(y - 3),
+        b = row(y + 3),
+        diff = [];
+      for (let i = 0; i < a.length; i += 4)
+        diff.push(
+          Math.max(...[0, 1, 2].map((c) => Math.abs(a[i + c] - b[i + c]))),
+        );
+      diff.sort((a, b) => a - b);
+      return diff[Math.floor(diff.length / 2)];
+    },
+    { bytes: png.toString("base64"), selector },
+  );
+  console.log(width, selector, "median maximum RGB channel change", delta);
+  assert(delta <= 10, "Broad colour jump at " + selector + " on " + width);
+}
+
+async function home(p, width, height, reduced) {
+  const hero = p.locator(".slideTools button");
+  const name = p.locator(".current");
+  const pack = p.locator(".packLink");
+  const selection = async (slug) => {
+    for (const el of [name, pack])
+      assert.equal(await el.getAttribute("href"), "/products/" + slug + "/");
+  };
+  if (await p.locator(".mobile button").isVisible()) {
+    const button = p.locator(".mobile button");
+    await button.click();
+    assert(await p.locator(".mobile nav").isVisible());
+    await p.keyboard.press("Escape");
+    assert.equal(await p.locator(".mobile nav").count(), 0);
+    assert(await button.evaluate((el) => el.matches(":focus")));
+  }
+  assert.equal(await hero.count(), 5);
+  await hero.nth(1).click();
+  await selection("visionz");
+  await hero.nth(1).press("ArrowLeft");
+  assert(await hero.first().evaluate((el) => el.matches(":focus")));
+  await selection("snooz");
+  assert.equal(await p.locator(".productIndex a").count(), 5);
+  const atCollection = () =>
+    p.waitForFunction(
+      () =>
+        Math.abs(
+          document.querySelector(".collection").getBoundingClientRect().top,
+        ) < 2,
+    );
+  if (reduced) {
+    assert.equal(
+      await p.locator(".screen").evaluate((e) => getComputedStyle(e).position),
+      "relative",
+    );
+    assert(!(await p.locator(".unwrap").isVisible()));
+  } else {
+    await p.locator(".screen.webgl .foilReady").waitFor();
+    const unwrap = p.locator(".unwrap");
+    await unwrap.focus();
+    await p.evaluate(() =>
+      scrollTo({
+        top:
+          (document.querySelector(".opening").offsetHeight - innerHeight) *
+          0.16,
+        behavior: "instant",
+      }),
+    );
+    await p.waitForFunction(() => document.querySelector(".statement").inert);
+    assert(
+      !(await unwrap.evaluate((el) => {
+        el.focus({ preventScroll: true });
+        return el.matches(":focus");
+      })),
+    );
+    await scroll(p, ".opening");
+    await unwrap.press("Enter");
+    await p.waitForFunction(
+      () =>
+        Number(getComputedStyle(document.querySelector(".passage")).opacity) >
+        0.95,
+    );
+    await p.keyboard.press("Tab");
+    assert(await p.locator(".bypass").evaluate((el) => el.matches(":focus")));
+    await p.keyboard.press("Enter");
+    await atCollection();
+    await scroll(p, ".opening");
+  }
+  await p.locator(".shopLink").click();
+  await atCollection();
+  for (const slug of [...products.slice(1), products[0]]) {
+    await p.locator(".galleryNav button").last().click();
+    await selection(slug);
+  }
+  await name.press("ArrowRight");
+  assert(
+    await name.evaluate((e) => e.matches(":focus")),
+    "Focus lost on product switch",
+  );
+  await selection("visionz");
+  await name.press("ArrowLeft");
+  await p.locator(".galleryNav button").first().press("ArrowLeft");
+  await selection("halo");
+  await p.waitForTimeout(900);
+  const box = await p.locator(".spread").boundingBox();
+  const y = box.y + box.height / 2;
+  await p.mouse.move(width * 0.59, y);
+  await p.mouse.down();
+  await p.mouse.move(width * 0.25, y, { steps: 12 });
+  await p.mouse.up();
+  await selection("snooz");
+  await checkJoin(p, ".collection", width, height);
+  await checkJoin(p, ".ritual", width, height);
+  await scroll(p, ".ritual");
+  for (const stage of [1, 2, 0]) {
+    await p.locator('[data-stage="' + stage + '"]').click();
+    assert.equal(
+      await p.locator(".ritualScreen").getAttribute("data-step"),
+      String(stage),
+    );
+  }
+  await scroll(p, ".portraits");
+  const slider = p.locator(".portraitControl input");
+  await slider.press("End");
+  assert.equal(await slider.inputValue(), "76");
+  await slider.press("Home");
+  assert.equal(await slider.inputValue(), "24");
+  await p.locator(".labelIndex summary").first().press("Enter");
+  assert(
+    await p
+      .locator(".labelIndex details")
+      .first()
+      .evaluate((d) => d.open),
+  );
+  await scroll(p, ".collection");
+  await p.locator(".productIndex a").nth(1).click();
+  await p.waitForURL("**/products/visionz/");
+  assert.equal(
+    await p.locator(".invitation a").getAttribute("href"),
+    "/contact/?product=visionz",
+  );
+  await p.locator("header>.outlineBtn").click();
+  await p.waitForURL("**/contact/?product=visionz");
+  await p.waitForFunction(
+    () => document.querySelector("select")?.value === "Visionz",
+  );
+  await p.getByLabel("Your name").fill("Test");
+  await p.locator("textarea").fill("My enquiry");
+  await p.locator("form button[type=submit]").click();
+  assert.match(await p.locator(".draft").innerText(), /Visionz\s+My enquiry/);
+  await p.locator("textarea").fill("Changed");
+  assert.equal(await p.locator(".draft").count(), 0);
+}
+
+async function discovery(p) {
+  const open = p.getByRole("button", { name: "Search Icovin" });
+  const field = p.locator(".finder input");
+  await open.click();
+  await field.fill("xyzxyz");
+  assert.equal(await p.locator(".findList a").count(), 0);
+  await p.getByRole("button", { name: "Clear search" }).click();
+  assert(await field.evaluate((e) => e === document.activeElement));
+  await p.keyboard.press("Escape");
+  assert(await open.evaluate((e) => e === document.activeElement));
+  await p.keyboard.press("Control+k");
+  await field.fill("L theanine");
+  await field.press("Enter");
+  await p.waitForURL("**/products/snooz/?ingredient=l-theanine#inside");
+  await p.waitForFunction(
+    () => document.querySelector(".inside")?.dataset.layer === "1",
+  );
+  const layers = p.locator(".layerButton");
+  assert.equal(await layers.nth(1).getAttribute("aria-pressed"), "true");
+  await layers.nth(2).press("Enter");
+  assert.equal(await p.locator(".inside").getAttribute("data-layer"), "2");
+  await layers.nth(2).press("Enter");
+  assert.equal(await p.locator(".inside").getAttribute("data-layer"), "-1");
+  await p.keyboard.press("Control+k");
+  await field.fill("order");
+  await field.press("ArrowDown");
+  await p.keyboard.press("Enter");
+  await p.waitForURL("**/faq/#orders");
+  await p.waitForFunction(() => document.querySelector("#orders")?.open);
+  await p.keyboard.press("Control+k");
+  await field.fill("How do I compare");
+  await field.press("Enter");
+  await p.waitForFunction(() => document.querySelector("#ingredients")?.open);
+  await p.locator("#ingredients a").click();
+  await p.waitForURL("**/compare/#ingredients");
+  await p.waitForFunction(
+    () => document.querySelectorAll(".duet dt").length === 6,
+  );
+}
+
+async function visit(browser, width, height, reduced = false) {
+  const p = await browser.newPage({
+    viewport: { width, height },
+    reducedMotion: reduced ? "reduce" : "no-preference",
+  });
+  p.setDefaultTimeout(13000);
+  p.on("pageerror", (e) => errors.push(p.url() + " " + e.message));
+  p.on("console", (m) => {
+    if (m.type() === "error" && !m.text().includes("404"))
+      errors.push(p.url() + " " + m.text().slice(0, 220));
+  });
+  p.on("request", (r) => {
+    if (!r.url().startsWith(base + "/") || r.method() !== "GET")
+      errors.push("Unexpected " + r.url());
+  });
+  p.on("response", (r) => {
+    if (r.status() >= 400 && r.url() !== base + "/unknown/")
+      errors.push(r.status() + " " + r.url());
+  });
+  try {
+    for (const route of routes) {
+      const res = await go(p, route);
+      assert.equal(res.status(), route === "unknown" ? 404 : 200);
+      const capture = !route || route === "products/snooz";
+      await p.evaluate(() => document.fonts.ready);
+      await p.waitForTimeout(capture ? 1850 : 250);
+      const data = await p.evaluate(() => ({
+        width: document.documentElement.scrollWidth,
+        title: document.title,
+        headings: document.querySelectorAll("h1").length,
+        broken: [...document.images]
+          .filter((i) => i.complete && !i.naturalWidth)
+          .map((i) => i.src),
+      }));
+      assert(data.width <= width, "Overflow on " + route + " at " + width);
+      assert(data.title);
+      assert.equal(data.headings, 1);
+      assert.deepEqual(data.broken, []);
+      if (capture)
+        await p.screenshot({
+          path: path.join(
+            output,
+            (route ? "snooz" : "home") + "-" + width + ".png",
+          ),
+        });
+      if (!route) await home(p, width, height, reduced);
+      if (route === "products") {
+        const choices = p.locator(".panoramaFilter button");
+        for (const [i, n] of [
+          [1, 2],
+          [2, 3],
+          [0, 5],
+        ]) {
+          await choices.nth(i).click();
+          await p.waitForFunction(
+            (count) => document.querySelectorAll(".sceneLink").length === count,
+            n,
+          );
+        }
+        // Rapid keyboard changes can cancel the preceding filter snapshot.
+        for (let i = 0; i < 12; i++)
+          await choices.nth((i + 1) % 3).press("Enter");
+        await p.waitForFunction(
+          () => document.querySelectorAll(".sceneLink").length === 5,
+        );
+        await discovery(p);
+      }
+      if (route === "about") {
+        await p.locator(".chooseArt button").last().click();
+        assert.equal(
+          await p.locator(".studyText a").getAttribute("href"),
+          "/products/visionz/",
+        );
+        await p.locator(".foilSwitch").click();
+        assert.equal(
+          await p.locator(".studyLens").getAttribute("data-foil"),
+          "true",
+        );
+      }
+      if (route === "compare") {
+        const modes = p.locator(".compareModes button");
+        await modes.nth(1).click();
+        assert.equal(await p.locator(".duet dt").count(), 6);
+        await p.locator(".inspect").first().click();
+        await p.getByRole("button", { name: "Zoom in" }).click();
+        assert.equal(
+          await p.locator("dialog[open] .viewport").getAttribute("data-zoom"),
+          "1.5",
+        );
+        await p.keyboard.press("Escape");
+        assert.equal(await p.locator("dialog[open]").count(), 0);
+        await modes.last().click();
+        assert.match(await p.locator(".duet").innerText(), /FSSAI/);
+        await p.locator(".compareLinks a").first().click();
+        await p.waitForURL("**/products/snooz/#label");
+        await p.waitForFunction(
+          () =>
+            Math.abs(
+              document.querySelector("#label").getBoundingClientRect().top,
+            ) < 3,
+        );
+      }
+      if (route === "faq") {
+        await p.locator("summary").first().press("Enter");
+        assert(
+          await p
+            .locator("details")
+            .first()
+            .evaluate((d) => d.open),
+        );
+      }
+      if (route === "contact")
+        assert.equal(await p.locator("select").inputValue(), "General enquiry");
+    }
+    console.log(
+      width,
+      "passed",
+      routes.length,
+      "routes",
+      reduced ? "reduced motion" : "full motion",
+    );
+  } finally {
+    await p.close();
+  }
+}
+
+async function fallbacks(browser) {
+  const p = await browser.newPage({
+    javaScriptEnabled: false,
+    viewport: { width: 360, height: 800 },
+  });
+  await go(p, "");
+  assert(await p.locator(".shopLink").isVisible());
+  assert.equal(await p.locator(".productIndex a").count(), 5);
+  await go(p, "compare");
+  assert.equal(await p.locator(".duet dl").count(), 4);
+  await go(p, "contact");
+  assert(await p.locator("textarea").isDisabled());
+  await p.close();
+  const q = await browser.newPage({
+    viewport: { width: 360, height: 800 },
+    hasTouch: true,
+  });
+  await q.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return type.includes("webgl") ? null : get.call(this, type, ...args);
+    };
+  });
+  await go(q, "");
+  await q.waitForFunction(() => document.querySelector(".bypass").inert);
+  await q.locator(".unwrap").tap();
+  await q.waitForFunction(
+    () =>
+      Number(getComputedStyle(document.querySelector(".passage")).opacity) >
+      0.95,
+  );
+  assert(await q.locator(".filmFallback").isVisible());
+  assert.equal(await q.locator(".screen.webgl, .foilReady").count(), 0);
+  await q.close();
+  console.log("Static HTML and touch fallback passed");
+}
+
+async function smallScreens(browser) {
+  const p = await browser.newPage({ hasTouch: true });
+  for (const [width, height] of [
+    [320, 568],
+    [568, 320],
+    [844, 390],
+  ]) {
+    await p.setViewportSize({ width, height });
+    await go(p, "");
+    await p.waitForFunction(() => document.querySelector(".bypass").inert);
+    await p.evaluate(() => document.fonts.ready);
+    for (const selector of [".unwrap", ".shopLink", ".slideTools"]) {
+      const box = await p.locator(selector).boundingBox();
+      assert(
+        box.x >= 0 &&
+          box.y >= 0 &&
+          box.x + box.width <= width &&
+          box.y + box.height <= height,
+        selector + " clipped on " + width + "x" + height,
+      );
+    }
+  }
+  await p.close();
+  console.log("Small phone and landscape controls passed");
+}
+
+async function accessibility(browser) {
+  const p = await browser.newPage({ reducedMotion: "reduce" });
+  for (const route of [...routes, "search"]) {
+    await go(p, route === "search" ? "products" : route);
+    await p.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+    if (route === "search") await p.locator(".findTrigger").click();
+    const issues = await p.evaluate(async () => {
+      const { violations } = await axe.run({
+        runOnly: ["wcag2a", "wcag2aa", "wcag21aa"],
+      });
+      return violations.map((v) => [
+        v.id,
+        v.nodes.map((n) => n.target).slice(0, 5),
+        v.nodes[0].failureSummary,
+      ]);
+    });
+    if (issues.length) errors.push([route, issues]);
+  }
+  await p.close();
+  console.log(
+    "axe-core scanned",
+    routes.length,
+    "routes and the open search dialog",
+  );
+}
+(async () => {
+  const b = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
+  try {
+    if (process.argv.includes("--axe")) await accessibility(b);
+    else {
+      await Promise.all([
+        visit(b, 360, 800),
+        visit(b, 768, 1024, true),
+        visit(b, 1440, 900),
+      ]);
+      await fallbacks(b);
+      await smallScreens(b);
+    }
+    assert.deepEqual(errors, []);
+  } finally {
+    await b.close();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});
