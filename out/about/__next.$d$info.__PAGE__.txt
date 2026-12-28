@@ -1,0 +1,30 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/41dhqci9ckspb.js"
+4:"/_next/static/chunks/2cbjvq3dp4r74.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+b:"/_next/static/chunks/3jneboyfh07cw.js"
+c:I[5014,["$3","$4","$b"],"default"]
+d:I[86397,["$3","$4","$b"],"Emblems"]
+e:I[97367,["$3","$4"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$3","$4"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$3","$4"],"$14"]
+16:I[27201,["$3","$4"],"IconMark"]
+:HL["/images/step0.webp","image",{"fetchPriority":"high"}]
+:HL["/_next/static/chunks/0l04q9gblmni4.css","style"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","section",null,{"className":"intro narrative origin","children":["$","div",null,{"className":"wrap","children":[["$","div",null,{"className":"narrativeWords","children":[["$","h1",null,{"children":"Our story"}],["$","p",null,{"children":"Our story begins with a strip small enough to hold between two fingers. At Icovin, an Indian supplement brand, we’ve built our collection around this one format."}],["$","a",null,{"href":"#designs","className":"btn","children":["Explore the artwork"," ",["$","$Lc",null,{"icon":{"name":"arrow-down","size":24,"node":[["path",{"d":"M12 5v14","key":"s699le"}],["path",{"d":"m19 12-7 7-7-7","key":"1idqje"}]]},"size":18}]]}]]}],["$","figure",null,{"children":["$","img",null,{"src":"/images/step0.webp","width":1050,"height":1312,"alt":"A thin amber strip held between fingertips","fetchPriority":"high"}]}],["$","small",null,{"children":"Concept render"}]]}]}],["$","$Ld",null,{}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0l04q9gblmni4.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3jneboyfh07cw.js","async":true}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$9"}}]]
+1:[["children",{"s":{"n":"info","t":"d","k":"about","s":["compare","products"]},"h":131136,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":262160,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Our story · Icovin"}],["$","meta","1",{"name":"description","content":"Our story · Explore the Icovin oral thin film design preview."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","meta","3",{"property":"og:title","content":"Icovin — Oral thin films"}],["$","meta","4",{"property":"og:description","content":"Explore Icovin oral thin films, see how a strip dissolves and look inside the range."}],["$","meta","5",{"property":"og:image","content":"http://127.0.0.1:4173/images/social.jpg"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Icovin — Oral thin films"}],["$","meta","9",{"name":"twitter:description","content":"Explore Icovin oral thin films, see how a strip dissolves and look inside the range."}],["$","meta","10",{"name":"twitter:image","content":"http://127.0.0.1:4173/images/social.jpg"}],["$","link","11",{"rel":"icon","href":"/images/mark.svg"}],["$","$L16","12",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":null,"s":"$9"}},"u":"$@18","b":"mYq820KiX2A4mjGYaN-EC"}
+10:null
+18:true
+9:300
+9:C
+7:"$undefined"
+17:"$undefined"
+11:"$undefined"

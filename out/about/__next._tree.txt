@@ -1,0 +1,7 @@
+:HL["/_next/static/chunks/3val7ldxndc4-.css","style"]
+:HC["/",""]
+:HL["/_next/static/chunks/0l04q9gblmni4.css","style"]
+:HL["/images/step0.webp","image",{"fetchPriority":"high"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"info","t":"d","k":"about","s":["compare","products"]},"h":131136,"c":"$Q2"}]]
+0:{"b":"mYq820KiX2A4mjGYaN-EC","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
