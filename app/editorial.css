@@ -518,14 +518,14 @@
   clip-path: circle(51%);
 }
 .foilCrop img {
-  width: 191%;
+  width: 175%;
   max-width: none;
-  translate: -23.82% -45.6%;
+  translate: -21.43% -36%;
   scale: 1.16;
   transition: scale 0.85s ease;
 }
 .foilCrop[data-design="visionz"] img {
-  translate: -23.82% -43.55%;
+  translate: -21.43% -32%;
 }
 .studyLens[data-foil="true"] .foilCrop img {
   scale: 1;

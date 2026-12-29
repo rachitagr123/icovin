@@ -8,9 +8,9 @@ export function Range() {
       <h2>The collection</h2>
       <Fan />
       <a className="compareShortcut" href="/compare/">
-        Compare Snooz and Visionz <span aria-hidden="true">↗</span>
+        Compare strips <span aria-hidden="true">↗</span>
       </a>
-      <p className="fine">Concept renders · Final labels pending</p>
+      <p className="fine">Five formulas · Final labels pending</p>
     </section>
   );
 }
@@ -60,7 +60,7 @@ export function Labels() {
         <div className="heading">
           <h2>Label details</h2>
           <p>
-            Mockup information only. Full labels and safety information are
+            Based on the box front. Full labels and safety information are
             pending.
           </p>
         </div>

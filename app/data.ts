@@ -10,6 +10,7 @@ export type Product = {
   motif: string;
   artNote?: string;
   ingredients: [string, string][];
+  strips?: 10 | 30;
   flavour?: string;
   description: string;
   angle: number;
@@ -17,16 +18,17 @@ export type Product = {
 export const products: Product[] = [
   {
     slug: "snooz",
+    strips: 30,
     title: ["A sliver of", "moonlight."],
-    stream: "#f26552",
+    stream: "#bc84fa",
     name: "Snooz",
-    accent: "#efc291",
+    accent: "#f5d8ff",
 
-    base: "#21040b",
+    base: "#240f3e",
     goal: "Sleep & Relaxation",
     motif: "Moonlight",
     artNote:
-      "A single curve, repeated in fine gold lines, gives Snooz its crescent. On the cherry-red foil, the lines soften into clouds.",
+      "A crescent frames the Snooz name. Violet streaks cross the night sky beneath it.",
     angle: -8,
     ingredients: [
       ["Melatonin", "5 mg"],
@@ -38,6 +40,7 @@ export const products: Product[] = [
   },
   {
     slug: "visionz",
+    strips: 30,
     title: ["A glint of", "daylight."],
     stream: "#52dcc8",
     name: "Visionz",
@@ -47,64 +50,74 @@ export const products: Product[] = [
     goal: "Screen Comfort",
     motif: "Iris",
     artNote:
-      "On Visionz the same fine lines radiate from an iris. A pinprick of gold catches the light against deep teal.",
+      "Fine lines radiate from the iris on Visionz. An orange streak crosses the bottom of the green foil.",
     angle: 6,
     ingredients: [
       ["Lutein", "10 mg"],
       ["Zeaxanthin", "2 mg"],
       ["Astaxanthin", "4 mg"],
     ],
-    flavour: "Natural orange (mockup only)",
+    flavour: "Orange",
     description: "An oral film with lutein, zeaxanthin and astaxanthin.",
   },
   {
-    slug: "zing",
+    slug: "sparkz",
+    name: "Sparkz",
     title: ["A spark of", "sunlight."],
     stream: "#ffac45",
-    name: "Zing",
     accent: "#FAD5A7",
-
-    base: "#431803",
-    goal: "Concept only",
+    base: "#24160f",
+    goal: "Energy & Focus",
     motif: "Sunburst",
     angle: -5,
-    ingredients: [],
+    ingredients: [
+      ["Caffeine", ""],
+      ["L-theanine", ""],
+      ["Vitamin B6", ""],
+      ["Vitamin B12", ""],
+    ],
+    flavour: "Coffee",
     description:
-      "A burnt orange sunrise breaks across the foil. Zing is a fictional name for a packaging study.",
+      "A coffee-flavoured strip with caffeine, L-theanine and vitamins B6 and B12.",
   },
   {
-    slug: "bloom",
-    title: ["A blush of", "colour."],
-    stream: "#f393b6",
-    name: "Bloom",
-    accent: "#FFCCD1",
-
-    base: "#380D1E",
-    goal: "Concept only",
-    motif: "Petal",
+    slug: "wingz",
+    name: "Wingz",
+    strips: 30,
+    title: ["A pair of", "wings."],
+    stream: "#fc7088",
+    accent: "#ffc7c9",
+    base: "#410814",
+    goal: "Iron & Vitamins",
+    motif: "Wings",
     angle: 8,
-    ingredients: [],
+    ingredients: [
+      ["Iron", ""],
+      ["L-methylfolate", ""],
+      ["Vitamin B12", ""],
+      ["Vitamin C", ""],
+    ],
     description:
-      "A rose-coloured flower unfolds across the sachet. Bloom is a fictional design study. The artwork implies no botanical ingredients.",
+      "AB-Fortis microencapsulated iron, L-methylfolate and vitamins B12 and C in one strip.",
   },
   {
-    slug: "halo",
-    title: ["A ring of", "starlight."],
-    stream: "#779ffd",
-    name: "Halo",
-    accent: "#BFD9FF",
-
-    base: "#07152D",
-    goal: "Concept only",
+    slug: "twelvz",
+    name: "Twelvz",
+    strips: 10,
+    title: ["A sliver of", "amber."],
+    stream: "#ffae49",
+    accent: "#ffd29d",
+    base: "#042819",
+    goal: "Vitamin B12",
     motif: "Orbit",
     angle: -6,
-    ingredients: [],
+    ingredients: [["Methylcobalamin", "1,500 mcg"]],
     description:
-      "A single ring wraps around a gold planet against midnight blue. Halo is a fictional packaging concept.",
+      "Each strip contains 1,500 mcg of vitamin B12 in the form of methylcobalamin.",
   },
 ];
 export const steps = [
-  ["Pull", "With dry fingers, take a strip from the pouch."],
+  ["Pull", "With dry fingers, take the strip out of its sachet."],
   ["Place", "Lay the film on your tongue."],
   ["Dissolve", "Let the film dissolve."],
 ];
@@ -115,11 +128,17 @@ export function label(p: Product) {
   return [
     ["FSSAI category", pending],
     ["FSSAI licence number", pending],
-    ["Pack", p.ingredients.length ? "30 strips in the mockup" : pending],
+    [
+      "Box",
+      p.strips
+        ? `${p.strips} sachets · 1 strip each`
+        : "1 strip per sachet · Count pending",
+    ],
     ["Flavour", p.flavour || pending],
     [
       "Ingredients shown",
-      p.ingredients.map((i) => i.join(" · ")).join(", ") || pending,
+      p.ingredients.map((i) => i.filter(Boolean).join(" · ")).join(", ") ||
+        pending,
     ],
     ["Full formula, serving size & %RDA", pending],
     ["Plant parts & botanical cautions", pending],
@@ -129,8 +148,8 @@ export function label(p: Product) {
   ];
 }
 
-// Only these concepts have ingredient information in the supplied mockups.
-export const documented = products.filter((p) => p.ingredients.length > 0);
+// The two illustrations in Our Story pair the crescent and the iris.
+export const featured = products.slice(0, 2);
 
 export const ingredientKey = (name: string) =>
   name.toLowerCase().replaceAll(" ", "-");

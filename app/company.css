@@ -114,11 +114,136 @@ body:has(.companyReel) footer .fineprint img {
     ),
     linear-gradient(90deg, #fff5e730 23%, transparent 64%);
 }
+/* The painting is square. The links and foil reflection stay registered to
+   the box faces even when the art moves above the copy on narrow screens. */
+.stripScene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  background: linear-gradient(
+    110deg,
+    #fff5e78c 5%,
+    #fff5e7d9 30%,
+    var(--ivory) 60%
+  );
+}
+/* Start in the clear corner, then uncover the railway from the upper right. */
+@supports (mask-image: linear-gradient(black, transparent)) {
+  .inMotion .stripScene {
+    mask-image: linear-gradient(34deg, black 45%, transparent 55%);
+    mask-size: 250% 250%;
+    mask-position: 0% 100%;
+  }
+}
+.stripPainting {
+  --art-size: min(60vw, 100svh);
+  width: var(--art-size);
+  aspect-ratio: 1;
+  position: absolute;
+  left: 72%;
+  top: 51%;
+  margin: calc(var(--art-size) / -2);
+}
+.stripPainting img {
+  width: 100%;
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent,
+      #0001 6%,
+      black 17%,
+      black 87%,
+      transparent
+    ),
+    linear-gradient(
+      to bottom,
+      transparent,
+      #0002 8%,
+      black 20%,
+      black 89%,
+      transparent
+    );
+  mask-composite: intersect;
+}
+.stripPainting a {
+  position: absolute;
+  top: 22%;
+  height: 50%;
+  width: 32%;
+  display: grid;
+  justify-items: end;
+  padding: 2.5%;
+  outline-offset: 1px;
+}
+.stripPainting .snoozBox {
+  left: 17%;
+}
+.stripPainting .visionzBox {
+  left: 50%;
+}
+.stripPainting a svg {
+  width: clamp(24px, 2.5vw, 48px);
+  height: auto;
+  background: var(--ivory);
+  padding: 3%;
+  border-radius: 50%;
+  opacity: 0;
+  translate: -3px 3px;
+  transition:
+    opacity 0.28s,
+    translate 0.28s;
+}
+.stripPainting a:is(:hover, :focus-visible) svg {
+  opacity: 1;
+  translate: 0;
+}
+.foilLight {
+  position: absolute;
+  inset: 21% 16.6% 26.4% 16.8%;
+  overflow: hidden;
+  clip-path: polygon(0 4%, 5% 0, 100% 1%, 100% 94%, 96% 100%, 0 96%);
+  mix-blend-mode: screen;
+}
+.foilLight > div {
+  height: 100%;
+  background: linear-gradient(
+    112deg,
+    transparent 27%,
+    #fff2c944 41%,
+    #fff4d875 47%,
+    transparent 51%,
+    #ffd57422 54%,
+    transparent 62%
+  );
+  opacity: 0;
+}
+.stripActions {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 2.4vw, 50px);
+}
+.openOne {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(16px, 1.17vw, 22px);
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+  text-decoration-color: #822f2166;
+  transition:
+    color 0.24s,
+    text-decoration-color 0.24s;
+}
+.openOne:hover {
+  color: var(--clay);
+  text-decoration-color: currentColor;
+}
 .companyLead {
   margin-top: 3svh;
 }
 .companyLead h1 {
-  font-size: clamp(72px, min(10.45vw, 16.7svh), 225px);
+  font-size: clamp(62px, min(9.75vw, 16.3svh), 225px);
   line-height: 0.926;
   letter-spacing: -0.039em;
 }
@@ -132,7 +257,7 @@ body:has(.companyReel) footer .fineprint img {
   color: var(--clay);
 }
 .companyLead p {
-  max-width: min(42vw, 25em);
+  max-width: min(39vw, 24em);
   margin: clamp(21px, 3.8svh, 46px) 0 clamp(22px, 3.9svh, 49px);
   font-size: clamp(17px, min(1.42vw, 2.5svh), 26px);
   line-height: 1.47;
@@ -196,7 +321,7 @@ body:has(.companyReel) .masthead > .outlineBtn:focus-visible {
 @media (prefers-reduced-motion: no-preference) {
   .companyLead h1 > *,
   .companyLead p,
-  .companyLead .btn {
+  .stripActions {
     animation: morning 0.85s cubic-bezier(0.16, 0.72, 0.24, 1) backwards;
   }
   .companyLead h1 em {
@@ -205,7 +330,7 @@ body:has(.companyReel) .masthead > .outlineBtn:focus-visible {
   .companyLead p {
     animation-delay: 0.17s;
   }
-  .companyLead .btn {
+  .stripActions {
     animation-delay: 0.24s;
   }
 
@@ -298,7 +423,7 @@ body:has(.companyReel) .masthead > .outlineBtn:focus-visible {
   display: none;
 }
 .companyReel.inMotion {
-  height: 410svh;
+  height: 450svh;
 }
 .inMotion .companyStage {
   height: 100svh;
@@ -425,14 +550,37 @@ body:has(.companyReel) .masthead > .outlineBtn:focus-visible {
   }
 }
 @media (max-aspect-ratio: 1/1), (max-width: 700px) and (orientation: portrait) {
+  .stripScene {
+    background: var(--ivory);
+  }
+  .stripPainting {
+    left: 50%;
+    --art-size: min(104vw, 49svh);
+    top: 26%;
+  }
+  .stripPainting img {
+    mask-image:
+      linear-gradient(to right, transparent, black 14%, black 88%, transparent),
+      linear-gradient(
+        to bottom,
+        transparent 5%,
+        black 21%,
+        black 88%,
+        transparent
+      );
+  }
+  .stripActions {
+    gap: 5vw;
+  }
   .companyHero {
-    padding-top: 42svh;
+    padding-top: 46svh;
     padding-bottom: max(100px, 13svh);
     align-items: flex-end;
   }
   .dawn img {
     height: 60%;
     object-position: 84% 56%;
+    mask-image: linear-gradient(black 88%, transparent);
   }
   .paperWash {
     background: linear-gradient(
@@ -453,11 +601,11 @@ body:has(.companyReel) .masthead > .outlineBtn:focus-visible {
     margin: 0;
   }
   .companyLead h1 {
-    font-size: min(17.4vw, 11.2svh);
+    font-size: min(17vw, 10.2svh);
   }
   .companyLead p {
     max-width: min(30em, 95%);
-    margin: 2.55svh 0 2.9svh;
+    margin: 2.3svh 0 2.55svh;
     font-size: clamp(16px, 2.05svh, 22px);
   }
   .purposeLink {
@@ -540,12 +688,16 @@ body:has(.companyReel) .masthead > .outlineBtn:focus-visible {
       var(--ivory) 52%
     );
   }
+  .stripPainting {
+    --art-size: min(100vw, 44svh);
+    top: 24%;
+  }
   .companyHero {
-    padding-top: 36svh;
+    padding-top: 44svh;
     padding-bottom: 84px;
   }
   .companyLead h1 {
-    font-size: min(16.5vw, 10.4svh);
+    font-size: min(16vw, 9.5svh);
   }
   .companyLead p {
     line-height: 1.38;
@@ -574,13 +726,28 @@ body:has(.companyReel) .masthead > .outlineBtn:focus-visible {
     padding-top: var(--nav);
     padding-bottom: 80px;
   }
+  .companyLead {
+    margin-top: 0;
+  }
+  .stripPainting {
+    left: 74%;
+    --art-size: min(55vw, 95svh);
+  }
+  .stripScene {
+    background: var(--ivory);
+  }
+  .stripPainting img {
+    mask-image:
+      linear-gradient(to right, transparent, black 17%, black 87%, transparent),
+      linear-gradient(transparent 8%, black 22%, black 89%, transparent);
+  }
   .companyLead h1 {
     font-size: min(10vw, 14svh);
   }
   .companyLead p {
     margin-block: 14px;
     font-size: 15px;
-    max-width: 52vw;
+    max-width: 40vw;
   }
   .companyLead .btn {
     font-size: 15px;
@@ -619,5 +786,83 @@ body:has(.companyReel) .masthead > .outlineBtn:focus-visible {
   .dayReason {
     margin: 0;
     align-self: start;
+  }
+}
+
+@media (max-width: 720px), (max-height: 560px) {
+  .stripActions {
+    gap: 1.2em;
+  }
+  .stripActions .btn {
+    gap: 0.65em;
+    padding: 0.83em 1em;
+    font-size: 15px;
+  }
+  .openOne {
+    font-size: 15px;
+  }
+}
+
+@media (max-height: 605px) and (orientation: portrait) {
+  .stripPainting {
+    --art-size: 39svh;
+    top: 23%;
+  }
+  .companyLead p {
+    margin-block: 1.8svh;
+  }
+  .companyHero {
+    padding-bottom: 78px;
+  }
+}
+@media (min-width: 701px) and (max-aspect-ratio: 1/1) {
+  .companyLead {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .companyLead h1 > * {
+    margin-inline: auto;
+  }
+  .companyLead p {
+    margin-inline: auto;
+  }
+  .stripActions {
+    justify-content: center;
+  }
+}
+@media (max-width: 680px) and (orientation: landscape) {
+  .stripActions {
+    gap: 14px;
+  }
+  .stripActions .btn,
+  .stripActions .openOne {
+    font-size: 14px;
+  }
+  .companyHero {
+    padding-bottom: 66px;
+  }
+  .companyLead p {
+    margin-block: 10px;
+    font-size: 14px;
+  }
+  .companyLead h1 {
+    font-size: min(9.5vw, 14svh);
+  }
+  .purposeLink {
+    font-size: 13px;
+    bottom: 10px;
+  }
+  .sunSeal {
+    width: 60px;
+  }
+}
+@media (max-width: 540px) and (orientation: landscape) {
+  .stripActions {
+    align-items: start;
+    flex-direction: column;
+    gap: 0;
+  }
+  .companyLead p {
+    max-width: 42vw;
   }
 }

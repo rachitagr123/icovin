@@ -1,32 +1,18 @@
 # Icovin • source ledger
 
-The owner authorised mockup-based design with invented stand-ins. Only 01-home, 02-shop, 03-product and 09-admin-products show relevant pack or product information. The separate red stamp is the identity master. The storefront screenshots are design previews, including the prices and reviews. No approved production labels were supplied.
+The latest [four-box image](assets/originals/packaging/lineup.png) and [Twelvz artwork](assets/originals/packaging/twelvz.png) supplied by the owner replace the earlier storefront references. Collection, detail and comparison views use the box fronts. The watercolour and foil sachets are illustrations. The back panels, final warnings and launch approvals are outstanding.
 
-| Field | Snooz | Visionz |
+| Product | Strips per box | Front panel information |
 |---|---|---|
-| Artwork | Purple, crescent, 30 strips, SNZ-30 in admin | Turquoise carton and flat front, eye, 30 strips, VSZ-30 in admin |
-| Goal text | Sleep & Relaxation | Eye care in storefront, Screen Comfort on front |
-| Visible amounts | Melatonin 5 mg, L-theanine 50 mg, chamomile extract 5 mg | Lutein 10 mg, zeaxanthin 2 mg, astaxanthin 4 mg |
-| Flavour | Missing | Natural orange in 03 copy only |
-| Audience | No confirmed age or user group | Screen users implied, no age or group confirmed |
-| Claims held back | Better sleep, muscle relaxation, jet lag and shift support | Vision support, eye nutrition, reduced strain and fatigue |
-| Warnings | No legible full panel | Medicinal use disclaimer visible on side. Obtain original for exact safety wording. |
+| Snooz | 30 | Melatonin 5 mg, L-theanine 50 mg, chamomile extract 5 mg |
+| Visionz | 30 | Orange flavour. Lutein 10 mg, zeaxanthin 2 mg, astaxanthin 4 mg |
+| Sparkz | Unconfirmed | Coffee flavour. Caffeine, L-theanine, B6 and B12. No amounts visible |
+| Wingz | 30 | AB-Fortis microencapsulated iron, L-methylfolate, B12 and C. No amounts visible |
+| Twelvz | 10 | Methylcobalamin 1,500 mcg per film. Orange graphic only, flavour unconfirmed |
 
-Across both, FSSAI product category and number, full formula, ingredient sources, serving basis, %RDA, usage amount, frequency, duration, age restrictions, storage and warnings need confirmation. Check chamomile species, plant part, preparation, permitted amount and cautions, plus botanical sources for all ingredients. The home illustration shows dry fingers removing a film, placing it on the tongue and letting it dissolve. Its after-meal wording is unverified. Do not infer a dose from a strip count.
+The box images include the original marketing statements. Check those statements, including references to children, before public use. Only Twelvz explicitly states the amount per film. No dosage or use frequency should be inferred.
 
-## Three invented design slots
-
-| Name | Visual theme | Formula, licence, category, %RDA, use, duration, flavour, warnings, audience, claims and pack |
-|---|---|---|
-| Zing | Burnt orange sunburst | All unavailable |
-| Bloom | Rose petals | All unavailable |
-| Halo | Midnight blue orbit | All unavailable |
-
-The brief specifies five. Shop shows six slots, admin shows two live plus two drafts. Never treat the bundle as a third formula. The white-on-violet and dark-on-aqua marks differ from the supplied stamp. All sachets are concept artwork. Vegan, free-from claims, speed, water, endorsements, certification, promotional, business address and contact details are excluded pending verification.
-
-## Design revision
-
-The audit table preserves the colours seen on the supplied screenshots. The new Snooz and Visionz concepts reinterpret them in black cherry and deep teal. The gold edge, visible film, night sky, eye, sun, flower, planet and close-up imagery are art direction only. None establishes a flavour, ingredient, dose, efficacy claim or manufacturing process. The mockups do not establish that each strip is individually wrapped.
+The ingredient briefs use [MedlinePlus on caffeine](https://medlineplus.gov/ency/article/002445.htm) and NIH Office of Dietary Supplements reference material on [B6](https://ods.od.nih.gov/factsheets/VitaminB6-HealthProfessional/), [B12 and methylcobalamin](https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/), [iron](https://ods.od.nih.gov/factsheets/Iron-Consumer/), [folate](https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/) and [vitamin C](https://ods.od.nih.gov/factsheets/VitaminC-Consumer/).
 
 ## India • pre-publication review
 
@@ -48,3 +34,13 @@ The interactive diagrams explain the names on the two supplied mockups. The laye
 | Lutein | [Review of dietary sources and macular pigments](https://pmc.ncbi.nlm.nih.gov/articles/PMC11494239/) |
 | Zeaxanthin | [Review covering goji berries and the macula](https://pmc.ncbi.nlm.nih.gov/articles/PMC11494239/) |
 | Astaxanthin | [Review covering algae and salmon pigmentation](https://pubmed.ncbi.nlm.nih.gov/16431409/) |
+
+## Homepage and sachet information
+
+The owner confirmed one strip per sachet with counts varying by product. The sachet is slightly smaller than the box face, with roughly the same proportions. The art is illustrative. Exact measurements and production files are pending.
+
+- **First impression.** [Nielsen Norman Group’s homepage guidelines](https://www.nngroup.com/articles/top-ten-guidelines-for-homepage-usability/) recommend stating what the company does early. The opening names the format and explains how it dissolves.
+- **Product recognition.** [Baymard’s homepage testing](https://baymard.com/research-articles/inferring-product-catalog-from-homepage) found that shoppers infer the range from what they see. Both featured strips have direct links in the illustration. The collection opens on all five products.
+- **Comprehension.** A [systematic review of pictorial health information](https://pubmed.ncbi.nlm.nih.gov/32466864/) supports relevant imagery as an aid to understanding. The sachet and exposed strip illustrate the copy. This evidence does not establish a sales effect for Icovin.
+
+For a first-impression check, show the homepage briefly to first-time visitors on a phone. Hide it and ask what Icovin sells, how it is used and what they would expect to find next. Then let them find a product and its ingredients without prompting. No customer test or conversion study has been run.

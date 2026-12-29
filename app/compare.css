@@ -112,12 +112,9 @@
 }
 .compareArt:after {
   inset: 88% -11% -22%;
-  background: url("/images/scene/snooz.webp") 74% bottom/118% 330% no-repeat;
+  background: var(--scene) 74% bottom/118% 330% no-repeat;
   mask-image: radial-gradient(ellipse closest-side, black, transparent);
   opacity: 0.65;
-}
-.compareItem:last-child .compareArt:after {
-  background-image: url("/images/scene/visionz.webp");
 }
 .compareWords h2 {
   font-size: clamp(52px, 5.7vw, 130px);
@@ -438,4 +435,34 @@ html:has(#label:target, #inside:target, .questions details:target) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
+}
+
+.pairPicker {
+  display: flex;
+  gap: clamp(12px, 3vw, 38px);
+  margin: 1.25rem auto 0;
+}
+.pairPicker select {
+  width: clamp(118px, 30vw, 175px);
+  padding: 0.7em 1em;
+  border: 1px solid #e7b79a77;
+  border-radius: 0.55rem;
+  background: var(--wine);
+  color: var(--paper);
+  font: inherit;
+  cursor: pointer;
+  color-scheme: dark;
+}
+.compareWords,
+.compareItem {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pairPicker + .duet {
+  margin-top: clamp(20px, 3svh, 45px);
+}
+@media (scripting: none) {
+  .pairPicker {
+    display: none;
+  }
 }

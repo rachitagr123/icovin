@@ -29,22 +29,22 @@ export function Inspect({ p }: { p: Product }) {
           magnify(-3);
           dialog.current?.showModal();
         }}
-        aria-label={"Inspect " + p.name + " pack"}
+        aria-label={"Inspect " + p.name + " box"}
       >
-        <Eye size={20} /> Inspect pack
+        <Eye size={20} /> Inspect box
       </button>
       <dialog
         className="viewer"
         ref={dialog}
         style={palette(p)}
-        aria-label={p.name + " concept artwork"}
+        aria-label={p.name + " box artwork"}
         onClick={(e) => {
           if (e.target === e.currentTarget) dialog.current?.close();
         }}
       >
         <div className="viewerInner">
           <div className="viewerHeading">
-            <span>{p.name}</span> Concept render
+            <span>{p.name}</span> Box front
             <button
               onClick={() => dialog.current?.close()}
               aria-label="Close artwork"
@@ -150,7 +150,7 @@ export function Inspect({ p }: { p: Product }) {
           <p>
             {zoom === 1
               ? "Zoom in to see the foil detail."
-              : "Drag the pack or use the arrow keys."}
+              : "Drag the box or use the arrow keys."}
           </p>
         </div>
       </dialog>

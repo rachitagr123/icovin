@@ -59,9 +59,8 @@ export function Opening() {
               <em>{p.title[1]}</em>
             </h1>
             <p>
-              {p.ingredients.length
-                ? "Icovin oral strips are supplements that dissolve on your tongue."
-                : "A concept for the Icovin oral strip collection. Formula to be confirmed."}
+              One sachet holds one supplement strip. It dissolves on your tongue
+              without water.
             </p>
           </div>
           <div className="heroActions">
@@ -86,7 +85,7 @@ export function Opening() {
                 href={"/products/" + p.slug + "/"}
                 aria-label={"Discover " + p.name}
               >
-                <Pack p={p} main />
+                <Pack p={p} main unit />
               </a>
             </div>
           </div>
@@ -96,11 +95,11 @@ export function Opening() {
           <a href="#dissolve" className="discover">
             <ArrowDown size={22} /> <span>Scroll to discover</span>
           </a>
-          <span className="renderNote">Concept render</span>
+          <span className="renderNote">Sachet illustration</span>
           <div
             className="slideTools"
             role="group"
-            aria-label="Choose a featured pack"
+            aria-label="Choose a featured sachet"
             onKeyDown={(e) => {
               if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
               e.preventDefault();

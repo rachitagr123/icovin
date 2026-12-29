@@ -12,13 +12,27 @@ export function palette(p: Product) {
   } as CSSProperties;
 }
 export { Wordmark } from "./identity";
-export function Pack({ p, main = false }: { p: Product; main?: boolean }) {
-  const image = (main ? "/images/" : "/images/thumbnails/") + p.slug + ".webp";
+export function Pack({
+  p,
+  main = false,
+  unit = false,
+}: {
+  p: Product;
+  main?: boolean;
+  unit?: boolean;
+}) {
+  const image =
+    (unit ? "/images/sachets/" : main ? "/images/" : "/images/thumbnails/") +
+    p.slug +
+    ".webp";
   return (
-    <div className="sachet" style={palette(p)}>
+    <div className="sachet" style={palette(p)} data-single={unit}>
       <img
-        alt={p.name + " oral film concept sachet"}
-        className={main ? "lower" : ""}
+        alt={
+          p.name +
+          (unit ? " single-strip sachet illustration" : " supplement strip box")
+        }
+        className={unit ? "lower" : ""}
         src={image}
         width="640"
         loading={main ? "eager" : "lazy"}
@@ -26,12 +40,12 @@ export function Pack({ p, main = false }: { p: Product; main?: boolean }) {
         fetchPriority={main ? "high" : undefined}
         draggable={false}
       />
-      {main && (
+      {unit && (
         <div className="tear">
           <img src={image} alt="" draggable={false} />
         </div>
       )}
-      {main && <canvas aria-hidden="true" className="foilCanvas" />}
+      {unit && <canvas aria-hidden="true" className="foilCanvas" />}
       <div className="glint" aria-hidden="true" />
     </div>
   );

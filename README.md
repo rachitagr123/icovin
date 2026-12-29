@@ -16,24 +16,24 @@ The previous edition’s archive includes [the opening](outputs/screenshots/Open
 
 ## Company homepage
 
-The root route introduces Icovin. The logo and Home link return here. **Discover our purpose** opens the first of three chapters. Scroll or use the chapter dots to move between the commuter, strip and family scenes. **Explore our strips** opens the original interactive experience at `/experience/`. **Collection** leads directly to `/products/`.
+The root route introduces Icovin. The logo and Home link return here. **Discover our purpose** opens the first of three chapters. Scroll or use the chapter dots to move between the commuter, strip and family scenes. **Explore our strips** opens all five products at `/products/`. **Unwrap one** opens the original interactive experience at `/experience/`. Both illustrated boxes link to their product pages.
 
-Edit the proposed mission and format copy in [app/page.tsx](app/page.tsx). The owner specified 30 individually pouched strips per box. Confirm the copy and packaging against the approved labels before public release. The mountain railway, chapter scenes and city are generated watercolor illustrations. The people are fictional.
+Edit the proposed mission and format copy in [app/page.tsx](app/page.tsx). Each sachet holds one strip. See CONTENT.md for individual box counts. Confirm the copy and packaging against the approved labels before public release. The mountain railway, chapter scenes and city are generated watercolor illustrations. The people are fictional.
 
 The static HTML has all three chapters. [Company motion](app/company-motion.ts) stages the same sections with native scrolling on supported screens. Reduced motion, short landscape windows and disabled scripts keep the reading layout. Generated originals stay under `assets/originals/company`. The deployment uses responsive AVIF and WebP files in `public/images/company`. The moving windows and clock hands in `app/page.tsx` align to the 1200 × 600 coordinate system of the coastal painting. Adjust the coordinates if the artwork changes.
 
 ## Fourth edition
 
-See [the candid review](FRESH-REVIEW.md) and [new visual direction](ARTWORK.md). The earlier review describes edition three. Drag the portrait divider in the strip experience to see both designs. Keyboard users can focus the divider and use the arrow keys. Select **Compare the strips** or use **Compare** in navigation to switch between the overview, ingredients and label status. The names lead to product details and the links below jump to the relevant label. **Inspect pack** opens a magnifier on all five product pages and both comparison columns. Use the zoom buttons and drag, or focus the artwork and use the plus, minus and arrow keys. Escape closes the viewer.
+See [the candid review](FRESH-REVIEW.md) and [new visual direction](ARTWORK.md). The earlier review describes edition three. Drag the portrait divider in the strip experience to see both designs. Keyboard users can focus the divider and use the arrow keys. Select **Compare the strips** or use **Compare** in navigation to switch between the overview, ingredients and label status. The names lead to product details and the links below jump to the relevant label. **Inspect sachet** opens a magnifier on all five product pages and both comparison columns. Use the zoom buttons and drag, or focus the artwork and use the plus, minus and arrow keys. Escape closes the viewer.
 
 The five landscape plates in public/images/scene share a waterline. Their reflected pack changes with the selection. The scenes and portraits are generated artwork. They say nothing about timing, sourcing or results.
 
 ## Walkthrough
 
-- Open **Explore our strips** on “A sliver of moonlight.” Choose one of the five symbols, swipe across the sachet or use the arrow keys on the selector. Each pack has its own headline, colour, setting and movement.
+- Open **Unwrap one** for “A sliver of moonlight.” Choose one of the five symbols, swipe across the sachet or use the arrow keys on the selector. Each pack has its own headline, colour, setting and movement.
 - **Unwrap the strip** takes you through the tear to the amber film. Continue scrolling to erode it into five streams or reverse to see the foil close. **Explore collection** bypasses the scene and goes to the same selection.
-- In the animated collection, choose a side pack to bring it forward. Open the centre pack or follow any name in the comparison index. Snooz and Visionz show their mockup ingredients alongside an exploded illustration. The other three pages describe fictional artwork.
-- Choose **Collection** in the header for five illustrated scenes. **With ingredients** filters to the two partial mockups. **Design studies** shows only the three fictional names.
+- In the animated collection, choose a side pack to bring it forward. Open the centre pack or follow any name in the comparison index. Each product shows its ingredients on interactive layers.
+- Choose **Collection** for all five products. Filter by blends or single nutrient. **Compare** lets you choose any two strips and share the resulting link.
 - Click the magnifying glass or press Ctrl+K or Command+K. Try “L-theanine” to open Snooz with the matching layer lit. Choose any ingredient to highlight its layer. Choose it again to see all three together. A search for “order” opens the matching FAQ answer. Results are local. The search field sends no requests.
 - **Our story** pairs two original line drawings with the corresponding details on the foil concepts. Change the selected design and toggle between drawing and foil.
 - Scroll through **The ritual** or select a step. **Label details** skips to the available facts and the list of missing information.
@@ -68,6 +68,6 @@ The browser checks also cover the collection filters, search, direct ingredient 
 
 ## Before public release
 
-1. Obtain approved panels for all five products. Snooz and Visionz come from storefront mockups. Zing, Bloom and Halo are fictional. Replace their names and descriptions before sale. Confirm ingredients, serving basis, plant species and parts, %RDA, cautions, storage, audience, duration, usage, pack count, FSSAI category and licence. Check the regulatory questions in the source audit with an Indian specialist.
+1. Obtain approved panels for all five products. Box fronts supplied by the owner are in assets/originals/packaging. The one-strip sachets are concept visuals. Confirm ingredients, serving basis, plant species and parts, %RDA, cautions, storage, audience, duration, usage, pack count, FSSAI category and licence. Check the regulatory questions in the source audit with an Indian specialist.
 2. Photograph sealed front, back and side panels with calibrated colour. Capture the real crimp and tear notch, a partly opened sachet, the film against a neutral surface and dry fingers holding it for scale. Shoot a short, side-lit macro clip of the film flexing. Confirm use directions before staging the sequence.
 3. Confirm the business identity and contact details. Have Privacy and Terms reviewed. Agree on consent, data handling and retention before connecting the form. Search indexing is enabled. Social links, the sitemap and robots.txt use https://icovin.in unless SITE_URL is set at build time.

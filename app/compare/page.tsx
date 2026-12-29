@@ -1,13 +1,13 @@
 import { Comparison } from "./reader";
 export const metadata = {
-  title: "Compare Snooz and Visionz",
+  title: "Compare Icovin strips",
   description:
-    "Read the two available Icovin mockups together, from ingredients and amounts to pack details.",
+    "Compare any two Icovin supplement strips by ingredients, amounts and box details.",
 };
 export default function Page() {
   return (
     <section className="comparison">
-      <h1 className="sr-only">Compare Snooz and Visionz</h1>
+      <h1 className="sr-only">Compare Icovin strips</h1>
       <Comparison />
     </section>
   );

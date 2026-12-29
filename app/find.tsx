@@ -25,7 +25,7 @@ type Result = {
 const pages: Result[] = [
   {
     name: "Compare strips",
-    note: "Snooz and Visionz",
+    note: "Compare two strips",
     href: "/compare/",
     keywords: "compare ingredients differences",
   },
@@ -34,7 +34,7 @@ const pages: Result[] = [
     note: "An illustrated guide",
     href: "/how-strips-work/",
     keywords:
-      "ritual pull place dissolve how to use oral films tongue directions",
+      "sachet ritual pull place dissolve how to use oral films tongue directions",
   },
   {
     name: "Label details",
@@ -44,7 +44,7 @@ const pages: Result[] = [
   },
   {
     name: "The collection",
-    note: "All five designs",
+    note: "Five supplement strips",
     href: "/products/",
     keywords: "products",
   },

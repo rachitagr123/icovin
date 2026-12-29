@@ -5,11 +5,15 @@ import type { gsap } from "gsap";
 export function companyMotion(g: typeof gsap, reel: HTMLElement) {
   const stage = reel.querySelector<HTMLElement>(".companyStage")!;
   const hero = stage.querySelector<HTMLElement>(".companyHero")!;
+  const scene = hero.querySelector<HTMLElement>(".stripScene")!;
   const chapters = Array.from(
     stage.querySelectorAll<HTMLElement>(".dayChapter"),
   );
   const pager = stage.querySelector<HTMLElement>(".dayPager")!;
   const links = Array.from(pager.querySelectorAll("a"));
+  // Reserve a separate opening beat so the train and each reading hold keep
+  // their original scroll distance. The CSS adds the same 40svh to the reel.
+  const opening = 0.4;
   const duration = chapters.length + 0.1;
   const media = g.matchMedia();
 
@@ -52,9 +56,16 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
       );
     };
     let current = -2;
+    let packsVisible = true;
     let focusTarget: number | undefined;
     function update(this: gsap.core.Timeline) {
-      const time = this.time();
+      // An image mask changes paint, but does not remove the box links from hit testing.
+      const visible = this.time() < 0.24;
+      if (visible !== packsVisible) {
+        packsVisible = visible;
+        scene.inert = !visible;
+      }
+      const time = this.time() - opening;
       const index = Math.min(Math.floor(time + 0.43) - 1, chapters.length - 1);
       if (current !== index) {
         current = index;
@@ -108,7 +119,7 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
         { rotation: 110, svgOrigin: "65 65", duration: 0.5 },
         0,
       )
-      .to(".paperWash", { opacity: 0, duration: 0.22 }, 0.2)
+      .to(".paperWash", { opacity: 0, duration: 0.19 }, 0.29)
       .to(".purposeLink, .sunSeal", { autoAlpha: 0, duration: 0.25 }, 0)
       .to(".companyLead", { yPercent: -21, autoAlpha: 0, duration: 0.31 }, 0)
       .set(hero, { visibility: "hidden" }, 0.89)
@@ -175,6 +186,31 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
           .set(frame, { visibility: "hidden" }, i + 1.89);
       }
     });
+    story.shiftChildren(opening);
+    story
+      .fromTo(
+        ".foilLight > div",
+        { xPercent: -100, opacity: 1 },
+        { xPercent: 100, duration: 0.29 },
+        0,
+      )
+      .to(
+        ".stripPainting",
+        { yPercent: -3, scale: 1.06, duration: opening, ease: "power1.inOut" },
+        0,
+      )
+      .to(
+        ".stripScene",
+        {
+          ...(CSS.supports("mask-image", "linear-gradient(black, transparent)")
+            ? { maskPosition: "100% 0%" }
+            : { opacity: 0 }),
+          duration: 0.3,
+          ease: "sine.inOut",
+        },
+        0.1,
+      )
+      .set(".stripScene", { autoAlpha: 0 }, opening);
     update.call(story);
 
     const jump = (id: string, smooth: boolean, focus: boolean) => {
@@ -184,7 +220,8 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
       focusTarget = focus ? index : undefined;
       const top =
         trigger.start +
-        ((index + 1) / duration) * (trigger.end - trigger.start);
+        ((opening + index + 1) / (opening + duration)) *
+          (trigger.end - trigger.start);
       window.scrollTo({ top, behavior: smooth ? "smooth" : "instant" });
     };
     const onClick = (event: MouseEvent) => {
@@ -215,7 +252,7 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
     return () => {
       stage.removeEventListener("click", onClick);
       window.removeEventListener("hashchange", hashJump);
-      hero.inert = pager.inert = false;
+      hero.inert = scene.inert = pager.inert = false;
       chapters.forEach((chapter, i) => {
         chapter.inert = false;
         links[i].removeAttribute("aria-current");

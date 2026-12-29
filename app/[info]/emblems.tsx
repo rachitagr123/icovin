@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowUpRight, Layers } from "lucide-react";
-import { documented } from "../data";
+import { featured } from "../data";
 import { palette } from "../objects";
 import { Seal } from "../identity";
 
@@ -148,7 +148,7 @@ function Engraving({ moon }: { moon: boolean }) {
 export function Emblems() {
   const [index, select] = useState(0);
   const [foil, reveal] = useState(false);
-  const p = documented[index];
+  const p = featured[index];
   return (
     <section id="designs" className="emblems" style={palette(p)}>
       <div className="wrap">
@@ -157,7 +157,7 @@ export function Emblems() {
             From line <em>to foil.</em>
           </h2>
           <div role="group" aria-label="Choose a design" className="chooseArt">
-            {documented.map((item, i) => (
+            {featured.map((item, i) => (
               <button
                 key={item.slug}
                 aria-pressed={i === index}
@@ -182,7 +182,7 @@ export function Emblems() {
               <Engraving moon={index === 0} />
               <div className="foilCrop" data-design={p.slug}>
                 <img
-                  src={"/images/" + p.slug + ".webp"}
+                  src={"/images/sachets/" + p.slug + ".webp"}
                   loading="lazy"
                   width="640"
                   height="800"

@@ -630,6 +630,7 @@ footer .invitation {
   transform: translateY(-50%);
   right: 0;
   width: 44%;
+  overflow-wrap: anywhere;
   height: var(--spacing);
   display: flex;
   align-items: center;
@@ -707,7 +708,7 @@ footer .invitation {
   .labelledFilm .layerFigure {
     grid-area: auto;
     --spacing: clamp(80px, 18vw, 113px);
-    height: calc(3 * var(--spacing) + 42px);
+    height: calc(max(2, var(--layers)) * var(--spacing) + 42px);
     width: min(100%, 580px);
     justify-self: center;
   }

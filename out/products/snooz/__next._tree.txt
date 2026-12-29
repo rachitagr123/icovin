@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/0k2inmkgoy3ik.css","style"]
+:HL["/_next/static/chunks/2mrkmp4z6wogg.css","style"]
 :HC["/",""]
 :HL["/images/snooz.webp","image",{"fetchPriority":"high"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"snooz","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"products","h":262208,"c":"$Q2"}]]
-0:{"b":"oKA-7ZxQyil0pzD_OjCv_","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"3a2QpDiGMch2GS7MNAKg9","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}

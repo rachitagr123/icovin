@@ -1,11 +1,11 @@
 "use client";
 import { useState, type CSSProperties } from "react";
 import { ChevronsLeftRight, MoveHorizontal } from "lucide-react";
-import { documented } from "./data";
+import { featured } from "./data";
 
 export function Portraits() {
   const [split, setSplit] = useState(50);
-  const [left, right] = documented;
+  const [left, right] = featured;
   return (
     <section
       className="portraits"
@@ -16,7 +16,7 @@ export function Portraits() {
         Explore {left.name} and {right.name}
       </h2>
       <div className="portraitsArt" aria-hidden="true">
-        {documented.map((p, i) => (
+        {featured.map((p, i) => (
           <div key={p.slug} className="portrait">
             <img
               src={i ? "/images/scene/open.webp" : "/images/scene/closed.webp"}
@@ -49,7 +49,7 @@ export function Portraits() {
         </span>
       </div>
       <div className="pairNames">
-        {documented.map((p, i) => {
+        {featured.map((p, i) => {
           const expanded = i ? split < 39 : split > 61;
           return (
             <a

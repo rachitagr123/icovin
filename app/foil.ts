@@ -1,5 +1,5 @@
 /**
- * A pressure-formed pouch and two layers of its torn seal.
+ * A pressure-formed sachet and two layers of its torn seal.
  * The canvas extends by 20% on every side to give the loose foil room to curl.
  * Coordinates on the package match the supplied portrait artwork (4 by 5).
  * Geometry is a function of the scroll position so the tear can be rewound.
@@ -40,7 +40,7 @@ vec3 foil(vec2 uv,float kind) {
        p.y-=.020*mouth;
        p.z=-.018-.011*mouth;
     } else if (kind<1.5) {
-       float tension=bell((y-.1)*12.);
+       float tension=bell((y-paper.w)*12.);
        p.y+=tension*(.012*mouth+.0023*spring);
        p.z+=tension*(.013*mouth+.0035*spring);
        p.x-=.004*tension*mouth;
@@ -52,7 +52,7 @@ vec3 foil(vec2 uv,float kind) {
        float lengthRolled=max(0.,reach-x);
        float arc=lengthRolled/radius;
        float spin=.34*sin(8.7*d)+release*.88+.13*spring;
-       float across=(y-.053)*1.25;
+       float across=(y-.5*paper.w)*1.25;
        p.x+=.018*d + lengthRolled-radius*sin(arc)+release*.124;
        p.y+=across*(cos(spin)-1.)-.148*(1.-exp2(-2.47*d));
        p.y+=.0037*spring+.011*sin(11.*d)*freed-.125*release*(.06+x);
@@ -100,7 +100,8 @@ void main(){
     vec3 lining=vec3(.96,.83,.66);
     if(part<.5){
         // Sliver of reflected light, then the occluded inside of the pack.
-        if(torn<.01)discard;
+        // Keep the lining inside the actual foil when the art has clear margins.
+        if(torn<.01 || texture2D(ink,st).a<.5)discard;
         float reflection=.54*lip+.115*exp2(-edge.x*230.);
         vec3 c=vec3(.033,.014,.018)+lining*reflection;
         gl_FragColor=vec4(c*torn,torn);
@@ -179,14 +180,14 @@ function smooth(a: number, b: number, n: number) {
   const x = Math.max(0, Math.min(1, (n - a) / (b - a)));
   return x * x * (3 - 2 * x);
 }
-function makePouch() {
+function makeSachet() {
   const vertices: number[] = [],
     triangles: number[] = [];
   const columns = 160;
   const cut = Array.from(
     { length: columns + 1 },
     (_, x) =>
-      0.1 +
+      0.094 + // Tear notch on the artwork. Keep the CSS clip aligned.
       Math.sin(1.57 * x) * 0.0009 +
       Math.sin(0.31 * x) * 0.0014 +
       Math.sin(8.7 * x + 0.74 * Math.cos(3.11 * x)) * 0.00115,
@@ -227,7 +228,7 @@ function makePouch() {
   };
 }
 
-let geometry: ReturnType<typeof makePouch> | undefined;
+let geometry: ReturnType<typeof makeSachet> | undefined;
 export function createFoil(canvas: HTMLCanvasElement) {
   const attrs: WebGLContextAttributes = {
     alpha: true,
@@ -276,7 +277,7 @@ export function createFoil(canvas: HTMLCanvasElement) {
     dispose();
     return;
   }
-  const { positions, indices, firstBody } = (geometry ??= makePouch());
+  const { positions, indices, firstBody } = (geometry ??= makeSachet());
   const count = indices.length;
   gl.useProgram(program);
   gl.bindBuffer(gl.ARRAY_BUFFER, mesh);

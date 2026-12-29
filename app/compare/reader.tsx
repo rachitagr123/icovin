@@ -1,13 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import {
-  documented,
-  ingredientKey,
-  label,
-  pending,
-  type Product,
-} from "../data";
+import { products, ingredientKey, label, pending, type Product } from "../data";
 import { palette } from "../objects";
 import { Inspect } from "../inspect";
 const views = ["Overview", "Ingredients", "Label status"];
@@ -24,18 +18,21 @@ function rows(p: Product, view: number) {
   return [
     ["Format", "Oral strip"],
     ...facts
-      .filter(([key]) => key === "Pack" || key === "Flavour")
-      .map(([k, v]) => [
-        k,
-        v === pending
-          ? "Pending"
-          : v.replace(" in the mockup", "").replace(" (mockup only)", ""),
-      ]),
+      .filter(([key]) => key === "Box" || key === "Flavour")
+      .map(([k, v]) => [k, v === pending ? "Pending" : v]),
   ];
 }
 export function Comparison() {
   const [view, change] = useState(0);
+  const [pair, setPair] = useState(products.slice(0, 2));
   useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const left =
+      products.find((p) => p.slug === params.get("left")) ?? products[0];
+    const right =
+      products.find((p) => p.slug === params.get("right") && p !== left) ??
+      products.find((p) => p !== left)!;
+    setPair([left, right]);
     const viewHash = () =>
       change(
         location.hash === "#ingredients"
@@ -65,7 +62,9 @@ export function Comparison() {
               history.replaceState(
                 history.state,
                 "",
-                ["#overview", "#ingredients", "#status"][i],
+                location.pathname +
+                  location.search +
+                  ["#overview", "#ingredients", "#status"][i],
               );
             }}
           >
@@ -73,13 +72,42 @@ export function Comparison() {
           </button>
         ))}
       </div>
+      <div className="pairPicker">
+        {pair.map((chosen, i) => (
+          <select
+            key={i}
+            aria-label={i === 0 ? "First strip" : "Second strip"}
+            value={chosen.slug}
+            onChange={(event) => {
+              const next = [...pair];
+              next[i] = products.find((p) => p.slug === event.target.value)!;
+              setPair(next);
+              const url = new URL(location.href);
+              url.searchParams.set("left", next[0].slug);
+              url.searchParams.set("right", next[1].slug);
+              history.replaceState(history.state, "", url);
+            }}
+          >
+            {products.map((p) => (
+              <option key={p.slug} value={p.slug} disabled={p === pair[1 - i]}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+        ))}
+      </div>
       <div className="duet">
-        {documented.map((p) => (
+        {pair.map((p) => (
           <article className="compareItem" key={p.slug} style={palette(p)}>
             <a
               className="compareArt"
               href={"/products/" + p.slug + "/"}
               aria-label={"View " + p.name}
+              style={
+                {
+                  "--scene": `url(/images/scene/${p.slug}.webp)`,
+                } as React.CSSProperties
+              }
             >
               <img
                 alt=""
@@ -111,13 +139,13 @@ export function Comparison() {
                         k
                       )}
                     </dt>
-                    <dd>{v}</dd>
+                    <dd>{v || "Not listed"}</dd>
                   </div>
                 ))}
               </dl>
               <noscript>
                 <p className="staticCompare">
-                  Mockup amounts · Serving size unconfirmed
+                  Box amounts · Serving size unconfirmed
                 </p>
                 <dl>
                   {p.ingredients.map(([name, amount]) => (
@@ -137,15 +165,15 @@ export function Comparison() {
         <p>
           {
             [
-              "Concept renders. Only Snooz and Visionz have product information in the supplied mockups.",
-              "Amounts are from the mockups. Serving size and daily reference values are unconfirmed.",
+              "Each sachet holds one strip. Compare ingredients to see the amounts listed on each box.",
+              "Amounts come from the box fronts. Serving size and daily reference values are unconfirmed.",
               "Full labels are pending. Open each product for the complete list of missing information.",
             ][view]
           }
         </p>
       </div>
       <div className="compareLinks">
-        {documented.map((p) => (
+        {pair.map((p) => (
           <a key={p.slug} href={"/products/" + p.slug + "/#label"}>
             {p.name} label <ArrowUpRight size={16} />
           </a>

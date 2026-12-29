@@ -56,7 +56,7 @@ export function ContactForm() {
                 />
                 <span>
                   {item.name} <ArrowUpRight size={22} />
-                  <small>Concept render</small>
+                  <small>Box front</small>
                 </span>
               </a>
             ) : (

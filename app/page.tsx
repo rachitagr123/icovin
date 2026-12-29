@@ -3,9 +3,9 @@ import { Coast } from "./coast";
 import "./company.css";
 
 const description =
-  "Meet Icovin, an Indian nutrition company making oral thin films for everyday life. Discover why we chose a strip and how it fits into a busy day.";
-const title = "Icovin — Wellness for life in motion";
-const images = ["/images/company/railway-1700.webp"];
+  "Icovin is an Indian nutrition company making supplement strips that dissolve on your tongue without water. Explore five different formulas.";
+const title = "Icovin — Dissolving supplement strips";
+const images = ["/images/company/strips-1254.webp"];
 export const metadata = {
   title: { absolute: title },
   description,
@@ -27,7 +27,7 @@ const chapters = [
     id: "format",
     name: "What we make",
     title: ["Paper", "thin."],
-    copy: "We put nutrients into a thin film that dissolves on your tongue without water. Each box holds 30 individually sealed strips. Take just one pouch with you.",
+    copy: "Each sachet holds one paper-thin strip. Slip a sachet into your pocket and leave the box at home.",
     link: "How strips work",
     href: "/how-strips-work/",
     alt: "An illustration of the thin, flexible film between two fingers.",
@@ -78,6 +78,48 @@ function SunSeal() {
   );
 }
 
+function StripIllustration() {
+  return (
+    <div className="stripScene">
+      <div className="stripPainting">
+        <picture>
+          <source
+            type="image/avif"
+            srcSet="/images/company/strips-740.avif 740w, /images/company/strips-1254.avif 1254w"
+            sizes="(max-aspect-ratio: 1/1) min(104vw, 49svh), min(60vw, 100svh)"
+          />
+          <img
+            src="/images/company/strips-1254.webp"
+            srcSet="/images/company/strips-740.webp 740w, /images/company/strips-1254.webp 1254w"
+            sizes="(max-aspect-ratio: 1/1) min(104vw, 49svh), min(60vw, 100svh)"
+            alt="A single thin strip slides out of an open sachet in front of the illustrated Snooz and Visionz boxes."
+            width={1254}
+            height={1254}
+            fetchPriority="high"
+          />
+        </picture>
+        <div className="foilLight" aria-hidden="true">
+          <div />
+        </div>
+        <a
+          className="snoozBox"
+          href="/products/snooz/"
+          aria-label="Explore Snooz for sleep and relaxation"
+        >
+          <ArrowUpRight aria-hidden="true" />
+        </a>
+        <a
+          className="visionzBox"
+          href="/products/visionz/"
+          aria-label="Explore Visionz for screen comfort"
+        >
+          <ArrowUpRight aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function CompanyHero() {
   return (
     <section className="companyHero" aria-labelledby="companyTitle">
@@ -89,29 +131,35 @@ function CompanyHero() {
             sizes="100vw"
           />
           <img
-            alt="A red mountain train crosses a stone viaduct at sunrise."
+            alt=""
             width={1672}
             height={941}
             src="/images/company/railway-1700.webp"
             srcSet="/images/company/railway-1000.webp 1000w, /images/company/railway-1700.webp 1672w"
             sizes="100vw"
-            fetchPriority="high"
+            fetchPriority="low"
           />
         </picture>
         <div className="paperWash" aria-hidden="true" />
       </div>
       <div className="companyLead">
         <h1 id="companyTitle">
-          <span>Wellness for</span> <em>life in motion.</em>
+          <span>Supplements</span> <em>in a strip.</em>
         </h1>
         <p>
-          We’re Icovin, an Indian nutrition company. We make supplements in thin
-          strips that dissolve on your tongue.
+          We’re Icovin, an Indian nutrition company. We make five kinds of
+          supplement strips that dissolve on your tongue without water.
         </p>
-        <a className="btn" href="/experience/">
-          Explore our strips <ArrowUpRight size={20} aria-hidden="true" />
-        </a>
+        <div className="stripActions">
+          <a className="btn" href="/products/">
+            Explore our strips <ArrowUpRight size={20} aria-hidden="true" />
+          </a>
+          <a className="openOne" href="/experience/">
+            Unwrap one
+          </a>
+        </div>
       </div>
+      <StripIllustration />
       <a className="purposeLink" href="#purpose">
         <span>
           <ArrowDown size={19} aria-hidden="true" />

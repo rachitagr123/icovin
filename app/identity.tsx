@@ -61,7 +61,7 @@ export function Seal({ slug }: { slug: string }) {
           <circle cx="20" cy="20" r="8" />
           <circle cx="20" cy="20" r="3" fill="currentColor" />
         </>
-      ) : slug === "zing" ? (
+      ) : slug === "sparkz" ? (
         <>
           <circle cx="20" cy="20" r="8" />
           {Array.from({ length: 16 }, (_, i) => (
@@ -72,7 +72,7 @@ export function Seal({ slug }: { slug: string }) {
             />
           ))}
         </>
-      ) : slug === "bloom" ? (
+      ) : slug === "wingz" ? (
         <>
           {Array.from({ length: 6 }, (_, i) => (
             <ellipse
@@ -109,9 +109,9 @@ export function World({ p, front = false }: { p: Product; front?: boolean }) {
           {Array.from(
             {
               length:
-                slug === "halo"
+                slug === "twelvz"
                   ? 4
-                  : slug === "bloom"
+                  : slug === "wingz"
                     ? 10
                     : slug === "visionz"
                       ? 16

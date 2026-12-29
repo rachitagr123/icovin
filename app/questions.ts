@@ -1,4 +1,4 @@
-import { documented } from "./data";
+import { products } from "./data";
 
 export const questions = [
   {
@@ -12,24 +12,30 @@ export const questions = [
     id: "range",
     question: "Which strips can I explore?",
     answer:
-      documented
-        .map((p) => p.name + " for " + p.goal.toLowerCase())
-        .join(" and ") +
-      ". The other three names in the collection are fictional packaging studies.",
+      products
+        .map((p) => p.name + " (" + p.goal.toLowerCase() + ")")
+        .join(", ") + ".",
     link: ["/products/", "Explore the collection"],
   },
   {
     id: "ingredients",
     question: "How do I compare ingredients?",
     answer:
-      "Choose Ingredients in the comparison view to see both lists together. The amounts come from the pack mockups. Serving sizes and daily reference values still need confirmation.",
+      "Choose Ingredients in the comparison view to see both lists together. The amounts come from the box fronts. Serving sizes and daily reference values still need confirmation.",
     link: ["/compare/#ingredients", "Compare ingredients"],
+  },
+  {
+    id: "box",
+    question: "What’s in a box?",
+    answer:
+      "Each sealed sachet holds one strip. Snooz, Visionz and Wingz come in boxes of 30. Twelvz contains 10. The Sparkz box count is pending.",
+    link: ["/how-strips-work/", "How strips work"],
   },
   {
     id: "labels",
     question: "Are the labels complete?",
     answer:
-      "We have partial information for two products. Each label lists the details still awaiting approval, including warnings, storage instructions and the FSSAI licence number.",
+      "We currently have the front of each box. Each label lists the details still awaiting approval, including warnings, storage instructions and the FSSAI licence number.",
     link: ["/products/#label", "Read label details"],
   },
   {
@@ -42,7 +48,7 @@ export const questions = [
     id: "artwork",
     question: "Is this the final packaging?",
     answer:
-      "The foil, colours and illustrations are concept renders. The artwork doesn’t tell you a strip’s flavour, ingredients or size.",
+      "The collection shows our box fronts. The sachets and loose strips are illustrations.",
     link: ["/about/#designs", "Explore the artwork"],
   },
   {

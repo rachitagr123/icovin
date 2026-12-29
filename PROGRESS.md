@@ -56,3 +56,7 @@ Consolidated source art, web assets, design references, brief and walkthrough in
 Added six labelled, selectable film layers across Snooz and Visionz. Search and Compare open the matching explanation. Added static text for browsers with scripting disabled and kept provisional amounts separate from the general descriptions. Sources are in CONTENT.md.
 
 Verified 16 pages and 884 local references. Chromium, WebKit and selected axe-core checks passed. Checked the ingredient views between 320 and 1366 pixels, including keyboard selection and deep links.
+
+## Packaging update
+
+The homepage leads with two linked box illustrations and an open sachet. Scrolling reveals the original railway, company story and coastal sequence. All five supplied products now have box views, individual sachet animations, searchable ingredient layers and shareable comparisons. The catalogue is a preview. See CONTENT.md for unconfirmed label details.

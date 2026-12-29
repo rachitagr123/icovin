@@ -229,18 +229,18 @@
     animation: zoomOut 1.7s cubic-bezier(0.14, 0.72, 0.12, 1) both;
   }
   .visionz .orbitWorld,
-  .bloom .orbitWorld,
-  .halo .orbitWorld,
-  .zing .orbitWorld {
+  .wingz .orbitWorld,
+  .twelvz .orbitWorld,
+  .sparkz .orbitWorld {
     animation: unwind 20s ease-in-out alternate infinite;
   }
-  .bloom .orbitWorld {
+  .wingz .orbitWorld {
     animation-duration: 15s;
   }
-  .zing .orbitWorld {
+  .sparkz .orbitWorld {
     animation-duration: 9s;
   }
-  .halo .orbitWorld {
+  .twelvz .orbitWorld {
     animation-duration: 24s;
   }
   .surround.snooz .ribbon,
@@ -544,7 +544,7 @@
   .dial span {
     display: none;
   }
-  .zing .orbitWorld {
+  .sparkz .orbitWorld {
     top: 69%;
     left: 50%;
   }

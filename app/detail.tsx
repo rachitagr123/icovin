@@ -44,7 +44,9 @@ export function Detail({ p }: { p: Product }) {
             </div>
           </div>
         </div>
-        <small>Concept render</small>
+        <small>
+          {p.strips ? `${p.strips} sachets · ` : ""}1 strip per sachet
+        </small>
       </div>
       <Ingredients p={p} />
       {real && <Instructions />}

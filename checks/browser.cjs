@@ -6,7 +6,7 @@ const base = "http://127.0.0.1:" + (process.env.PORT || 4173);
 const output =
   process.env.SCREENSHOT_DIR ||
   path.resolve(__dirname, "../outputs/screenshots");
-const products = ["snooz", "visionz", "zing", "bloom", "halo"];
+const products = ["snooz", "visionz", "sparkz", "wingz", "twelvz"];
 const routes = [
   "",
   "experience",
@@ -79,10 +79,32 @@ async function company(p, reduced) {
     await p.locator("main .packLink,main .rig,main .productIndex").count(),
     0,
   );
+  assert.match(
+    await p.locator("#companyTitle").textContent(),
+    /supplements\s+in a strip/i,
+  );
   assert.equal(
-    await p.locator(".companyLead a").getAttribute("href"),
+    await p.locator(".companyLead .btn").getAttribute("href"),
+    "/products/",
+  );
+  assert.equal(
+    await p.locator(".openOne").getAttribute("href"),
     "/experience/",
   );
+  await p.locator(".stripPainting img").evaluate((img) => img.decode());
+  for (const slug of ["snooz", "visionz"]) {
+    const box = p.locator(`.stripPainting .${slug}Box`);
+    assert.equal(await box.getAttribute("href"), `/products/${slug}/`);
+    assert(
+      await box.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return el.contains(
+          document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2),
+        );
+      }),
+      slug + " box should be tappable",
+    );
+  }
   assert.equal(await p.locator(".dayChapter").count(), 3);
   assert.equal(await p.locator(".homeJump").innerText(), "Home");
   await p.locator(".dawn img").evaluate((img) => img.decode());
@@ -129,6 +151,16 @@ async function company(p, reduced) {
   await scroll(p, ".companyClose");
   await p.locator(".coastArt img").evaluate((img) => img.decode());
   assert(await p.locator(".companyClose .btn").isVisible());
+  await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await p.waitForFunction(() => {
+    const scene = document.querySelector(".stripScene");
+    return (
+      !scene.inert &&
+      getComputedStyle(scene).visibility === "visible" &&
+      !scene.closest(".companyHero").inert
+    );
+  });
+  await p.locator(".visionzBox").click({ trial: true });
 }
 
 async function experience(p, width, height, reduced) {
@@ -213,7 +245,7 @@ async function experience(p, width, height, reduced) {
   await selection("visionz");
   await name.press("ArrowLeft");
   await p.locator(".galleryNav button").first().press("ArrowLeft");
-  await selection("halo");
+  await selection("twelvz");
   await p.waitForTimeout(900);
   const box = await p.locator(".spread").boundingBox();
   const y = box.y + box.height / 2;
@@ -388,8 +420,8 @@ async function visit(browser, width, height, reduced = false) {
       if (route === "products") {
         const choices = p.locator(".panoramaFilter button");
         for (const [i, n] of [
-          [1, 2],
-          [2, 3],
+          [1, 4],
+          [2, 1],
           [0, 5],
         ]) {
           await choices.nth(i).click();
@@ -422,6 +454,16 @@ async function visit(browser, width, height, reduced = false) {
         const modes = p.locator(".compareModes button");
         await modes.nth(1).click();
         assert.equal(await p.locator(".duet dt").count(), 6);
+        await p.getByLabel("Second strip").selectOption("twelvz");
+        assert.match(await p.locator(".duet").innerText(), /1,500 mcg/);
+        await p.getByLabel("First strip").selectOption("wingz");
+        assert.equal(await p.locator(".duet dt").count(), 5);
+        await p.reload();
+        await p.waitForFunction(
+          () => document.querySelector(".pairPicker select")?.value === "wingz",
+        );
+        await p.getByLabel("First strip").selectOption("snooz");
+        await p.getByLabel("Second strip").selectOption("visionz");
         await p.locator(".inspect").first().click();
         await p.getByRole("button", { name: "Zoom in" }).click();
         assert.equal(
@@ -503,6 +545,11 @@ async function fallbacks(browser) {
   await q.locator(".homeJump").tap();
   await q.waitForURL(base + "/");
   await q.locator(".companyLead .btn").tap();
+  await q.waitForURL(base + "/products/");
+  assert.equal(await q.locator(".sceneLink").count(), 5);
+  await q.locator("header .wordmark").tap();
+  await q.waitForURL(base + "/");
+  await q.locator(".openOne").tap();
   await q.waitForURL(base + "/experience/");
   await q.locator("header .wordmark").tap();
   await q.waitForURL(base + "/");

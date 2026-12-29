@@ -46,9 +46,9 @@ const { webkit } = require("playwright"),
         "compare",
         "products/snooz",
         "products/visionz",
-        "products/zing",
-        "products/bloom",
-        "products/halo",
+        "products/sparkz",
+        "products/wingz",
+        "products/twelvz",
         "how-strips-work",
         "about",
         "faq",
@@ -104,7 +104,7 @@ const { webkit } = require("playwright"),
           await ss("gallery", 940);
           await press(".panoramaFilter button:nth-child(2)");
           await p.waitForFunction(
-            () => document.querySelectorAll(".sceneLink").length === 2,
+            () => document.querySelectorAll(".sceneLink").length === 4,
           );
           await press(".findTrigger");
           await p.locator(".finder input").fill("lutein");

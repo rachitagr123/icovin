@@ -7,13 +7,13 @@ import { count, palette } from "../objects";
 import { useArtworkChange } from "../art-transition";
 import { Seal } from "../identity";
 
-const groups = ["All", "With ingredients", "Design studies"];
+const groups = ["All", "Blends", "Single nutrient"];
 
 export function CollectionGallery() {
   const [group, choose] = useState(0);
   const changeArtwork = useArtworkChange();
   const shown = products.filter(
-    (p) => group === 0 || Boolean(p.ingredients.length) === (group === 1),
+    (p) => group === 0 || p.ingredients.length > 1 === (group === 1),
   );
   return (
     <section className="panorama" id="products">
@@ -61,16 +61,16 @@ export function CollectionGallery() {
                 alt=""
                 width={388}
                 height={485}
-                style={{ viewTransitionName: "pouch-" + p.slug }}
+                style={{ viewTransitionName: "sachet-" + p.slug }}
               />
             </span>
             <span className="sceneName">
               <Seal slug={p.slug} />
               <strong>{p.name}</strong>
               <span>{p.goal}</span>
-              {!!p.ingredients.length && group === 1 && (
-                <small>{p.ingredients.map((a) => a[0]).join(" · ")}</small>
-              )}
+              <small>
+                {p.strips ? p.strips + " strips" : p.flavour + " flavour"}
+              </small>
             </span>
             <ArrowUpRight aria-hidden="true" />
           </a>
@@ -78,13 +78,14 @@ export function CollectionGallery() {
       </div>
       <div className="panoramaNote">
         <small role="status">
-          {shown.length} concept renders · Final labels pending
+          {shown.length} {shown.length === 1 ? "formula" : "formulas"} · Final
+          labels pending
         </small>
         <a className="compareShortcut" href="/experience/">
           Unwrap a strip <ArrowUpRight size={20} />
         </a>
         <a className="compareShortcut" href="/compare/">
-          Compare Snooz and Visionz <MoveHorizontal size={20} />
+          Compare strips <MoveHorizontal size={20} />
         </a>
       </div>
     </section>

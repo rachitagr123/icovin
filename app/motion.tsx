@@ -178,7 +178,7 @@ export function Motion() {
             });
           };
           requestAnimationFrame(() => {
-            if (!disposed) void initFoil();
+            if (!disposed && rig.querySelector(".foilCanvas")) void initFoil();
           });
         }
         if (home && rig) {
@@ -286,14 +286,20 @@ export function Motion() {
             )
             .fromTo(
               ".secondAct > *",
-              { yPercent: releasePoint, scale: 0.77, opacity: 0 },
+              { yPercent: releasePoint, scale: 0.5, opacity: 0 },
               { opacity: 1, duration: 0.009 },
               0.284,
             )
             .to(
               ".secondAct > *",
-              { yPercent: -17, scale: 1, duration: 0.071, ease: "power1.out" },
+              { yPercent: -17, duration: 0.071, ease: "power1.out" },
               0.285,
+            )
+            // Wait until the lower corners clear the single-strip sachet.
+            .to(
+              ".secondAct > *",
+              { scale: 1, duration: 0.064, ease: "power1.inOut" },
+              0.314,
             )
             .to(
               ".secondAct > *",
@@ -549,9 +555,9 @@ export function Motion() {
             ? { rotation: angle * 2, yPercent: 32, scale: 1.24 }
             : detail.closest(".visionz")
               ? { rotation: 0, rotationY: -32, yPercent: 20, scale: 1.42 }
-              : detail.closest(".zing")
+              : detail.closest(".sparkz")
                 ? { rotation: 24, rotationX: -16, yPercent: 38, scale: 1.16 }
-                : detail.closest(".bloom")
+                : detail.closest(".wingz")
                   ? { rotation: -16, rotationY: 26, yPercent: 28, scale: 1.3 }
                   : {
                       rotation: -33,

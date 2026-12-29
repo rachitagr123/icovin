@@ -67,7 +67,7 @@ function Story({ about }: { about: boolean }) {
             <p>
               {about
                 ? "Our story begins with a strip small enough to hold between two fingers. At Icovin, an Indian supplement brand, we’ve built our collection around this one format."
-                : "An oral thin film is a small sheet that dissolves on your tongue. Follow a single strip from the moment you lift it out of the pouch."}
+                : "An oral thin film is a small sheet that dissolves on your tongue. Follow a single strip from the moment you take it out of its sachet."}
             </p>
             <a href={about ? "#designs" : "#how"} className="btn">
               {about ? "Explore the artwork" : "See the steps"}{" "}

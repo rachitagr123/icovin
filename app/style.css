@@ -340,19 +340,20 @@ footer nav a:hover:after,
 .sachet {
   isolation: isolate;
 }
+/* Match the 9.4% tear line in foil.ts for the flat fallback. */
 .sachet .lower {
   clip-path: polygon(
-    0 10%,
-    7% 10.6%,
-    12% 10.3%,
-    17% 10.8%,
-    36% 10%,
-    48% 10.4%,
-    55% 10%,
-    67% 10.6%,
-    72% 10%,
-    88% 10.6%,
-    100% 10%,
+    0 9.4%,
+    7% 10%,
+    12% 9.7%,
+    17% 10.2%,
+    36% 9.4%,
+    48% 9.8%,
+    55% 9.4%,
+    67% 10%,
+    72% 9.4%,
+    88% 10%,
+    100% 9.4%,
     100% 100%,
     0 100%
   );
@@ -361,26 +362,26 @@ footer nav a:hover:after,
   position: absolute;
   inset: 0;
   pointer-events: none;
-  transform-origin: 100% 10%;
+  transform-origin: 100% 9.4%;
   clip-path: polygon(
     0 0,
     100% 0,
-    100% 10.25%,
-    88% 10.85%,
-    72% 10.25%,
-    67% 10.85%,
-    55% 10.25%,
-    48% 10.65%,
-    36% 10.25%,
-    17% 11.05%,
-    12% 10.55%,
-    7% 10.85%,
-    0 10.25%
+    100% 9.65%,
+    88% 10.25%,
+    72% 9.65%,
+    67% 10.25%,
+    55% 9.65%,
+    48% 10.05%,
+    36% 9.65%,
+    17% 10.45%,
+    12% 9.95%,
+    7% 10.25%,
+    0 9.65%
   );
 }
 .glint {
   position: absolute;
-  inset: 11% 3% 1.7%;
+  inset: 1% 14.5% 1%;
   background: linear-gradient(
       108deg,
       transparent 35%,
@@ -393,6 +394,9 @@ footer nav a:hover:after,
   mix-blend-mode: plus-lighter;
   pointer-events: none;
   opacity: 0.69;
+}
+.sachet[data-single="true"] .glint {
+  inset: 10% 14% 8%;
 }
 .heroBar {
   display: flex;
