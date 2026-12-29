@@ -1,23 +1,14 @@
 .homeJump {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  transition: background 0.25s;
-}
-.homeJump:hover {
-  background: #ffedd820;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
 }
 .masthead .desktop .homeJump:after {
-  display: none;
+  bottom: calc(50% - 1em);
 }
 .masthead .desktop {
   left: 48%;
   gap: clamp(16px, 2.65vw, 56px);
-}
-.masthead .desktop .homeJump {
-  margin-inline: -10px;
 }
 .footRow nav {
   flex-wrap: wrap;
@@ -39,7 +30,7 @@
     display: none;
   }
   .masthead .desktop .homeJump {
-    margin-inline: 0;
+    margin-inline: 4px;
   }
   .masthead .mobile nav {
     max-height: calc(100svh - var(--nav) - 8px);
@@ -59,7 +50,7 @@
     margin-right: -8px;
   }
   .masthead > .outlineBtn {
-    padding-inline: 12px;
+    padding-inline: 10px;
   }
 }
 @media (max-width: 345px) {

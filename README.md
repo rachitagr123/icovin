@@ -16,11 +16,11 @@ The previous edition’s archive includes [the opening](outputs/screenshots/Open
 
 ## Company homepage
 
-The root route introduces Icovin. The logo and Home icon return here. **Discover our purpose** opens the first of three chapters. Scroll or use the chapter dots to move between the commuter, strip and family scenes. **Explore our strips** opens the original interactive experience at `/experience/`. **Collection** leads directly to `/products/`.
+The root route introduces Icovin. The logo and Home link return here. **Discover our purpose** opens the first of three chapters. Scroll or use the chapter dots to move between the commuter, strip and family scenes. **Explore our strips** opens the original interactive experience at `/experience/`. **Collection** leads directly to `/products/`.
 
-Edit the proposed mission and format copy in [app/page.tsx](app/page.tsx). The owner specified 30 individually pouched strips per box. Confirm the copy and packaging against the approved labels before public release. The people and cityscape are generated illustrations. The people are fictional.
+Edit the proposed mission and format copy in [app/page.tsx](app/page.tsx). The owner specified 30 individually pouched strips per box. Confirm the copy and packaging against the approved labels before public release. The mountain railway, chapter scenes and city are generated watercolor illustrations. The people are fictional.
 
-The static HTML has all three chapters. [Company motion](app/company-motion.ts) stages the same sections with native scrolling on supported screens. Reduced motion, short landscape windows and disabled scripts keep the reading layout. Generated originals stay under `assets/originals/company`. The deployable WebPs live in `public/images/company`.
+The static HTML has all three chapters. [Company motion](app/company-motion.ts) stages the same sections with native scrolling on supported screens. Reduced motion, short landscape windows and disabled scripts keep the reading layout. Generated originals stay under `assets/originals/company`. The deployment uses responsive AVIF and WebP files in `public/images/company`. The moving windows and clock hands in `app/page.tsx` align to the 1200 × 600 coordinate system of the coastal painting. Adjust the coordinates if the artwork changes.
 
 ## Fourth edition
 

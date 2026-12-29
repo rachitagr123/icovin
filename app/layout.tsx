@@ -11,7 +11,6 @@ import "./horizon.css";
 import "./compare.css";
 import "./find.css";
 import "./navigation.css";
-import { House } from "lucide-react";
 import { Find } from "./find";
 import { MenuButton } from "./menu";
 import { Motion } from "./motion";
@@ -52,8 +51,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     </a>
   ));
   const home = (
-    <a href="/" className="homeJump" aria-label="Home" title="Home">
-      <House size={20} aria-hidden="true" />
+    <a href="/" className="homeJump">
+      Home
     </a>
   );
   const experience = <a href="/experience/">Strip experience</a>;

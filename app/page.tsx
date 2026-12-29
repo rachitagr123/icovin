@@ -5,7 +5,7 @@ import "./company.css";
 const description =
   "Meet Icovin, an Indian nutrition company making oral thin films for everyday life. Discover why we chose a strip and how it fits into a busy day.";
 const title = "Icovin — Wellness for life in motion";
-const images = ["/images/company/dawn-1700.webp"];
+const images = ["/images/company/railway-1700.webp"];
 export const metadata = {
   title: { absolute: title },
   description,
@@ -82,15 +82,23 @@ function CompanyHero() {
   return (
     <section className="companyHero" aria-labelledby="companyTitle">
       <div className="dawn">
-        <img
-          alt=""
-          width={1672}
-          height={941}
-          src="/images/company/dawn-1700.webp"
-          srcSet="/images/company/dawn-1000.webp 1000w, /images/company/dawn-1700.webp 1672w"
-          sizes="100vw"
-          fetchPriority="high"
-        />
+        <picture>
+          <source
+            type="image/avif"
+            srcSet="/images/company/railway-1000.avif 1000w, /images/company/railway-1700.avif 1672w"
+            sizes="100vw"
+          />
+          <img
+            alt="A red mountain train crosses a stone viaduct at sunrise."
+            width={1672}
+            height={941}
+            src="/images/company/railway-1700.webp"
+            srcSet="/images/company/railway-1000.webp 1000w, /images/company/railway-1700.webp 1672w"
+            sizes="100vw"
+            fetchPriority="high"
+          />
+        </picture>
+        <div className="paperWash" aria-hidden="true" />
       </div>
       <div className="companyLead">
         <h1 id="companyTitle">
@@ -121,6 +129,62 @@ function City() {
       <div className="cityView" aria-hidden="true">
         <Coast />
         <svg viewBox="0 0 1200 600">
+          {/* Keep the glass and hands registered to the waterfront's own coordinates. */}
+          <g fill="#ffe2a3" className="windowLight">
+            {[
+              [111, 223, 7, 23],
+              [122, 226, 7, 22],
+              [191, 241, 9, 20],
+              [204, 242, 8, 20],
+              [196, 300, 8, 23],
+              [207, 301, 7, 22],
+              [190, 361, 9, 25],
+              [204, 361, 9, 25],
+              [274, 289, 8, 12],
+              [286, 289, 8, 12],
+              [275, 369, 10, 18],
+              [287, 369, 8, 18],
+              [335, 296, 7, 13],
+              [345, 298, 6, 13],
+              [364, 348, 6, 15],
+              [382, 350, 7, 15],
+              [486, 327, 10, 9],
+              [506, 329, 10, 9],
+              [544, 336, 8, 9],
+              [566, 338, 8, 8],
+            ].map(([x, y, width, height]) => (
+              <rect
+                key={x + "-" + y}
+                x={x}
+                y={y}
+                width={width}
+                height={height}
+                rx=".8"
+              />
+            ))}
+          </g>
+          <g transform="translate(652.5 290.2)">
+            <circle r="5.4" fill="#fff3d8" />
+            <g stroke="#593628" strokeLinecap="round">
+              <path className="towerMinute" d="M0 0V-4.8" strokeWidth="1.05" />
+              <path
+                className="towerHour"
+                d="M0 0L-2.9 -1.6"
+                strokeWidth="1.45"
+              />
+            </g>
+          </g>
+          <g
+            className="seaLight"
+            fill="none"
+            stroke="#fff4ce"
+            strokeLinecap="round"
+          >
+            <path d="M420 464h24m7 0h9m50 -32h19m-47 13h21m15 0h5" />
+            <path d="M504 476h19m35 -29h13m-18 26h37m-11 -36h17" />
+            <path d="M612 470h24m-24 -52h18m39 38h28m10 0h8" />
+            <path d="M764 448h31m16 0h14m-35 32h25m49 -59h26" />
+          </g>
           <g className="seabirds" fill="#563a31">
             {[
               [0, 0, 1],
@@ -173,14 +237,23 @@ export default function Home() {
                 </h2>
               </div>
               <div className="dayFrame">
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  alt={c.alt}
-                  width={1774}
-                  height={887}
-                  src="/images/company/chapters-1800.webp"
-                />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcSet="/images/company/journey-1160.avif 1160w, /images/company/journey-1800.avif 1774w"
+                    sizes="(max-aspect-ratio: 1/1) 86svh, min(93vw, 144svh)"
+                  />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    alt={c.alt}
+                    width={1774}
+                    height={887}
+                    src="/images/company/journey-1800.webp"
+                    srcSet="/images/company/journey-1160.webp 1160w, /images/company/journey-1800.webp 1774w"
+                    sizes="(max-aspect-ratio: 1/1) 86svh, min(93vw, 144svh)"
+                  />
+                </picture>
               </div>
               <div className="dayReason">
                 <p>{c.copy}</p>

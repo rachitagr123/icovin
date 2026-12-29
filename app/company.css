@@ -1,9 +1,26 @@
 /* Static layout first. Scroll choreography takes over only when the copy fits. */
 body:has(.companyReel) {
   --ivory: #fff5e7;
+  --clay: #822f21;
+  --merlot: #47151a;
   --corner: clamp(26px, 4.6vw, 90px);
   background: var(--ivory);
   padding-bottom: clamp(10px, 1.5vw, 32px);
+}
+body:has(.companyReel) .masthead {
+  color: var(--ink);
+  font-weight: 520;
+}
+body:has(.companyReel) .masthead > .outlineBtn {
+  background-color: var(--merlot);
+  color: var(--ivory);
+  border-color: transparent;
+}
+body:has(.companyReel) .masthead > .outlineBtn:hover {
+  background-color: var(--clay);
+}
+body:has(.companyReel) .findTrigger:hover {
+  background-color: #5215140d;
 }
 body:has(.companyReel) #content {
   background: #1c0d0f;
@@ -11,6 +28,37 @@ body:has(.companyReel) #content {
 body:has(.companyReel) footer {
   margin-inline: clamp(10px, 1.5vw, 32px);
   border-radius: calc(var(--corner) * 0.65);
+  color: var(--ink);
+  --tone: var(--clay);
+  background: linear-gradient(170deg, #f6e4cb, #f7e7d7 48%, #ebc8ab);
+}
+body:has(.companyReel) footer .satin {
+  mix-blend-mode: luminosity;
+  opacity: 0.075;
+}
+body:has(.companyReel) footer .invitation .loop {
+  color: var(--clay);
+  opacity: 0.32;
+}
+body:has(.companyReel) footer .invitation a:hover {
+  color: #9a462a;
+}
+body:has(.companyReel) footer .signature {
+  color: #a8582f;
+}
+body:has(.companyReel) footer .signature svg {
+  filter: none;
+}
+body:has(.companyReel) footer .signature::before,
+body:has(.companyReel) footer .signature::after {
+  background: linear-gradient(90deg, transparent, #aa6448);
+}
+body:has(.companyReel) footer .fineprint {
+  border-color: #571c192e;
+}
+body:has(.companyReel) footer .fineprint img {
+  filter: grayscale(1) sepia(0.6);
+  mix-blend-mode: multiply;
 }
 .companyReel {
   --gutter: 7vw;
@@ -23,38 +71,48 @@ body:has(.companyReel) footer {
 .companyHero {
   position: relative;
   min-height: 100svh;
+  color: var(--ink);
   display: flex;
   align-items: center;
   isolation: isolate;
   padding: max(var(--nav), 11svh) var(--gutter) max(104px, 12svh);
 }
 .dawn,
-.dawn::after {
+.paperWash {
   position: absolute;
   inset: 0;
   overflow: hidden;
 }
 .dawn {
   z-index: -1;
-  background: #351816;
+  background: var(--ivory);
+}
+.dawn picture {
+  display: block;
+  height: 100%;
 }
 .dawn img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 61% 25%;
+  object-position: 50% 51%;
 }
-.dawn::after {
-  content: "";
+.paperWash {
   background:
-    linear-gradient(
-      to bottom,
-      #20080c75,
-      transparent 21%,
-      transparent 68%,
-      #18070999
+    linear-gradient(180deg, #fff5e7cc, transparent 19%),
+    radial-gradient(
+      ellipse 43% 58% at 19% 60%,
+      #fff5e7ba 22%,
+      #fff5e799 64%,
+      transparent 100%
     ),
-    linear-gradient(90deg, #24080968, #2f0e0b29 42%, transparent 66%);
+    radial-gradient(
+      ellipse 34% 28% at 6% 99%,
+      #fff5e7e3 10%,
+      #fff5e773 58%,
+      transparent
+    ),
+    linear-gradient(90deg, #fff5e730 23%, transparent 64%);
 }
 .companyLead {
   margin-top: 3svh;
@@ -71,7 +129,7 @@ body:has(.companyReel) footer {
   width: fit-content;
 }
 .companyLead em {
-  color: #ffdbaf;
+  color: var(--clay);
 }
 .companyLead p {
   max-width: min(42vw, 25em);
@@ -88,10 +146,15 @@ body:has(.companyReel) footer {
   gap: 1.3em;
 }
 .companyLead .btn {
-  background: var(--ivory);
+  color: var(--ivory);
+  background: var(--merlot);
 }
 .companyLead .btn:hover {
-  background: #ffdbaf;
+  background: var(--clay);
+}
+.companyLead .btn:focus-visible,
+body:has(.companyReel) .masthead > .outlineBtn:focus-visible {
+  outline-color: var(--ink);
 }
 .purposeLink {
   position: absolute;
@@ -109,7 +172,7 @@ body:has(.companyReel) footer {
   border-radius: 50%;
   height: 41px;
   width: 41px;
-  border: 1px solid #ffebd980;
+  border: 1px solid #47151a8c;
   transition:
     transform 0.45s,
     border-color 0.45s;
@@ -119,7 +182,11 @@ body:has(.companyReel) footer {
   border-color: currentColor;
 }
 .sunSeal {
-  color: #ffddb8;
+  color: var(--merlot);
+  background: #fff4ddec;
+  border-radius: 50%;
+  padding: 5px;
+  box-shadow: 0 2px 12px #381b1621;
   position: absolute;
   right: 4.15vw;
   bottom: 4.9svh;
@@ -310,6 +377,14 @@ body:has(.companyReel) footer {
   inset: 0;
   width: 100%;
 }
+.cityView .windowLight {
+  mix-blend-mode: screen;
+  opacity: 0.72;
+}
+.windowLight rect,
+.seaLight path {
+  opacity: 0;
+}
 .seabirds {
   transform: translate(850px, 130px);
 }
@@ -321,7 +396,7 @@ body:has(.companyReel) footer {
 }
 .companyClose h2 em {
   margin-left: 0.73em;
-  color: #74291c;
+  color: var(--clay);
 }
 .companyClose .btn {
   margin-top: clamp(34px, 3.7vw, 68px);
@@ -356,20 +431,23 @@ body:has(.companyReel) footer {
     align-items: flex-end;
   }
   .dawn img {
-    height: 70%;
-    object-position: 77% 18%;
+    height: 60%;
+    object-position: 84% 56%;
   }
-  .dawn {
-    background: #200c0e;
-  }
-  .dawn::after {
+  .paperWash {
     background: linear-gradient(
-      #17050aae,
-      transparent 20%,
-      transparent 31%,
-      #200c0e66 46%,
-      #200c0e 69%
+      #fff5e7 0%,
+      #fff5e794 9%,
+      transparent 21%,
+      transparent 39%,
+      #fff5e7c9 50%,
+      var(--ivory) 59%
     );
+  }
+  .sunSeal {
+    background: none;
+    box-shadow: none;
+    padding: 0;
   }
   .companyLead {
     margin: 0;
@@ -450,6 +528,18 @@ body:has(.companyReel) footer {
   }
 }
 @media (max-height: 700px) and (orientation: portrait) {
+  .dawn img {
+    height: 52%;
+  }
+  .paperWash {
+    background: linear-gradient(
+      #fff5e7ed 0%,
+      transparent 22%,
+      transparent 34%,
+      #fff5e7df 43%,
+      var(--ivory) 52%
+    );
+  }
   .companyHero {
     padding-top: 36svh;
     padding-bottom: 84px;

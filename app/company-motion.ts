@@ -24,15 +24,15 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
       const right = stage.clientWidth - left - first.offsetWidth;
       return `inset(${top}px ${right}px ${bottom}px ${left}px round ${getComputedStyle(first).borderRadius})`;
     };
-    // Follow the face as the full-bleed photograph folds into the frame.
+    // Keep the engine in the frame as the landscape folds into a portrait.
     // Work in rendered pixels so portrait and ultrawide crops share a focal point.
-    const photo = hero.querySelector<HTMLImageElement>(".dawn img")!;
+    const landscape = hero.querySelector<HTMLImageElement>(".dawn img")!;
     const reframe = (axis: 0 | 1) => {
-      const width = photo.offsetWidth,
-        height = photo.offsetHeight;
+      const width = landscape.offsetWidth,
+        height = landscape.offsetHeight;
       const ratio =
-        Number(photo.getAttribute("width")) /
-        Number(photo.getAttribute("height"));
+        Number(landscape.getAttribute("width")) /
+        Number(landscape.getAttribute("height"));
       const extent = axis
         ? Math.max(height, width / ratio)
         : Math.max(width, height * ratio);
@@ -40,14 +40,15 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
       const offset = axis ? first.offsetTop : first.offsetLeft;
       const size = axis ? first.offsetHeight : first.offsetWidth;
       const position =
-        parseFloat(getComputedStyle(photo).objectPosition.split(" ")[axis]) /
-        100;
-      const eye =
-        extent * (axis ? 0.23 : 0.75) + (viewport - extent) * position;
+        parseFloat(
+          getComputedStyle(landscape).objectPosition.split(" ")[axis],
+        ) / 100;
+      const engine =
+        extent * (axis ? 0.59 : 0.7) + (viewport - extent) * position;
       return g.utils.clamp(
         offset + size - viewport,
         offset,
-        offset + size * (axis ? 0.34 : 0.59) - eye,
+        offset + size * (axis ? 0.55 : 0.46) - engine,
       );
     };
     let current = -2;
@@ -93,7 +94,7 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
         0,
       )
       .to(
-        photo,
+        landscape,
         {
           x: () => reframe(0),
           y: () => reframe(1),
@@ -107,6 +108,7 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
         { rotation: 110, svgOrigin: "65 65", duration: 0.5 },
         0,
       )
+      .to(".paperWash", { opacity: 0, duration: 0.22 }, 0.2)
       .to(".purposeLink, .sunSeal", { autoAlpha: 0, duration: 0.25 }, 0)
       .to(".companyLead", { yPercent: -21, autoAlpha: 0, duration: 0.31 }, 0)
       .set(hero, { visibility: "hidden" }, 0.89)
@@ -237,6 +239,64 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
       { scale: 0.85, yPercent: 12, duration: 0.72, ease: "power1.out" },
       0,
     )
+    .from(
+      ".companyClose h2 > *",
+      {
+        xPercent: (i) => (i ? 15 : -15),
+        yPercent: 60,
+        autoAlpha: 0,
+        duration: 0.32,
+        stagger: 0.07,
+        ease: "power2.out",
+      },
+      0.35,
+    )
+    .from(".companyClose .btn", { y: 28, duration: 0.27 }, 0.71);
+  // Anchor the little movements to the painted skyline. Its share of the
+  // closing section changes considerably between a phone and a large screen.
+  g.timeline({
+    scrollTrigger: {
+      trigger: ".coastArt",
+      start: "center bottom",
+      end: "center top",
+      scrub: 0.22,
+    },
+    defaults: { ease: "none" },
+  })
+    .fromTo(
+      ".towerMinute",
+      { attr: { transform: "rotate(0)" } },
+      { attr: { transform: "rotate(360)" }, duration: 0.8 },
+      0.08,
+    )
+    .fromTo(
+      ".towerHour",
+      { attr: { transform: "rotate(0)" } },
+      { attr: { transform: "rotate(30)" }, duration: 0.8 },
+      0.08,
+    )
+    .to(
+      ".windowLight rect",
+      {
+        opacity: 0.92,
+        duration: 0.12,
+        stagger: { each: 0.032, repeat: 1, yoyo: true },
+        ease: "sine.inOut",
+      },
+      0.08,
+    )
+    .fromTo(
+      ".seaLight path",
+      { opacity: 0, x: -8 },
+      {
+        opacity: 0.78,
+        x: 8,
+        duration: 0.095,
+        stagger: { each: 0.072, repeat: 5, yoyo: true },
+        ease: "sine.inOut",
+      },
+      0.12,
+    )
     .fromTo(
       ".seabirds",
       { x: 655, y: 172 },
@@ -248,26 +308,11 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
       {
         scaleY: -0.62,
         transformOrigin: "50% 100%",
-        yoyo: true,
-        repeat: 9,
         duration: 0.09,
-        stagger: 0.018,
+        stagger: { each: 0.018, repeat: 9, yoyo: true },
         ease: "sine.inOut",
       },
       0,
-    )
-    .from(
-      ".companyClose h2 > *",
-      {
-        xPercent: (i) => (i ? 15 : -15),
-        yPercent: 60,
-        autoAlpha: 0,
-        duration: 0.32,
-        stagger: 0.07,
-        ease: "power2.out",
-      },
-      0.48,
-    )
-    .from(".companyClose .btn", { y: 28, duration: 0.27 }, 0.71);
+    );
   return () => media.revert();
 }

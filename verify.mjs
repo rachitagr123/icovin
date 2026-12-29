@@ -29,7 +29,17 @@ for (const path of pages) {
     path === "404.html" || !html.includes("noindex"),
     path + " blocks search engines with noindex",
   );
-  for (const [, ref] of html.matchAll(/ (?:href|src)="([^"]+)"/g)) {
+  const references = Array.from(
+    html.matchAll(/ (?:href|src)="([^"]+)"/g),
+    (m) => m[1],
+  );
+  // Responsive artwork has multiple local candidates per image.
+  for (const [, candidates] of html.matchAll(/ srcset="([^"]+)"/gi)) {
+    for (const item of candidates.split(",")) {
+      references.push(item.trim().split(/\s+/)[0]);
+    }
+  }
+  for (const ref of references) {
     const url = new URL(ref, page);
     assert.equal(url.origin, page.origin, "External link or asset " + ref);
     const target = join(

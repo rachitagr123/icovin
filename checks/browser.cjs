@@ -84,6 +84,12 @@ async function company(p, reduced) {
     "/experience/",
   );
   assert.equal(await p.locator(".dayChapter").count(), 3);
+  assert.equal(await p.locator(".homeJump").innerText(), "Home");
+  await p.locator(".dawn img").evaluate((img) => img.decode());
+  assert.match(
+    await p.locator(".dawn img").evaluate((img) => img.currentSrc),
+    /railway-/,
+  );
   if (reduced) {
     assert.equal(await p.locator(".inMotion").count(), 0);
     assert.equal(await p.locator(".dayChapter[inert]").count(), 0);
@@ -354,6 +360,21 @@ async function visit(browser, width, height, reduced = false) {
       );
       if (!route) await company(p, reduced);
       if (route === "experience") await experience(p, width, height, reduced);
+      if (route.startsWith("products/")) {
+        const stacked = await p
+          .locator(".productTop .tilt")
+          .evaluate(
+            (tilt) =>
+              getComputedStyle(tilt).transformStyle === "flat" &&
+              Number(
+                getComputedStyle(tilt.querySelector(".looseStrip")).zIndex,
+              ) >
+                Number(
+                  getComputedStyle(tilt.querySelector(".detailObject")).zIndex,
+                ),
+          );
+        assert(stacked, "Loose strip must stay in front of " + route);
+      }
       if (route === "products") {
         const choices = p.locator(".panoramaFilter button");
         for (const [i, n] of [

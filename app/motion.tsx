@@ -579,13 +579,19 @@ export function Motion() {
           scene.to(
             ".looseStrip",
             {
-              xPercent: 35,
-              rotationY: -27,
-              rotationZ: 13,
-              yPercent: 80,
-              scale: 1.4,
+              xPercent: -18,
+              rotationY: -23,
+              rotationZ: 11,
+              yPercent: -90,
+              scale: 1.14,
             },
             0,
+          );
+          // Let the tilted pack recede before it reaches the lower scene boundary.
+          scene.to(
+            ".productTop .rig",
+            { opacity: 0, ease: "sine.inOut", duration: 0.18 },
+            0.16,
           );
           gsap.from(".stratum", {
             "--lift": 0,
