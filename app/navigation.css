@@ -1,0 +1,77 @@
+.homeJump {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition: background 0.25s;
+}
+.homeJump:hover {
+  background: #ffedd820;
+}
+.masthead .desktop .homeJump:after {
+  display: none;
+}
+.masthead .desktop {
+  left: 48%;
+  gap: clamp(16px, 2.65vw, 56px);
+}
+.masthead .desktop .homeJump {
+  margin-inline: -10px;
+}
+.footRow nav {
+  flex-wrap: wrap;
+  gap: 1em clamp(14px, 2.2vw, 48px);
+}
+@media (max-width: 960px) and (min-width: 761px) and (aspect-ratio > 4/5) {
+  .masthead .desktop {
+    left: 46%;
+    gap: 1.5vw !important;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .masthead .desktop {
+    display: flex;
+    position: static;
+    transform: none;
+  }
+  .masthead .desktop a:not(.homeJump) {
+    display: none;
+  }
+  .masthead .desktop .homeJump {
+    margin-inline: 0;
+  }
+  .masthead .mobile nav {
+    max-height: calc(100svh - var(--nav) - 8px);
+    overflow: auto;
+  }
+}
+@media (max-width: 430px) {
+  .masthead > .outlineBtn svg {
+    display: none;
+  }
+  .masthead .mobile {
+    margin-left: 6px;
+  }
+  .masthead .mobile > button {
+    width: 40px;
+    justify-content: center;
+    margin-right: -8px;
+  }
+  .masthead > .outlineBtn {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 345px) {
+  .masthead > .outlineBtn {
+    display: none;
+  }
+}
+@media (scripting: none) {
+  .mobile {
+    display: none;
+  }
+  .masthead > .outlineBtn {
+    display: inline-flex;
+  }
+}

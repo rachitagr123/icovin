@@ -79,3 +79,9 @@ Use the moving fan on Home for exploration. A visitor who chooses Collection dir
 The drawing on Our Story is a separate interpretation of the two foil emblems. Circles, repeated curves, radial strokes and small glints give the visitor a way to recognise the packs before reading. The same controls work with motion disabled. The first mobile test showed the crescent drawing facing away from the artwork. Rotating its path and moving the crop inside the printed lettering brought the two views into alignment.
 
 The search dialog matches visible names, ingredients, goals, questions and a short local page index. Enter follows the first result. Up and down arrows move focus and Escape closes the dialog. Deep links select one illustration layer, reveal an FAQ answer or open the ingredient comparison. A visitor can still read all available ingredient amounts in the exported HTML. The separated layers are a visual key, with no claim about how a film is manufactured.
+
+## Company homepage
+
+The supplied recording informed the pacing. A photograph narrows into a portrait, three stories share a frame, and a rounded paper edge brings in the illustrated city. The commuter, flexible film and family tell the story of a routine that can travel. The illustration closes with birds that move with the scroll. The imagery is original to this project.
+
+The logo and Home icon return to the company. The collection stays a single click away for people who already know what they came for. This choice follows [Baymard’s homepage research](https://baymard.com/research-articles/ecommerce-homepage-ux). The scroll story has direct chapter links, static reading order and a reduced-motion layout in line with [W3C guidance on interaction-triggered motion](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html). Purchase intent and conversion have not been measured.

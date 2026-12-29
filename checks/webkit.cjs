@@ -2,7 +2,9 @@
 const { webkit } = require("playwright"),
   assert = require("node:assert/strict");
 (async () => {
-  const b = await webkit.launch({ executablePath: process.env.WEBKIT_PATH });
+  const b = await webkit.launch({
+    executablePath: process.env.WEBKIT_PATH || process.env.BROWSER_PATH,
+  });
   try {
     console.log(b.version());
     const errors = [];
@@ -26,8 +28,12 @@ const { webkit } = require("playwright"),
         await p.waitForTimeout(t);
         await p.screenshot({
           path: require("node:path").resolve(
-            __dirname,
-            "../outputs/screenshots/webkit/" + name + "-" + width + ".jpg",
+            process.env.SCREENSHOT_DIR ||
+              require("node:path").resolve(
+                __dirname,
+                "../outputs/screenshots/webkit/",
+              ),
+            name + "-" + width + ".jpg",
           ),
           quality: 92,
         });
@@ -35,6 +41,7 @@ const { webkit } = require("playwright"),
       const press = async (sel) => (width < 400 ? p.tap(sel) : p.click(sel));
       for (const route of [
         "",
+        "experience",
         "products",
         "compare",
         "products/snooz",
@@ -58,7 +65,22 @@ const { webkit } = require("playwright"),
         );
         if (scrollWidth > width + 1) errors.push([route, width, scrollWidth]);
         if (!route) {
-          await ss("home", 1950);
+          await ss("home", 1450);
+          await press(".purposeLink");
+          await ss("purpose", 1250);
+          assert.equal(
+            await p.locator(".dayPager [aria-current]").getAttribute("href"),
+            "#purpose",
+          );
+          await press(".dayPager a:nth-child(2)");
+          await ss("format", 1250);
+          assert.equal(
+            await p.locator(".dayPager [aria-current]").getAttribute("href"),
+            "#format",
+          );
+        }
+        if (route === "experience") {
+          await ss("experience", 1950);
           console.log(
             width,
             await p.locator(".screen").getAttribute("class"),

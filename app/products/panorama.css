@@ -282,3 +282,15 @@
     display: none;
   }
 }
+
+/* Shift the pack against the light without competing with the hover rotation. */
+@media (prefers-reduced-motion: no-preference) {
+  .scenePack {
+    translate: 0 calc(var(--drift, 0) * -6%);
+    rotate: calc(var(--drift, 0) * 7deg);
+  }
+  .sceneLink:nth-child(even) .scenePack {
+    translate: 0 calc(var(--drift, 0) * 4%);
+    rotate: calc(var(--drift, 0) * -7deg);
+  }
+}

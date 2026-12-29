@@ -60,6 +60,18 @@ const pages: Result[] = [
     href: "/contact/",
     keywords: "contact message support",
   },
+  {
+    name: "Strip experience",
+    note: "Unwrap a strip as you scroll",
+    href: "/experience/",
+    keywords: "animation dissolve films",
+  },
+  {
+    name: "Home",
+    note: "Why Icovin exists",
+    href: "/",
+    keywords: "mission purpose company",
+  },
   { name: "Privacy", note: "Draft policy", href: "/privacy/" },
   { name: "Terms", note: "Draft policy", href: "/terms/" },
   { name: "Questions and answers", note: "FAQ", href: "/faq/" },

@@ -6,6 +6,7 @@ export const dynamic = "force-static";
 
 const pages = [
   "",
+  "experience",
   "products",
   "compare",
   ...products.map((p) => "products/" + p.slug),

@@ -12,7 +12,7 @@ const pages = files.filter(
       !path.startsWith("_") &&
       !path.startsWith("404/")),
 );
-assert.equal(pages.length, 15, "Expected all 14 content pages and a 404");
+assert.equal(pages.length, 16, "Expected all 15 content pages and a 404");
 let count = 0;
 for (const path of pages) {
   const html = readFileSync(join("out", path), "utf8");

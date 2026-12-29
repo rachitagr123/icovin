@@ -3,10 +3,13 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const base = "http://127.0.0.1:" + (process.env.PORT || 4173);
-const output = path.resolve(__dirname, "../outputs/screenshots");
+const output =
+  process.env.SCREENSHOT_DIR ||
+  path.resolve(__dirname, "../outputs/screenshots");
 const products = ["snooz", "visionz", "zing", "bloom", "halo"];
 const routes = [
   "",
+  "experience",
   "products",
   "compare",
   ...products.map((p) => "products/" + p),
@@ -71,7 +74,58 @@ async function checkJoin(p, selector, width, height) {
   assert(delta <= 10, "Broad colour jump at " + selector + " on " + width);
 }
 
-async function home(p, width, height, reduced) {
+async function company(p, reduced) {
+  assert.equal(
+    await p.locator("main .packLink,main .rig,main .productIndex").count(),
+    0,
+  );
+  assert.equal(
+    await p.locator(".companyLead a").getAttribute("href"),
+    "/experience/",
+  );
+  assert.equal(await p.locator(".dayChapter").count(), 3);
+  if (reduced) {
+    assert.equal(await p.locator(".inMotion").count(), 0);
+    assert.equal(await p.locator(".dayChapter[inert]").count(), 0);
+    await scroll(p, ".companyClose");
+    await p.locator(".coastArt img").evaluate((img) => img.decode());
+    return;
+  }
+  await p.locator(".companyReel.inMotion").waitFor();
+  for (const [id, selector] of [
+    ["purpose", ".purposeLink"],
+    ["format", ".dayPager a:nth-child(2)"],
+    ["ambition", ".dayPager a:last-child"],
+    ["purpose", ".dayPager a:first-child"],
+  ]) {
+    await p.locator(selector).click();
+    await p.waitForFunction((id) => {
+      const panel = document.getElementById(id);
+      const text = panel.querySelector(".dayReason");
+      return !panel.inert && +getComputedStyle(text).opacity > 0.99;
+    }, id);
+    await p.waitForTimeout(420);
+    assert.deepEqual(
+      await p
+        .locator(".dayChapter h2 > span")
+        .evaluateAll((nodes) =>
+          nodes
+            .filter((n) => +getComputedStyle(n).opacity > 0.02)
+            .map((n) => n.closest("section").id),
+        ),
+      [id],
+    );
+    assert.equal(
+      await p.locator(".dayPager [aria-current]").getAttribute("href"),
+      "#" + id,
+    );
+  }
+  await scroll(p, ".companyClose");
+  await p.locator(".coastArt img").evaluate((img) => img.decode());
+  assert(await p.locator(".companyClose .btn").isVisible());
+}
+
+async function experience(p, width, height, reduced) {
   const hero = p.locator(".slideTools button");
   const name = p.locator(".current");
   const pack = p.locator(".packLink");
@@ -290,7 +344,16 @@ async function visit(browser, width, height, reduced = false) {
             (route ? "snooz" : "home") + "-" + width + ".png",
           ),
         });
-      if (!route) await home(p, width, height, reduced);
+      assert.equal(
+        await p.locator("header .homeJump:visible").getAttribute("href"),
+        "/",
+      );
+      assert.equal(
+        await p.locator("header .wordmark").getAttribute("href"),
+        "/",
+      );
+      if (!route) await company(p, reduced);
+      if (route === "experience") await experience(p, width, height, reduced);
       if (route === "products") {
         const choices = p.locator(".panoramaFilter button");
         for (const [i, n] of [
@@ -377,6 +440,8 @@ async function fallbacks(browser) {
     viewport: { width: 360, height: 800 },
   });
   await go(p, "");
+  await company(p, true);
+  await go(p, "experience");
   assert(await p.locator(".shopLink").isVisible());
   assert.equal(await p.locator(".productIndex a").count(), 5);
   await go(p, "compare");
@@ -394,7 +459,7 @@ async function fallbacks(browser) {
       return type.includes("webgl") ? null : get.call(this, type, ...args);
     };
   });
-  await go(q, "");
+  await go(q, "experience");
   await q.waitForFunction(() => document.querySelector(".bypass").inert);
   await q.locator(".unwrap").tap();
   await q.waitForFunction(
@@ -404,6 +469,21 @@ async function fallbacks(browser) {
   );
   assert(await q.locator(".filmFallback").isVisible());
   assert.equal(await q.locator(".screen.webgl, .foilReady").count(), 0);
+  await q.locator(".homeJump").tap();
+  await q.waitForURL(base + "/");
+  await q.locator(".companyLead .btn").tap();
+  await q.waitForURL(base + "/experience/");
+  await q.locator("header .wordmark").tap();
+  await q.waitForURL(base + "/");
+  await q.locator(".inMotion").waitFor();
+  await q.goto(base + "/#products");
+  await q.waitForURL(base + "/experience/#products");
+  await q.waitForFunction(
+    () =>
+      Math.abs(
+        document.querySelector("#products").getBoundingClientRect().top,
+      ) < 2,
+  );
   await q.close();
   console.log("Static HTML and touch fallback passed");
 }
@@ -416,7 +496,7 @@ async function smallScreens(browser) {
     [844, 390],
   ]) {
     await p.setViewportSize({ width, height });
-    await go(p, "");
+    await go(p, "experience");
     await p.waitForFunction(() => document.querySelector(".bypass").inert);
     await p.evaluate(() => document.fonts.ready);
     for (const selector of [".unwrap", ".shopLink", ".slideTools"]) {
@@ -460,7 +540,10 @@ async function accessibility(browser) {
   );
 }
 (async () => {
-  const b = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
+  const b = await chromium.launch({
+    executablePath: process.env.BROWSER_PATH,
+    args: ["--enable-unsafe-swiftshader"],
+  });
   try {
     if (process.argv.includes("--axe")) await accessibility(b);
     else {

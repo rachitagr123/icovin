@@ -1,15 +1,34 @@
 "use client";
+import { companyMotion } from "./company-motion";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+const experienceAnchors = [
+  "#products",
+  "#dissolve",
+  "#how",
+  "#label",
+  "#pair-title",
+  "#instruction0",
+  "#instruction1",
+  "#instruction2",
+];
 export function Motion() {
   const path = usePathname();
   useEffect(() => {
-    // Cross-document fragment scrolling can race a page transition and the
-    // first ScrollTrigger refresh. Resolve the label after fonts settle.
-    const label =
-      ["#label", "#inside"].includes(location.hash) &&
+    // Cross-document fragment scrolling can race font loading and the initial
+    // ScrollTrigger refresh. Align once unless the visitor takes over.
+    const anchor =
+      (["#label", "#inside"].includes(location.hash) ||
+        (path.startsWith("/experience") &&
+          experienceAnchors.includes(location.hash))) &&
       document.getElementById(location.hash.slice(1));
-    const revealAnswer = () => {
+    const followFragment = () => {
+      // Preserve bookmarks to the original landing page.
+      if (path === "/" && experienceAnchors.includes(location.hash)) {
+        location.replace("/experience/" + location.search + location.hash);
+        return;
+      }
+
       const target = document.getElementById(location.hash.slice(1));
       if (
         target instanceof HTMLDetailsElement &&
@@ -20,10 +39,10 @@ export function Motion() {
         target.scrollIntoView({ behavior: "instant" });
       }
     };
-    revealAnswer();
-    window.addEventListener("hashchange", revealAnswer);
+    followFragment();
+    window.addEventListener("hashchange", followFragment);
     if (
-      label &&
+      anchor &&
       performance
         .getEntriesByType("navigation")
         .some(
@@ -41,10 +60,10 @@ export function Motion() {
         requestAnimationFrame(() => {
           if (
             !cancelled &&
-            label.isConnected &&
-            location.hash === "#" + label.id
+            anchor.isConnected &&
+            location.hash === "#" + anchor.id
           )
-            label.scrollIntoView({ behavior: "instant" });
+            anchor.scrollIntoView({ behavior: "instant" });
           for (const event of events) window.removeEventListener(event, cancel);
         }),
       );
@@ -69,6 +88,29 @@ export function Motion() {
           document.removeEventListener("toggle", relayout, true),
         );
         let disposed = false;
+        const reel = $(".companyReel");
+        if (reel) stops.push(companyMotion(gsap, reel));
+        const gallery = $(".panoramaScenes");
+        if (gallery) {
+          // A shared progress value also reaches tiles added by the filters.
+          gsap.fromTo(
+            gallery,
+            { "--drift": 0 },
+            {
+              "--drift": 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: gallery,
+                start: "top center",
+                end: "bottom top",
+                scrub: 0.24,
+              },
+            },
+          );
+          const observer = new ResizeObserver(relayout);
+          observer.observe(gallery);
+          stops.push(() => observer.disconnect());
+        }
         const home = $(".opening");
         const rig = $(".rig");
         const tilt = $(".tilt");
@@ -406,6 +448,18 @@ export function Motion() {
               0.35,
             ...controls,
           });
+          gsap.from(".productIndex .seal", {
+            y: 15,
+            scale: 0.65,
+            rotation: -32,
+            stagger: 0.08,
+            scrollTrigger: {
+              trigger: ".productIndex",
+              start: "top bottom",
+              end: "center 84%",
+              scrub: 0.2,
+            },
+          });
           gsap.to(".filaments", {
             opacity: 0,
             scrollTrigger: {
@@ -655,9 +709,20 @@ export function Motion() {
         };
       });
     }
-    void start();
+    // Reduced-motion visits can read the static HTML without animation bundles.
+    const preference = window.matchMedia(
+      "(prefers-reduced-motion: no-preference)",
+    );
+    const enable = () => {
+      if (!preference.matches) return;
+      preference.removeEventListener("change", enable);
+      void start();
+    };
+    preference.addEventListener("change", enable);
+    enable();
     return () => {
-      window.removeEventListener("hashchange", revealAnswer);
+      preference.removeEventListener("change", enable);
+      window.removeEventListener("hashchange", followFragment);
       quit = true;
       cleanup();
     };

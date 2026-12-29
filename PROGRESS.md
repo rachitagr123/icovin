@@ -36,3 +36,10 @@
 ## Project archive
 
 Consolidated source art, web assets, design references, brief and walkthrough in assets. Moved all web images to public/images and updated application, stylesheet and social metadata paths. Rebuilt the export and checked 15 pages, 777 references and the image copies.
+
+## Company homepage
+
+1. Moved the original opening, packaging animation, comparison portraits, instructions and labels to /experience/. Kept product pages and search. Linked the company homepage from the header icon and both wordmarks. Forwarded old homepage fragments to the preserved experience.
+2. Built a three-chapter story about the company’s purpose, format and goal. Added original sunrise, portrait and waterfront artwork, reversible scroll transitions, chapter controls, animated birds, a responsive layout and motion in the collection. The mission is proposed copy. Pack count and individual wrapping follow the owner’s description.
+3. Corrected the title stagger, the mobile crop and the anchor handoff during navigation. Deferred the waterfront art and skipped loading GSAP for reduced-motion visits. In a local Chromium run at 1440 × 900 the initial subresource transfer fell from about 1.43 MB to 1.03 MB after deferring the illustration. This is a local diagnostic, not a production performance score.
+4. Verified 16 exported pages and 866 local references. Chromium and WebKit passed the route checks. The selected axe-core checks passed on all routes and the search dialog. Tested keyboard activation, touch, reverse navigation, legacy links, WebGL fallback, static HTML and reduced motion. The walkthrough is a scripted capture. The static ZIP includes the custom 404 and .htaccess. No remote publishing or live checkout.

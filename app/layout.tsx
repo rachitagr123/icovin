@@ -10,6 +10,8 @@ import "./range.css";
 import "./horizon.css";
 import "./compare.css";
 import "./find.css";
+import "./navigation.css";
+import { House } from "lucide-react";
 import { Find } from "./find";
 import { MenuButton } from "./menu";
 import { Motion } from "./motion";
@@ -49,6 +51,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {text}
     </a>
   ));
+  const home = (
+    <a href="/" className="homeJump" aria-label="Home" title="Home">
+      <House size={20} aria-hidden="true" />
+    </a>
+  );
+  const experience = <a href="/experience/">Strip experience</a>;
   return (
     <html lang="en-IN">
       <body>
@@ -58,11 +66,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <header className="masthead">
           <Wordmark />
           <nav className="desktop" aria-label="Main">
+            {home}
             {links}
           </nav>
           <Find />
           <Enquire />
-          <MenuButton>{links}</MenuButton>
+          <MenuButton>
+            {experience}
+            {links}
+          </MenuButton>
         </header>
         <main id="content">{children}</main>
         <footer>
@@ -94,6 +106,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="footRow">
             <Wordmark />
             <nav aria-label="Footer">
+              {experience}
               {links}
               <a href="/privacy/">Privacy</a>
               <a href="/terms/">Terms</a>

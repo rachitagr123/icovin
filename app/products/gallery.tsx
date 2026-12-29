@@ -80,6 +80,9 @@ export function CollectionGallery() {
         <small role="status">
           {shown.length} concept renders · Final labels pending
         </small>
+        <a className="compareShortcut" href="/experience/">
+          Unwrap a strip <ArrowUpRight size={20} />
+        </a>
         <a className="compareShortcut" href="/compare/">
           Compare Snooz and Visionz <MoveHorizontal size={20} />
         </a>
