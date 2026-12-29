@@ -35,3 +35,16 @@ Consulted the [FSSAI regulations index](https://www.fssai.gov.in/cms/food-safety
 ## Reference pass
 
 All five homepages viewed visually at desktop width. [Neomaxer](https://neomaxer.com) uses full-scene depth, [TravelDesk](https://traveldesk.neomaxer.com) stages a transition into the product, [Splenta](https://splenta.com) balances type with a tilted object, [Orus](https://orusos.com) controls contrast with light, and [WAID](https://waid.dev) keeps navigation compact. No code or assets reused.
+
+## Ingredient guide
+
+The interactive diagrams explain the names on the two supplied mockups. The layers are illustrative. Food examples describe where compounds occur naturally. Icovin’s actual sources, doses and product effects remain unverified.
+
+| Ingredient | Basis for the short explanation |
+|---|---|
+| Melatonin | [NCCIH on darkness, hormone production and sleep timing](https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know) |
+| L-theanine | [Memorial Sloan Kettering on the amino acid in tea and mushrooms](https://www.mskcc.org/cancer-care/integrative-medicine/herbs/l-theanine) |
+| Chamomile extract | [McKay and Blumberg on chamomile tea](https://pubmed.ncbi.nlm.nih.gov/16628544/). The supplied pack omits the plant part. |
+| Lutein | [Review of dietary sources and macular pigments](https://pmc.ncbi.nlm.nih.gov/articles/PMC11494239/) |
+| Zeaxanthin | [Review covering goji berries and the macula](https://pmc.ncbi.nlm.nih.gov/articles/PMC11494239/) |
+| Astaxanthin | [Review covering algae and salmon pigmentation](https://pubmed.ncbi.nlm.nih.gov/16431409/) |

@@ -50,3 +50,9 @@ Consolidated source art, web assets, design references, brief and walkthrough in
 2. Changed Home to a text link across the site. Matched the company footer to the paper and warm reds in the illustration while retaining the dark footer on dark pages. The skyline clock, moving window light, reflections and birds now follow the city artwork through the viewport.
 3. Changed the product preview to composite the strip in front of the pouch before tilting the pair. Moved the strip outward and adjusted its scroll path. Checked all five products in Chromium and WebKit at desktop and phone widths.
 4. Verified the static export across 16 pages and 884 local references. The Chromium, WebKit and selected axe-core checks passed. The deploy archive and 22-second scripted walkthrough are in the workspace outputs directory.
+
+## Ingredient guide
+
+Added six labelled, selectable film layers across Snooz and Visionz. Search and Compare open the matching explanation. Added static text for browsers with scripting disabled and kept provisional amounts separate from the general descriptions. Sources are in CONTENT.md.
+
+Verified 16 pages and 884 local references. Chromium, WebKit and selected axe-core checks passed. Checked the ingredient views between 320 and 1366 pixels, including keyboard selection and deep links.

@@ -284,10 +284,16 @@ async function discovery(p) {
   );
   const layers = p.locator(".layerButton");
   assert.equal(await layers.nth(1).getAttribute("aria-pressed"), "true");
+  const brief = p.locator("#ingredientBrief");
+  assert.match(await brief.innerText(), /amino acid/);
   await layers.nth(2).press("Enter");
   assert.equal(await p.locator(".inside").getAttribute("data-layer"), "2");
+  assert.match(await brief.innerText(), /chamomile/i);
   await layers.nth(2).press("Enter");
   assert.equal(await p.locator(".inside").getAttribute("data-layer"), "-1");
+  assert(!p.url().includes("ingredient="));
+  await p.locator(".stratum label").first().click();
+  assert.match(await brief.innerText(), /hormone/);
   await p.keyboard.press("Control+k");
   await field.fill("order");
   await field.press("ArrowDown");
@@ -303,6 +309,10 @@ async function discovery(p) {
   await p.waitForFunction(
     () => document.querySelectorAll(".duet dt").length === 6,
   );
+  await p.getByRole("link", { name: "Astaxanthin" }).click();
+  await p.waitForURL("**/products/visionz/?ingredient=astaxanthin#inside");
+  await p.waitForSelector('.layerButton[aria-pressed="true"]');
+  assert.match(await brief.innerText(), /algae/);
 }
 
 async function visit(browser, width, height, reduced = false) {

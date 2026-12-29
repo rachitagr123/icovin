@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/0c39rat_dbhq4.css","style"]
+:HL["/_next/static/chunks/0k2inmkgoy3ik.css","style"]
 :HC["/",""]
 :HL["/_next/static/chunks/0l04q9gblmni4.css","style"]
 :HL["/images/step2.webp","image",{"fetchPriority":"high"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"info","t":"d","k":"how-strips-work","s":["compare","experience","products"]},"h":131136,"c":"$Q2"}]]
-0:{"b":"lFumpOlQMvgMwcgeGDpR4","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"oKA-7ZxQyil0pzD_OjCv_","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}

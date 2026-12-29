@@ -1,7 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { documented, label, pending, type Product } from "../data";
+import {
+  documented,
+  ingredientKey,
+  label,
+  pending,
+  type Product,
+} from "../data";
 import { palette } from "../objects";
 import { Inspect } from "../inspect";
 const views = ["Overview", "Ingredients", "Label status"];
@@ -93,7 +99,18 @@ export function Comparison() {
               <dl key={view}>
                 {rows(p, view).map(([k, v]) => (
                   <div key={k}>
-                    <dt>{k}</dt>
+                    <dt>
+                      {view === 1 ? (
+                        <a
+                          className="ingredientLink"
+                          href={`/products/${p.slug}/?ingredient=${ingredientKey(k)}#inside`}
+                        >
+                          {k}
+                        </a>
+                      ) : (
+                        k
+                      )}
+                    </dt>
                     <dd>{v}</dd>
                   </div>
                 ))}
