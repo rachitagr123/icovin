@@ -136,9 +136,13 @@ const { webkit } = require("playwright"),
         }
         if (route === "about") {
           await press(".narrativeWords a");
-          await ss("moon", 1100);
-          await press(".foilSwitch");
-          await ss("foil", 1200);
+          await ss("sachets", 1100);
+          await press(".principles details:last-of-type summary");
+          await ss("label-example", 1200);
+          assert.equal(
+            await p.locator(".sampling").getAttribute("data-focus"),
+            "2",
+          );
         }
       }
       console.log(width, "finished", errors.slice(0, 5));

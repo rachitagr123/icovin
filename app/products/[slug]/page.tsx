@@ -1,3 +1,4 @@
+import { pageMeta } from "../../site";
 import { Detail } from "../../detail";
 import { products } from "../../data";
 import { notFound } from "next/navigation";
@@ -11,15 +12,12 @@ async function find({ params }: Params) {
 }
 export async function generateMetadata(props: Params) {
   const p = await find(props);
-  return {
-    title: p.name,
-    description: p.description,
-    openGraph: {
-      title: p.name + " · Icovin",
-      description: p.description,
-      images: ["/images/" + p.slug + ".webp"],
-    },
-  };
+  return pageMeta(
+    "/products/" + p.slug + "/",
+    p.name,
+    p.description,
+    "/images/" + p.slug + ".webp",
+  );
 }
 export default async function Page(props: Params) {
   return <Detail p={await find(props)} />;

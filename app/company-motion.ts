@@ -1,233 +1,284 @@
 import type { gsap } from "gsap";
+import type { createFilm } from "./film";
 
-// Keep navigation, reading holds and the image wipes on the same time scale.
-// Each new chapter comes fully into view just before its numbered stop.
+function filmRenderer(plane: HTMLElement) {
+  const canvas = plane.querySelector("canvas")!;
+  let film: ReturnType<typeof createFilm>;
+  let disposed = false;
+  const state = { progress: 0 };
+  const draw = () => {
+    if (film)
+      film.draw(
+        state.progress,
+        state.progress * 6,
+        "#ef8f17",
+        Number(plane.dataset.layers),
+      );
+  };
+  const lost = () => plane.classList.remove("hasFilm");
+  let started = false;
+  // Wait for the first chapter, before the sachet opens. The reel itself is
+  // always visible on load and cannot serve as a lazy-loading boundary.
+  const prepare = () => {
+    if (started) return;
+    started = true;
+    void import("./film")
+      .then(({ createFilm }) => {
+        if (disposed) return;
+        film = createFilm(canvas, true);
+        if (!film) return;
+        draw();
+        plane.classList.add("hasFilm");
+      })
+      .catch(lost);
+  };
+  canvas.addEventListener("webglcontextlost", lost);
+  const size = new ResizeObserver(draw);
+  size.observe(canvas);
+  return {
+    state,
+    draw,
+    prepare,
+    dispose() {
+      disposed = true;
+
+      size.disconnect();
+      canvas.removeEventListener("webglcontextlost", lost);
+      lost();
+      film?.dispose();
+    },
+  };
+}
+
 export function companyMotion(g: typeof gsap, reel: HTMLElement) {
   const stage = reel.querySelector<HTMLElement>(".companyStage")!;
-  const hero = stage.querySelector<HTMLElement>(".companyHero")!;
-  const scene = hero.querySelector<HTMLElement>(".stripScene")!;
   const chapters = Array.from(
     stage.querySelectorAll<HTMLElement>(".dayChapter"),
   );
-  const pager = stage.querySelector<HTMLElement>(".dayPager")!;
-  const links = Array.from(pager.querySelectorAll("a"));
-  // Reserve a separate opening beat so the train and each reading hold keep
-  // their original scroll distance. The CSS adds the same 40svh to the reel.
-  const opening = 0.4;
-  const duration = chapters.length + 0.1;
+  const links = Array.from(
+    stage.querySelectorAll<HTMLAnchorElement>(".dayPager a"),
+  );
   const media = g.matchMedia();
 
-  media.add("(min-height: 560px) and (min-width: 320px)", () => {
-    const first = chapters[0].querySelector<HTMLElement>(".dayFrame")!;
+  media.add("(min-height:560px) and (min-width:320px)", () => {
     reel.classList.add("inMotion");
-    // Match the actual portrait, including its offset on small screens.
-    const crop = () => {
-      const top = first.offsetTop,
-        left = first.offsetLeft;
-      const bottom = stage.clientHeight - top - first.offsetHeight;
-      const right = stage.clientWidth - left - first.offsetWidth;
-      return `inset(${top}px ${right}px ${bottom}px ${left}px round ${getComputedStyle(first).borderRadius})`;
-    };
-    // Keep the engine in the frame as the landscape folds into a portrait.
-    // Work in rendered pixels so portrait and ultrawide crops share a focal point.
-    const landscape = hero.querySelector<HTMLImageElement>(".dawn img")!;
-    const reframe = (axis: 0 | 1) => {
-      const width = landscape.offsetWidth,
-        height = landscape.offsetHeight;
-      const ratio =
-        Number(landscape.getAttribute("width")) /
-        Number(landscape.getAttribute("height"));
-      const extent = axis
-        ? Math.max(height, width / ratio)
-        : Math.max(width, height * ratio);
-      const viewport = axis ? height : width;
-      const offset = axis ? first.offsetTop : first.offsetLeft;
-      const size = axis ? first.offsetHeight : first.offsetWidth;
-      const position =
-        parseFloat(
-          getComputedStyle(landscape).objectPosition.split(" ")[axis],
-        ) / 100;
-      const engine =
-        extent * (axis ? 0.59 : 0.7) + (viewport - extent) * position;
-      return g.utils.clamp(
-        offset + size - viewport,
-        offset,
-        offset + size * (axis ? 0.55 : 0.46) - engine,
-      );
-    };
-    let current = -2;
-    let packsVisible = true;
+    const film = filmRenderer(
+      stage.querySelector<HTMLElement>(".emergingFilm")!,
+    );
+    const copy = chapters.map((c) =>
+      c.querySelector<HTMLElement>(".dayReason")!,
+    );
+    const hero = stage.querySelector<HTMLElement>(".companyHero")!;
+    const origin = stage.querySelector<HTMLElement>(".boxOrigin")!;
+    const target = stage.querySelector<HTMLElement>(".cartonTarget")!;
+    const pager = stage.querySelector<HTMLElement>(".dayPager")!;
+    const stops = [1.08, 2.12, 3.32];
+    const duration = 3.58;
+    let active = -2;
     let focusTarget: number | undefined;
-    function update(this: gsap.core.Timeline) {
-      // An image mask changes paint, but does not remove the box links from hit testing.
-      const visible = this.time() < 0.24;
-      if (visible !== packsVisible) {
-        packsVisible = visible;
-        scene.inert = !visible;
-      }
-      const time = this.time() - opening;
-      const index = Math.min(Math.floor(time + 0.43) - 1, chapters.length - 1);
-      if (current !== index) {
-        current = index;
-        pager.inert = index < 0;
-        hero.inert = index >= 0;
+    const sync = (time: number) => {
+      const current = time < 0.45 ? -1 : time < 1.57 ? 0 : time < 2.84 ? 1 : 2;
+      if (current !== active) {
+        active = current;
+        if (current >= 0) film.prepare();
+        hero.inert = current >= 0;
+        pager.inert = current < 0;
         chapters.forEach((chapter, i) => {
-          chapter.inert = i !== index;
-          if (i === index) links[i].setAttribute("aria-current", "step");
+          chapter.inert = i !== current;
+          if (i === current) links[i].setAttribute("aria-current", "step");
           else links[i].removeAttribute("aria-current");
         });
       }
       if (
-        focusTarget !== undefined &&
-        Math.abs(time - (focusTarget + 1)) < 0.08
+        current >= 0 &&
+        focusTarget === current &&
+        Math.abs(time - stops[current]) < 0.04
       ) {
-        chapters[focusTarget].focus({ preventScroll: true });
+        chapters[current].focus({ preventScroll: true });
         focusTarget = undefined;
       }
-    }
-
+    };
+    sync(0);
     const story = g.timeline({
-      defaults: { ease: "none" },
-      onUpdate: update,
       scrollTrigger: {
         trigger: reel,
         start: "top top",
         end: "bottom bottom",
-        scrub: 0.18,
+        scrub: 0.17,
         invalidateOnRefresh: true,
       },
+      defaults: { ease: "power2.inOut" },
+      onUpdate() {
+        sync(this.time());
+      },
     });
-    story
-      .fromTo(
-        ".dawn",
-        { clipPath: "inset(0px 0px 0px 0px round 0px)" },
-        { clipPath: crop, ease: "power2.inOut", duration: 0.59 },
-        0,
-      )
-      .to(
-        landscape,
-        {
-          x: () => reframe(0),
-          y: () => reframe(1),
-          duration: 0.59,
-          ease: "power2.inOut",
-        },
-        0,
-      )
-      .to(
-        ".sunSeal text",
-        { rotation: 110, svgOrigin: "65 65", duration: 0.5 },
-        0,
-      )
-      .to(".paperWash", { opacity: 0, duration: 0.19 }, 0.29)
-      .to(".purposeLink, .sunSeal", { autoAlpha: 0, duration: 0.25 }, 0)
-      .to(".companyLead", { yPercent: -21, autoAlpha: 0, duration: 0.31 }, 0)
-      .set(hero, { visibility: "hidden" }, 0.89)
-      .from(pager, { autoAlpha: 0, duration: 0.22 }, 0.65);
-    chapters.forEach((chapter, i) => {
-      const frame = chapter.querySelector(".dayFrame")!;
-      const words = chapter.querySelectorAll(".dayByline, h2 > *");
-      const copy = chapter.querySelector(".dayReason")!;
-      const start = i + (i ? 0.33 : 0.48);
-      const end = i + 0.87;
-      g.set(words, { yPercent: 52, autoAlpha: 0 });
-      story
-        .fromTo(
-          frame,
-          { clipPath: "inset(100% 0% 0% 0%)" },
-          {
-            clipPath: "inset(0% 0% 0% 0%)",
-            ease: "power2.inOut",
-            duration: end - start,
-          },
-          start,
-        )
-        .fromTo(
-          frame.querySelector("img"),
-          { scale: 1.15, yPercent: 5 },
-          {
-            scale: 1,
-            yPercent: 0,
-            duration: i === chapters.length - 1 ? duration - start : 1.25,
-            ease: "power1.out",
-          },
-          start,
-        )
-        .to(
-          words,
-          {
-            yPercent: 0,
-            autoAlpha: 1,
-            stagger: 0.052,
-            duration: 0.26,
-            ease: "power2.out",
-          },
-          i + 0.55,
-        )
-        .from(
-          copy,
-          { autoAlpha: 0, y: 32, duration: 0.29, ease: "power1.out" },
-          i + 0.61,
-        );
-      if (i < chapters.length - 1) {
-        story
-          .to(
-            words,
-            {
-              yPercent: -48,
-              autoAlpha: 0,
-              stagger: 0.04,
-              duration: 0.2,
-              ease: "power1.in",
-            },
-            i + 1.28,
-          )
-          .to(copy, { autoAlpha: 0, y: -24, duration: 0.23 }, i + 1.32)
-          .set(frame, { visibility: "hidden" }, i + 1.89);
-      }
-    });
-    story.shiftChildren(opening);
-    story
-      .fromTo(
-        ".foilLight > div",
-        { xPercent: -100, opacity: 1 },
-        { xPercent: 100, duration: 0.29 },
-        0,
-      )
-      .to(
-        ".stripPainting",
-        { yPercent: -3, scale: 1.06, duration: opening, ease: "power1.inOut" },
-        0,
-      )
-      .to(
-        ".stripScene",
-        {
-          ...(CSS.supports("mask-image", "linear-gradient(black, transparent)")
-            ? { maskPosition: "100% 0%" }
-            : { opacity: 0 }),
-          duration: 0.3,
-          ease: "sine.inOut",
-        },
-        0.1,
-      )
-      .set(".stripScene", { autoAlpha: 0 }, opening);
-    update.call(story);
 
-    const jump = (id: string, smooth: boolean, focus: boolean) => {
-      const index = chapters.findIndex((node) => "#" + node.id === id);
+    // Measure the untransformed start and end marks on every viewport change.
+    // The same row of cartons stays mounted from the first frame to the tear.
+    story
+      .to({}, { duration }, 0)
+      .to(".companyLead", { autoAlpha: 0, yPercent: -65, duration: 0.44 }, 0)
+      .to(
+        ".purposeLink,.currentBox,.stripActions,.shotControls",
+        { autoAlpha: 0, y: 25, duration: 0.3 },
+        0,
+      )
+      .to(".stageLight", { autoAlpha: 0, duration: 0.64 }, 0)
+      .to(".dolly", { "--scatter": 1, duration: 0.55 }, 0)
+      .to(
+        ".dolly",
+        {
+          x: () =>
+            target.getBoundingClientRect().left -
+            origin.getBoundingClientRect().left,
+          y: () =>
+            target.getBoundingClientRect().top -
+            origin.getBoundingClientRect().top,
+          scale: () => target.offsetWidth / origin.offsetWidth,
+          duration: 0.8,
+        },
+        0.08,
+      )
+      .to(
+        ".dolly",
+        {
+          "--yaw": "-26deg",
+          "--pitch": "-12deg",
+          "--shine": "96%",
+          duration: 0.54,
+        },
+        0.08,
+      )
+      .to(
+        ".dolly",
+        { "--yaw": "-12deg", "--pitch": "-6deg", duration: 0.42 },
+        0.62,
+      )
+      .to(".dolly", { "--lid": "169deg", duration: 0.32 }, 0.51)
+      .to(".dolly", { "--lift": "-49%", duration: 0.32 }, 0.72)
+      .from(copy[0], { opacity: 0, y: 45, duration: 0.33 }, 0.57)
+      .from(copy[0].children, { y: 20, stagger: 0.04, duration: 0.27 }, 0.62)
+      .from(".chapterProduct", { autoAlpha: 0, y: -12, duration: 0.22 }, 0.54)
+      .from(pager, { autoAlpha: 0, yPercent: 26, duration: 0.27 }, 0.58)
+      .from(links, { y: 22, duration: 0.18, stagger: 0.06 }, 0.66)
+      .to(copy[0], { opacity: 0.73, y: -14, duration: 0.16 }, 1.41)
+      .to(
+        ".dolly",
+        {
+          "--yaw": "0deg",
+          "--pitch": "0deg",
+          "--drop": "84%",
+          "--lift": "-7%",
+          duration: 0.39,
+        },
+        1.17,
+      )
+      .to(".boxShadow", { opacity: 0, duration: 0.2 }, 1.2)
+      .to(".dolly", { "--box-opacity": 0, duration: 0.19 }, 1.22)
+      .from(".sachetStudy", { autoAlpha: 0, duration: 0.035 }, 1.54)
+      .set(".dolly", { autoAlpha: 0 }, 1.575)
+      .from(
+        ".sachetStudy",
+        { rotation: 0, yPercent: 4.15, scale: 0.777, duration: 0.32 },
+        1.57,
+      )
+      .from(
+        ".cutSeal",
+        { x: 0, y: 0, xPercent: 0, yPercent: 0, rotation: 0, duration: 0.32 },
+        1.6,
+      )
+      .from(".emergingFilm", { yPercent: 24, duration: 0.29 }, 1.74)
+      .to(
+        film.state,
+        { progress: 0.185, duration: 0.29, onUpdate: film.draw },
+        1.74,
+      )
+      .from(copy[1].children, { y: 19, stagger: 0.035, duration: 0.22 }, 1.58)
+      .to(
+        ".cutSeal",
+        {
+          xPercent: -90,
+          yPercent: 10,
+          rotation: -54,
+          autoAlpha: 0,
+          duration: 0.21,
+        },
+        2.28,
+      )
+      .to(
+        ".splitFoil",
+        {
+          yPercent: 72,
+          xPercent: 10,
+          rotation: -10,
+          autoAlpha: 0,
+          duration: 0.32,
+        },
+        2.28,
+      )
+      .to(".emergingFilm", { yPercent: 36, rotation: -9, duration: 0.29 }, 2.32)
+      .to(
+        film.state,
+        { progress: 0.47, duration: 0.34, ease: "none", onUpdate: film.draw },
+        2.29,
+      )
+      // Swap complete sentences at the chapter boundary. Scrubbing a mask
+      // over two headings can leave halves of different sentences on screen.
+      .to(copy[1], { opacity: 0.73, y: -14, duration: 0.16 }, 2.68)
+      .to(
+        film.state,
+        {
+          progress: 1,
+          duration: 0.51,
+          ease: "none",
+          onUpdate: film.draw,
+        },
+        2.63,
+      )
+      .to(
+        ".filmStandIn",
+        { scale: 1.45, rotate: "-14deg", duration: 0.29 },
+        2.35,
+      )
+      .to(
+        ".filmStandIn",
+        {
+          scale: 0.77,
+          clipPath: "inset(0% 0% 100% 0%)",
+          opacity: 0,
+          duration: 0.32,
+        },
+        2.66,
+      )
+      .to(".emergingFilm", { autoAlpha: 0, duration: 0.16 }, 2.99)
+      .from(
+        ".labelStudy img",
+        {
+          autoAlpha: 0,
+          xPercent: -24,
+          rotation: 9,
+          scale: 0.92,
+          duration: 0.32,
+        },
+        2.8,
+      )
+      .from(".packNotes", { autoAlpha: 0, x: -17, duration: 0.25 }, 2.98)
+      .from(copy[2].children, { y: 15, stagger: 0.035, duration: 0.24 }, 2.84);
+
+    const jump = (hash: string, smooth: boolean, focus: boolean) => {
+      const i = chapters.findIndex((node) => "#" + node.id === hash);
       const trigger = story.scrollTrigger;
-      if (index < 0 || !trigger) return;
-      focusTarget = focus ? index : undefined;
+      if (i < 0 || !trigger) return;
+      focusTarget = focus ? i : undefined;
       const top =
-        trigger.start +
-        ((opening + index + 1) / (opening + duration)) *
-          (trigger.end - trigger.start);
+        trigger.start + (stops[i] / duration) * (trigger.end - trigger.start);
+      if (Math.abs(scrollY - top) < 1) sync(story.time());
       window.scrollTo({ top, behavior: smooth ? "smooth" : "instant" });
     };
     const onClick = (event: MouseEvent) => {
       const a =
         event.target instanceof Element &&
-        event.target.closest<HTMLAnchorElement>("a[href^='#']");
+        event.target.closest<HTMLAnchorElement>(".purposeLink,.dayPager a");
       if (
         !a ||
         event.defaultPrevented ||
@@ -238,6 +289,8 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
       )
         return;
       event.preventDefault();
+      if (location.hash !== a.hash)
+        history.replaceState(history.state, "", a.hash);
       jump(
         a.hash,
         true,
@@ -245,14 +298,15 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
       );
     };
     const hashJump = () => jump(location.hash, false, false);
-    stage.addEventListener("click", onClick);
+    reel.addEventListener("click", onClick);
     window.addEventListener("hashchange", hashJump);
-    if (location.hash) hashJump();
-
+    const frame = location.hash ? requestAnimationFrame(hashJump) : 0;
     return () => {
-      stage.removeEventListener("click", onClick);
+      cancelAnimationFrame(frame);
+      film.dispose();
+      hero.inert = pager.inert = false;
+      reel.removeEventListener("click", onClick);
       window.removeEventListener("hashchange", hashJump);
-      hero.inert = scene.inert = pager.inert = false;
       chapters.forEach((chapter, i) => {
         chapter.inert = false;
         links[i].removeAttribute("aria-current");
@@ -261,95 +315,41 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
     };
   });
 
-  const city = g.timeline({
+  g.from(".formulaHeading > *", {
     scrollTrigger: {
-      trigger: ".companyClose",
-      start: "top bottom",
-      end: "bottom 82%",
-      scrub: 0.25,
-    },
-    defaults: { ease: "none" },
-  });
-  city
-    .from(
-      ".cityView",
-      { scale: 0.85, yPercent: 12, duration: 0.72, ease: "power1.out" },
-      0,
-    )
-    .from(
-      ".companyClose h2 > *",
-      {
-        xPercent: (i) => (i ? 15 : -15),
-        yPercent: 60,
-        autoAlpha: 0,
-        duration: 0.32,
-        stagger: 0.07,
-        ease: "power2.out",
-      },
-      0.35,
-    )
-    .from(".companyClose .btn", { y: 28, duration: 0.27 }, 0.71);
-  // Anchor the little movements to the painted skyline. Its share of the
-  // closing section changes considerably between a phone and a large screen.
-  g.timeline({
-    scrollTrigger: {
-      trigger: ".coastArt",
-      start: "center bottom",
-      end: "center top",
+      trigger: ".formulaHeading",
+      start: "top 98%",
+      end: "top 68%",
       scrub: 0.22,
     },
-    defaults: { ease: "none" },
-  })
-    .fromTo(
-      ".towerMinute",
-      { attr: { transform: "rotate(0)" } },
-      { attr: { transform: "rotate(360)" }, duration: 0.8 },
-      0.08,
-    )
-    .fromTo(
-      ".towerHour",
-      { attr: { transform: "rotate(0)" } },
-      { attr: { transform: "rotate(30)" }, duration: 0.8 },
-      0.08,
-    )
-    .to(
-      ".windowLight rect",
-      {
-        opacity: 0.92,
-        duration: 0.12,
-        stagger: { each: 0.032, repeat: 1, yoyo: true },
-        ease: "sine.inOut",
+    yPercent: 42,
+    opacity: 0,
+    stagger: 0.11,
+  });
+  g.utils.toArray<HTMLElement>(".boxPortrait").forEach((portrait, i) => {
+    g.from(portrait, {
+      scrollTrigger: {
+        trigger: portrait.parentElement!,
+        start: "top 97%",
+        end: "center 72%",
+        scrub: 0.18 + i * 0.055,
       },
-      0.08,
-    )
-    .fromTo(
-      ".seaLight path",
-      { opacity: 0, x: -8 },
-      {
-        opacity: 0.78,
-        x: 8,
-        duration: 0.095,
-        stagger: { each: 0.072, repeat: 5, yoyo: true },
-        ease: "sine.inOut",
-      },
-      0.12,
-    )
-    .fromTo(
-      ".seabirds",
-      { x: 655, y: 172 },
-      { x: 1005, y: 100, duration: 1 },
-      0,
-    )
-    .to(
-      ".wings",
-      {
-        scaleY: -0.62,
-        transformOrigin: "50% 100%",
-        duration: 0.09,
-        stagger: { each: 0.018, repeat: 9, yoyo: true },
-        ease: "sine.inOut",
-      },
-      0,
-    );
+      rotation: -11 - i * 2,
+      scale: 0.88,
+      yPercent: 24,
+      ease: "power2.out",
+    });
+  });
+  g.from(".formulaQuestions details", {
+    scrollTrigger: {
+      trigger: ".formulaQuestions",
+      start: "top 98%",
+      end: "top 72%",
+      scrub: 0.2,
+    },
+    y: 18,
+    opacity: 0.2,
+    stagger: 0.12,
+  });
   return () => media.revert();
 }

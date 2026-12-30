@@ -505,7 +505,7 @@ export function Motion() {
             },
           });
           gsap.fromTo(
-            ".macro img",
+            ".macro .shot img,.macro .stepStage",
             { yPercent: -4 },
             {
               yPercent: 4,
@@ -518,32 +518,37 @@ export function Motion() {
             },
           );
         }
-        if ($(".portraits")) {
-          gsap.fromTo(
-            ".portrait img",
-            { scale: 1.14, yPercent: -4 },
-            {
-              scale: 1.01,
-              yPercent: 0,
-              ease: "none",
-              scrollTrigger: {
-                trigger: ".portraits",
-                start: "top bottom",
-                end: "center 45%",
-                scrub: 0.23,
-              },
-            },
-          );
-          gsap.from(".pairNames a", {
-            yPercent: 32,
-            stagger: 0.14,
+        if ($(".pairStudy")) {
+          const intro = gsap.timeline({
             scrollTrigger: {
-              trigger: ".pairNames",
-              start: "top bottom",
-              end: "bottom 79%",
-              scrub: 0.26,
+              trigger: ".pairStudy",
+              start: "top 93%",
+              end: "center 57%",
+              scrub: 0.28,
             },
           });
+          intro
+            .from(".pairStudy h2", {
+              yPercent: 40,
+              opacity: 0.24,
+              duration: 0.45,
+            })
+            .from(
+              ".pairMotion",
+              {
+                xPercent: (i) => (i ? 60 : -60),
+                rotation: (i) => (i ? 24 : -24),
+                yPercent: 20,
+                scale: 1.14,
+                duration: 1,
+              },
+              "<",
+            )
+            .from(
+              ".pairText",
+              { opacity: 0.15, y: 36, stagger: 0.1, duration: 0.5 },
+              0.35,
+            );
         }
         const detail = $(".productTop");
         if (detail) {
@@ -632,20 +637,60 @@ export function Motion() {
             },
           });
         }
-        if ($(".studyLens")) {
-          gsap.fromTo(
-            ".studyLens",
-            { scale: 0.8 },
-            {
-              scale: 1,
-              scrollTrigger: {
-                trigger: ".studyLens",
-                start: "top 95%",
-                end: "center 58%",
-                scrub: 0.3,
-              },
+        if ($(".brandStory")) {
+          gsap.to(".brandFan", {
+            opacity: 0,
+            scrollTrigger: {
+              trigger: ".brandStory",
+              start: "center top",
+              end: "bottom 16%",
+              scrub: 0.18,
             },
-          );
+          });
+          gsap.to(".brandLeaf", {
+            xPercent: (i) => (i - 2) * 19,
+            yPercent: (i) => -9 + Math.abs(i - 2) * 2,
+            rotation: (i) => (i - 2) * 7,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".brandStory",
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.22,
+            },
+          });
+          gsap.from(".brandStory .narrativeWords > *", {
+            opacity: 0,
+            y: 24,
+            duration: 0.75,
+            stagger: 0.09,
+            ease: "power2.out",
+          });
+          gsap.from(".paperLayer", {
+            xPercent: 0,
+            rotation: 0,
+            yPercent: 48,
+            scale: 0.9,
+            stagger: 0.04,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".principles",
+              start: "top 93%",
+              end: "center 62%",
+              scrub: 0.31,
+            },
+          });
+          gsap.from(".principleCopy details", {
+            x: 22,
+            opacity: 0.3,
+            stagger: 0.12,
+            scrollTrigger: {
+              trigger: ".principleCopy",
+              start: "top 93%",
+              end: "center 74%",
+              scrub: 0.28,
+            },
+          });
         }
         if ($(".intro"))
           gsap.to(".intro figure", {

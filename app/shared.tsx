@@ -1,5 +1,5 @@
 import { type Product, label, products, pending } from "./data";
-import { Fan, Steps } from "./gallery";
+import { Fan, Steps, CompareSelection } from "./gallery";
 import { Seal } from "./identity";
 import { Plus } from "lucide-react";
 export function Range() {
@@ -7,17 +7,21 @@ export function Range() {
     <section className="collection" id="products">
       <h2>The collection</h2>
       <Fan />
-      <a className="compareShortcut" href="/compare/">
-        Compare strips <span aria-hidden="true">↗</span>
-      </a>
+      <CompareSelection />
       <p className="fine">Five formulas · Final labels pending</p>
     </section>
   );
 }
-export function Instructions({ defer = false }: { defer?: boolean }) {
+export function Instructions({
+  defer = false,
+  slug,
+}: {
+  defer?: boolean;
+  slug?: string;
+}) {
   return (
     <section className="ritual" id="how">
-      <Steps defer={defer} />
+      <Steps defer={defer} slug={slug} />
     </section>
   );
 }

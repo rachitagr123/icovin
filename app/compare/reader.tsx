@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Link2, Check } from "lucide-react";
 import { products, ingredientKey, label, pending, type Product } from "../data";
 import { palette } from "../objects";
 import { Inspect } from "../inspect";
@@ -23,6 +23,7 @@ function rows(p: Product, view: number) {
   ];
 }
 export function Comparison() {
+  const [copy, setCopy] = useState<"ready" | "done" | "manual">("ready");
   const [view, change] = useState(0);
   const [pair, setPair] = useState(products.slice(0, 2));
   useEffect(() => {
@@ -45,6 +46,20 @@ export function Comparison() {
     window.addEventListener("hashchange", viewHash);
     return () => window.removeEventListener("hashchange", viewHash);
   }, []);
+  useEffect(() => {
+    setCopy("ready");
+  }, [pair, view]);
+  const common = pair[0].ingredients
+    .map(([n]) => n)
+    .filter((n) => pair[1].ingredients.some(([other]) => other === n));
+  async function share() {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      setCopy("done");
+    } catch {
+      setCopy("manual");
+    }
+  }
   return (
     <>
       <div
@@ -162,6 +177,9 @@ export function Comparison() {
         ))}
       </div>
       <div className="compareNote" role="status">
+        {view === 1 && common.length > 0 && (
+          <p className="bothList">Both boxes list {common.join(" and ")}.</p>
+        )}
         <p>
           {
             [
@@ -178,6 +196,27 @@ export function Comparison() {
             {p.name} label <ArrowUpRight size={16} />
           </a>
         ))}
+      </div>
+      <div className="sharePair">
+        <button className="shareLink" type="button" onClick={share}>
+          {copy === "done" ? (
+            <Check size={17} aria-hidden="true" />
+          ) : (
+            <Link2 size={17} aria-hidden="true" />
+          )}
+          <span role="status">
+            {copy === "done" ? "Link copied" : "Copy comparison link"}
+          </span>
+        </button>
+        {copy === "manual" && (
+          <input
+            aria-label="Comparison link"
+            value={location.href}
+            readOnly
+            autoFocus
+            onFocus={(e) => e.target.select()}
+          />
+        )}
       </div>
     </>
   );

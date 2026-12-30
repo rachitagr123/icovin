@@ -1,18 +1,23 @@
-import { Portraits } from "../portraits";
+import { pageMeta } from "../site";
+import { PairStudy } from "./pair";
 import { CollectionSelection } from "../selection";
 import { Opening } from "../hero";
 import { Range, Instructions, Labels } from "../shared";
-export const metadata = { title: "The strip experience" };
-
+import "./pair.css";
+export const metadata = pageMeta(
+  "/experience/",
+  "The strip experience",
+  "Choose a sachet and scroll to unwrap a strip, see how it dissolves and compare ingredients.",
+);
 export default function Experience() {
   return (
     <>
       <CollectionSelection>
         <Opening />
         <Range />
+        <Instructions defer />
+        <PairStudy />
       </CollectionSelection>
-      <Instructions defer />
-      <Portraits />
       <Labels />
     </>
   );

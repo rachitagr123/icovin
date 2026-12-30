@@ -8,7 +8,7 @@ import { ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
 
 export function Detail({ p }: { p: Product }) {
   const next = products[(products.indexOf(p) + 1) % products.length];
-  const real = !!p.ingredients.length;
+
   return (
     <article
       style={palette(p)}
@@ -28,8 +28,7 @@ export function Detail({ p }: { p: Product }) {
           <p>{p.description}</p>
           <div className="detailActions">
             <a href="#inside" className="btn">
-              {real ? "See ingredients" : "Explore the design"}{" "}
-              <ArrowDown size={20} />
+              See ingredients <ArrowDown size={20} />
             </a>
             <Inspect p={p} />
           </div>
@@ -49,7 +48,7 @@ export function Detail({ p }: { p: Product }) {
         </small>
       </div>
       <Ingredients p={p} />
-      {real && <Instructions />}
+      <Instructions slug={p.slug} />
       <section className="wrap split spaceBlock" id="label">
         <div className="heading">
           <h2>Label details</h2>

@@ -8,7 +8,6 @@ export type Product = {
   base: string;
   goal: string;
   motif: string;
-  artNote?: string;
   ingredients: [string, string][];
   strips?: 10 | 30;
   flavour?: string;
@@ -27,8 +26,6 @@ export const products: Product[] = [
     base: "#240f3e",
     goal: "Sleep & Relaxation",
     motif: "Moonlight",
-    artNote:
-      "A crescent frames the Snooz name. Violet streaks cross the night sky beneath it.",
     angle: -8,
     ingredients: [
       ["Melatonin", "5 mg"],
@@ -49,8 +46,6 @@ export const products: Product[] = [
     base: "#002523",
     goal: "Screen Comfort",
     motif: "Iris",
-    artNote:
-      "Fine lines radiate from the iris on Visionz. An orange streak crosses the bottom of the green foil.",
     angle: 6,
     ingredients: [
       ["Lutein", "10 mg"],
@@ -147,9 +142,6 @@ export function label(p: Product) {
     ["Warnings, interactions & storage", pending],
   ];
 }
-
-// The two illustrations in Our Story pair the crescent and the iris.
-export const featured = products.slice(0, 2);
 
 export const ingredientKey = (name: string) =>
   name.toLowerCase().replaceAll(" ", "-");

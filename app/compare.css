@@ -162,6 +162,7 @@
 }
 .inspect,
 .compareLinks a {
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -303,8 +304,8 @@ body:has(dialog[open]) {
   }
   .compareWords > p {
     min-height: 3em;
-    font-size: 10px;
-    letter-spacing: 0.085em;
+    font-size: 12px;
+    letter-spacing: 0.055em;
     display: grid;
     place-items: center;
     margin: 0.45em 0 1.5em;
@@ -463,6 +464,41 @@ html:has(#label:target, #inside:target, .questions details:target) {
 }
 @media (scripting: none) {
   .pairPicker {
+    display: none;
+  }
+}
+
+.compareNote .bothList {
+  color: var(--paper);
+  font-weight: 550;
+  margin-bottom: 0.44em;
+}
+.sharePair {
+  margin: 1.05em auto 0;
+  text-align: center;
+}
+.shareLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  color: #efcba9;
+  font-size: clamp(14px, 1vw, 18px);
+}
+.shareLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.sharePair input {
+  display: block;
+  border: 1px solid #e2b89299;
+  border-radius: 0.45rem;
+  padding: 0.5rem;
+  width: min(84vw, 36rem);
+  font-size: 16px;
+}
+@media (scripting: none) {
+  .sharePair {
     display: none;
   }
 }

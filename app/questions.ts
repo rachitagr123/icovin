@@ -5,16 +5,13 @@ export const questions = [
     id: "format",
     question: "What is an oral film?",
     answer:
-      "It’s a thin strip that dissolves on your tongue. Our illustrated guide shows how to handle it.",
+      "It’s a thin strip that dissolves on your tongue. Our guide shows how to take a strip out of the sachet and place it on your tongue.",
     link: ["/how-strips-work/", "See the three steps"],
   },
   {
     id: "range",
     question: "Which strips can I explore?",
-    answer:
-      products
-        .map((p) => p.name + " (" + p.goal.toLowerCase() + ")")
-        .join(", ") + ".",
+    answer: products.map((p) => p.name + " (" + p.goal + ")").join(", ") + ".",
     link: ["/products/", "Explore the collection"],
   },
   {
@@ -49,7 +46,7 @@ export const questions = [
     question: "Is this the final packaging?",
     answer:
       "The collection shows our box fronts. The sachets and loose strips are illustrations.",
-    link: ["/about/#designs", "Explore the artwork"],
+    link: ["/about/#designs", "Why we chose strips"],
   },
   {
     id: "orders",

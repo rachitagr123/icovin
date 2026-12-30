@@ -10,6 +10,7 @@ import {
   Plus,
   Minus,
 } from "lucide-react";
+import { StripArt } from "./strip-art";
 import { Seal } from "./identity";
 import { useEdition } from "./selection";
 import { useSwipe } from "./swipe";
@@ -78,7 +79,13 @@ export function Fan() {
                 aria-label={distance ? "Select " + p.name : "Open " + p.name}
                 href={"/products/" + p.slug + "/"}
                 onClick={(e) => {
-                  if (distance) {
+                  if (
+                    distance &&
+                    !e.ctrlKey &&
+                    !e.metaKey &&
+                    !e.shiftKey &&
+                    !e.altKey
+                  ) {
                     e.preventDefault();
                     move(distance);
                   }
@@ -115,11 +122,7 @@ export function Fan() {
           <ArrowRight />
         </button>
       </div>
-      <div
-        className="productIndex"
-        aria-label="Compare the collection"
-        role="group"
-      >
+      <div className="productIndex" aria-label="View a product" role="group">
         {products.map((p, i) => (
           <a
             key={p.slug}
@@ -136,7 +139,20 @@ export function Fan() {
     </div>
   );
 }
-export function Steps({ defer }: { defer: boolean }) {
+export function CompareSelection() {
+  const [index] = useEdition();
+  return (
+    <a
+      className="compareShortcut"
+      href={"/compare/?left=" + products[index].slug}
+    >
+      Compare strips <span aria-hidden="true">↗</span>
+    </a>
+  );
+}
+export function Steps({ defer, slug }: { defer: boolean; slug?: string }) {
+  const [index] = useEdition();
+  const pack = slug ?? products[index].slug;
   const [showArt, setShowArt] = useState(!defer);
   const [step, choose] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
@@ -169,19 +185,29 @@ export function Steps({ defer }: { defer: boolean }) {
   return (
     <div ref={ref} className="ritualScreen" data-step={step}>
       <div className="macro">
-        {steps.map(([name], i) => (
-          <div key={name} className={"shot " + (i === step ? "view" : "")}>
-            {showArt && (
-              <img
-                loading={defer ? "eager" : "lazy"}
-                width="1050"
-                height="1312"
-                src={"/images/step" + i + ".webp"}
-                alt=""
-              />
-            )}
+        <div className="stepStage" aria-hidden="true">
+          <StripArt />
+          <div className="stepSachet">
+            <img
+              src={"/images/sachets/" + pack + ".webp"}
+              alt=""
+              width="540"
+              height="675"
+              loading="lazy"
+            />
           </div>
-        ))}
+        </div>
+        <div className={"shot " + (step === 2 ? "view" : "")}>
+          {showArt && (
+            <img
+              width={1050}
+              height={1312}
+              src="/images/step2.webp"
+              alt=""
+              loading={defer ? "eager" : "lazy"}
+            />
+          )}
+        </div>
         <small>Concept render</small>
       </div>
       <div className="ritualWords">

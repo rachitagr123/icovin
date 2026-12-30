@@ -56,8 +56,9 @@ export function Inspect({ p }: { p: Product }) {
             className="viewport"
             role="group"
             tabIndex={0}
-            aria-label="Use plus and minus to zoom and arrow keys to move the artwork"
+            aria-label="Use plus and minus to zoom, arrow keys to move the box and zero to reset"
             data-zoom={zoom}
+            onDoubleClick={() => magnify(zoom === 1 ? 1 : -3)}
             onPointerDown={(e) => {
               if (e.button === 0) {
                 e.currentTarget.setPointerCapture(e.pointerId);
@@ -102,17 +103,13 @@ export function Inspect({ p }: { p: Product }) {
                 );
               } else if (e.key === "+" || e.key === "=") magnify(0.5);
               else if (e.key === "-") magnify(-0.5);
+              else if (e.key === "0") magnify(-3);
             }}
           >
             {loaded && (
               <img
                 src={"/images/" + p.slug + ".webp"}
-                alt={
-                  p.name +
-                  " foil with " +
-                  p.motif.toLowerCase() +
-                  " illustration"
-                }
+                alt={p.name + " supplement box front"}
                 draggable={false}
                 style={{
                   transform:
@@ -149,7 +146,7 @@ export function Inspect({ p }: { p: Product }) {
           </div>
           <p>
             {zoom === 1
-              ? "Zoom in to see the foil detail."
+              ? "Zoom in to read the box front."
               : "Drag the box or use the arrow keys."}
           </p>
         </div>

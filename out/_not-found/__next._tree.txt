@@ -1,4 +1,5 @@
-:HL["/_next/static/chunks/2mrkmp4z6wogg.css","style"]
+:HL["/_next/static/chunks/3e22uxtuw1ngu.css","style"]
+:HL["/images/studio/icovin.webp","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
-1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"3a2QpDiGMch2GS7MNAKg9","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"Ly6kUF2WAEnctRx0i7jov","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

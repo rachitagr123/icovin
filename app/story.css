@@ -673,9 +673,3 @@
     }
   }
 }
-
-@media (scripting: none) {
-  .opening ~ .ritual .shot.view {
-    background: url("/images/step0.webp") center/cover;
-  }
-}

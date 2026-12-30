@@ -1,0 +1,175 @@
+.pairStudy {
+  isolation: isolate;
+  overflow: clip;
+  position: relative;
+  text-align: center;
+  padding: clamp(44px, 6vw, 116px) 0;
+  background: var(--wine);
+}
+.pairStudy h2 {
+  font-size: clamp(56px, 6.6vw, 112px);
+}
+.pairStudy h2 em {
+  color: var(--gold);
+}
+.pairStage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(100%, 1950px);
+  margin: clamp(30px, 4.5vw, 80px) auto;
+  position: relative;
+}
+.pairStage::after {
+  content: "";
+  position: absolute;
+  inset: 2% auto 2% 50%;
+  width: 1px;
+  background: linear-gradient(transparent, #ffdcac91 28% 72%, transparent);
+}
+.pairSide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  gap: 4%;
+  flex-direction: row;
+  min-width: 0;
+}
+.pairSide:last-child {
+  flex-direction: row-reverse;
+}
+.pairSide:before {
+  content: "";
+  position: absolute;
+  inset: -40% 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 57% 50% at 32% 52%,
+    color-mix(in srgb, var(--stream) 36%, var(--base)),
+    transparent
+  );
+  opacity: 0.72;
+  pointer-events: none;
+}
+.pairSide:last-child:before {
+  transform: scaleX(-1);
+}
+.pairMotion {
+  width: 42%;
+  perspective: 900px;
+}
+.pairPack {
+  display: block;
+  transform: rotate(-13deg) rotateY(13deg);
+  filter: drop-shadow(-0.8vw 1.6vw 1.5vw #080003b5);
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pairSide:last-child .pairPack {
+  transform: rotate(13deg) rotateY(-13deg);
+}
+.pairPack img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: packReveal 0.62s cubic-bezier(0.24, 0.7, 0.22, 1);
+}
+@keyframes packReveal {
+  from {
+    opacity: 0.1;
+    transform: rotateY(-48deg) rotateZ(-8deg) translateY(14%);
+  }
+}
+.pairSide .pairPack:is(:hover, :focus-visible) {
+  transform: rotate(0) translateZ(36px);
+}
+.pairText {
+  width: 39%;
+  position: relative;
+}
+.pairChoice {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  gap: 0.45em;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #ffe7cd59;
+  color: var(--paper);
+}
+.pairChoice:focus-within {
+  outline: 2px solid var(--tone);
+  outline-offset: 6px;
+}
+.pairChoice span {
+  font: 400 clamp(44px, 5.5vw, 103px)/1.08 var(--serif);
+  letter-spacing: -0.04em;
+}
+.pairChoice svg {
+  color: var(--tone);
+}
+.pairChoice select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  opacity: 0;
+  color-scheme: dark;
+  font-size: 18px;
+}
+.pairText p {
+  color: var(--tone);
+  margin: 0.88em 0 1.8em;
+  font-size: clamp(15px, 1.3vw, 23px);
+}
+.pairFacts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: clamp(15px, 1.05vw, 20px);
+}
+.pairFacts:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (max-width: 900px) {
+  .pairStage {
+    margin: 3.2em auto 1.9em;
+  }
+  .pairSide,
+  .pairSide:last-child {
+    flex-direction: column;
+    gap: 0;
+  }
+  .pairSide:before {
+    inset: -30% -14% -11%;
+    background: radial-gradient(
+      ellipse 53% 45% at 50% 48%,
+      color-mix(in srgb, var(--stream) 44%, var(--base)),
+      transparent
+    );
+  }
+  .pairMotion {
+    width: min(62%, 215px);
+  }
+  .pairText {
+    margin-top: 2rem;
+    width: 100%;
+  }
+  .pairText p {
+    font-size: clamp(13px, 2.85vw, 18px);
+    margin: 0.75em 0 0.25em;
+  }
+  .pairChoice span {
+    font-size: clamp(33px, 8.6vw, 54px);
+  }
+  .pairFacts {
+    font-size: 14px;
+  }
+}
+@media (scripting: none) {
+  .pairChoice select,
+  .pairChoice svg {
+    display: none;
+  }
+}

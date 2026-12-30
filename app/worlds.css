@@ -5,12 +5,40 @@
   padding: 0;
   line-height: 1;
 }
-.lettering {
+.wordmark img {
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
 }
+.wordmark {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  isolation: isolate;
+}
+.wordmark::before {
+  content: "";
+  position: absolute;
+  inset: 2.6% 1.2%;
+  border-radius: 8% / 18%;
+  transform: rotate(-1.35deg);
+  background: #fffdf5;
+  z-index: -1;
+}
+.wordmark img {
+  filter: brightness(0) saturate(100%) invert(13%) sepia(30%) saturate(1439%)
+    hue-rotate(111deg) brightness(90%);
+}
+@supports (mask-image: url("")) {
+  .wordmark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #00281c;
+    mask: url(/images/studio/icovin.webp) center/contain no-repeat;
+  }
+}
+
 .seal {
   width: 1.45em;
   height: 1.45em;

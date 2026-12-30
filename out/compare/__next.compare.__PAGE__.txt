@@ -1,27 +1,50 @@
-2:"$Sreact.fragment"
-3:"/_next/static/chunks/0ifj5kwvnbylt.js"
-4:"/_next/static/chunks/1n6tgrxzv3s0g.js"
-5:I[39756,["$3","$4"],"default"]
-6:I[37457,["$3","$4"],"default"]
-b:"/_next/static/chunks/3i_wvgayiab6f.js"
-c:I[83282,["$3","$4","$b"],"Comparison"]
-d:I[97367,["$3","$4"],"OutletBoundary"]
-e:"$Sreact.suspense"
-11:"ViewportBoundary"
-12:I[97367,["$3","$4"],"$11"]
-13:"MetadataBoundary"
-14:I[97367,["$3","$4"],"$13"]
-15:I[27201,["$3","$4"],"IconMark"]
-8:X
-8:C
-9:X
-a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","section",null,{"className":"comparison","children":[["$","h1",null,{"className":"sr-only","children":"Compare Icovin strips"}],["$","$Lc",null,{}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/3i_wvgayiab6f.js","async":true}]],["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$9"}}]]
-1:[["children",{"s":"compare","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
-0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Compare Icovin strips · Icovin"}],["$","meta","1",{"name":"description","content":"Compare any two Icovin supplement strips by ingredients, amounts and box details."}],["$","meta","2",{"name":"robots","content":"index, follow"}],["$","meta","3",{"property":"og:title","content":"Icovin — Oral thin films"}],["$","meta","4",{"property":"og:description","content":"Explore Icovin oral thin films, see how a strip dissolves and look inside the range."}],["$","meta","5",{"property":"og:image","content":"https://icovin.in/images/social.jpg"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Icovin — Oral thin films"}],["$","meta","9",{"name":"twitter:description","content":"Explore Icovin oral thin films, see how a strip dissolves and look inside the range."}],["$","meta","10",{"name":"twitter:image","content":"https://icovin.in/images/social.jpg"}],["$","link","11",{"rel":"icon","href":"/images/mark.svg"}],["$","$L15","12",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@16","v":null,"s":"$9"}},"u":"$@17","b":"3a2QpDiGMch2GS7MNAKg9"}
-f:null
-17:true
-9:300
-9:C
-7:"$undefined"
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/30ar5sz5qcec8.js"
+3:"/_next/static/chunks/3yox243wtz7ee.js"
+4:I[30055,["$2","$3"],"SiteLinks"]
+5:I[56916,["$2","$3"],"Find"]
+6:I[29664,["$2","$3"],"Enquire"]
+7:I[28896,["$2","$3"],"MenuButton"]
+8:I[39756,["$2","$3"],"default"]
+9:I[37457,["$2","$3"],"default"]
+a:I[56190,["$2","$3"],"Motion"]
+11:"/_next/static/chunks/2xn7kn-nm9jcy.js"
+12:I[83282,["$2","$3","$11"],"Comparison"]
+13:I[97367,["$2","$3"],"OutletBoundary"]
+14:"$Sreact.suspense"
+17:"ViewportBoundary"
+18:I[97367,["$2","$3"],"$17"]
+19:"MetadataBoundary"
+1a:I[97367,["$2","$3"],"$19"]
+:HL["/_next/static/chunks/3e22uxtuw1ngu.css","style"]
+:HL["/images/studio/icovin.webp","image"]
+c:X
+f:X
+f:C
+10:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","section",null,{"className":"comparison","children":[["$","h1",null,{"className":"sr-only","children":"Compare Icovin strips"}],["$","$L12",null,{}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/2xn7kn-nm9jcy.js","async":true}]],["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":"$@16","v":null,"s":"$c"}}]]
+d:[["children",{"s":"compare","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3e22uxtuw1ngu.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/30ar5sz5qcec8.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3yox243wtz7ee.js","async":true}]],["$","html",null,{"lang":"en-IN","children":["$","body",null,{"children":[["$","a",null,{"href":"#content","className":"skip","children":"Skip to content"}],["$","header",null,{"className":"masthead","children":[["$","a",null,{"className":"wordmark","href":"/","aria-label":"Icovin home","children":["$","img",null,{"src":"/images/studio/icovin.webp","width":480,"height":212,"alt":"Icovin Premium Healthcare"}]}],["$","nav",null,{"className":"desktop","aria-label":"Main","children":["$","$L4",null,{}]}],["$","$L5",null,{}],["$","$L6",null,{}],["$","$L7",null,{"children":["$","$L4",null,{"mobile":true}]}]]}],["$","main",null,{"id":"content","children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"intro","children":["$","div",null,{"className":"hero wrap","children":[["$","div",null,{"className":"copy","children":[["$","h1",null,{"children":"404"}],["$","p",null,{"children":"This page dissolved. The rest of the strips are right here."}],["$","a",null,{"href":"/","className":"btn","children":"Back to Icovin"}]]}],["$","figure",null,{"className":"solo","children":["$","img",null,{"loading":"lazy","src":"/images/step2.webp","alt":"Dissolving strip concept render"}]}]]}]}],[]]}]}],["$","footer",null,{"children":[["$","div",null,{"className":"satin","children":["$","img",null,{"src":"/images/satin.webp","alt":"","loading":"lazy"}]}],["$","div",null,{"className":"invitation","children":[["$","svg",null,{"className":"loop","viewBox":"0 0 1120 286","preserveAspectRatio":"none","aria-hidden":"true","children":[["$","path","0",{"d":"M-40 100 C235 440 630 164 555 98 C474 27 373 381 1160 23","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","1",{"d":"M-40 106 C235 426 630 160 555 98 C474 32 373 366 1160 29","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","2",{"d":"M-40 112 C235 412 630 156 555 98 C474 37 373 351 1160 35","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","3",{"d":"M-40 118 C235 398 630 152 555 98 C474 42 373 336 1160 41","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","4",{"d":"M-40 124 C235 384 630 148 555 98 C474 47 373 321 1160 47","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","5",{"d":"M-40 130 C235 370 630 144 555 98 C474 52 373 306 1160 53","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","6",{"d":"M-40 136 C235 356 630 140 555 98 C474 57 373 291 1160 59","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","7",{"d":"M-40 142 C235 342 630 136 555 98 C474 62 373 276 1160 65","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","8",{"d":"M-40 148 C235 328 630 132 555 98 C474 67 373 261 1160 71","stroke":"currentColor","strokeWidth":".9","fill":"none"}]]}],["$","$L6",null,{"footer":true}]]}],["$","div",null,{"className":"signature","children":["$","svg",null,{"className":"star","width":"38","height":"38","viewBox":"0 0 80 80","fill":"currentColor","aria-hidden":"true","children":[["$","path",null,{"d":"M40 0C37 36 36 37 0 40C36 43 37 44 40 80C43 44 44 43 80 40C44 37 43 36 40 0"}],["$","path",null,{"d":"M20 20L40 38L60 20L42 40L60 60L40 42L20 60L38 40Z"}]]}]}],["$","div",null,{"className":"footRow","children":[["$","a",null,{"className":"wordmark","href":"/","aria-label":"Icovin home","children":["$","img",null,{"src":"/images/studio/icovin.webp","width":480,"height":212,"alt":"Icovin Premium Healthcare"}]}],["$","nav",null,{"aria-label":"Footer","children":[["$","$L4",null,{"footer":true}],["$","a",null,{"href":"/privacy/","children":"Privacy"}],["$","a",null,{"href":"/terms/","children":"Terms"}]]}],["$","a",null,{"href":"#content","className":"totop","children":"Back to top ↑"}]]}],["$","div",null,{"className":"fineprint","children":["$","span",null,{"children":"Icovin · Product preview · Orders unavailable"}]}]]}],["$","$La",null,{}]]}]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Compare strips · Icovin"}],["$","meta","1",{"name":"description","content":"Compare two Icovin strips by ingredients, amounts and box details."}],["$","meta","2",{"name":"robots","content":"index, follow"}],"$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28"]}]}],null]}],"$L29"]}],"p":"$@2a","v":null,"s":"$c"}},"u":"$@2b","b":"Ly6kUF2WAEnctRx0i7jov"}
+2c:I[27201,["$2","$3"],"IconMark"]
+15:null
+1b:["$","meta","3",{"property":"og:title","content":"Compare strips · Icovin"}]
+1c:["$","meta","4",{"property":"og:description","content":"Compare two Icovin strips by ingredients, amounts and box details."}]
+1d:["$","meta","5",{"property":"og:url","content":"https://icovin.in/compare/"}]
+1e:["$","meta","6",{"property":"og:site_name","content":"Icovin"}]
+1f:["$","meta","7",{"property":"og:image","content":"https://icovin.in/images/studio/range.jpg"}]
+20:["$","meta","8",{"property":"og:type","content":"website"}]
+21:["$","meta","9",{"name":"twitter:card","content":"summary_large_image"}]
+22:["$","meta","10",{"name":"twitter:title","content":"Compare strips · Icovin"}]
+23:["$","meta","11",{"name":"twitter:description","content":"Compare two Icovin strips by ingredients, amounts and box details."}]
+24:["$","meta","12",{"name":"twitter:image","content":"https://icovin.in/images/studio/range.jpg"}]
+25:["$","link","13",{"rel":"icon","href":"/images/studio/icovin-mark-32.png","sizes":"32x32","type":"image/png"}]
+26:["$","link","14",{"rel":"icon","href":"/images/studio/icovin-mark.svg","type":"image/svg+xml","sizes":"any"}]
+27:["$","link","15",{"rel":"apple-touch-icon","href":"/images/studio/icovin-mark-180.png","sizes":"180x180","type":"image/png"}]
+28:["$","$L2c","16",{}]
+29:["$","meta",null,{"name":"next-size-adjust","content":""}]
+c:300
+2b:true
+c:C
+e:"$undefined"
+b:"$undefined"
+2a:"$undefined"
 16:"$undefined"
-10:"$undefined"

@@ -743,3 +743,84 @@ footer .invitation {
     margin-bottom: 1em;
   }
 }
+
+/* Keep the same sheet in view from the sachet to the close-up. */
+.stepStage {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  isolation: isolate;
+}
+.stepStage:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 54% 54%, #e9902942, transparent 63%);
+}
+.stepStage .amberSheet,
+.stepSachet {
+  position: absolute;
+  left: 53%;
+  top: 50%;
+  translate: -50% -50%;
+  transition:
+    transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.58s;
+}
+.stepSachet {
+  width: min(55cqw, 55cqh);
+  transform: rotate(10deg) translateY(13%);
+  filter: drop-shadow(-1vw 2vw 2vw #140405c7);
+}
+.stepSachet img {
+  display: block;
+  width: 100%;
+  clip-path: polygon(
+    0 10%,
+    27% 10%,
+    30% 9%,
+    56% 10%,
+    75% 9%,
+    100% 10%,
+    100% 100%,
+    0 100%
+  );
+}
+.stepStage .amberSheet {
+  width: min(86cqw, 93cqh);
+  transform: rotate(10deg) translateY(-39%) scale(0.44);
+  filter: drop-shadow(-0.6vw 0.8vw 2vw #e381233b);
+}
+.ritualScreen:not([data-step="0"]) .stepSachet {
+  transform: rotate(3deg) translateY(73%);
+  opacity: 0;
+}
+.ritualScreen[data-step="1"] .amberSheet {
+  transform: rotate(-18deg) scale(1);
+}
+.ritualScreen[data-step="2"] .amberSheet {
+  transform: rotate(-26deg) scale(1.4);
+  opacity: 0;
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .stepStage .amberSheet,
+  .stepSachet {
+    left: 50%;
+  }
+  .stepSachet {
+    width: min(53cqw, 47cqh);
+  }
+}
+
+.labelIndex .textlink,
+.productTop .back {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48em;
+}
+@media (max-width: 760px) {
+  .indexList .label .compareShortcut {
+    min-height: 44px;
+  }
+}

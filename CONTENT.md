@@ -1,6 +1,6 @@
 # Icovin • source ledger
 
-The latest [four-box image](assets/originals/packaging/lineup.png) and [Twelvz artwork](assets/originals/packaging/twelvz.png) supplied by the owner replace the earlier storefront references. Collection, detail and comparison views use the box fronts. The watercolour and foil sachets are illustrations. The back panels, final warnings and launch approvals are outstanding.
+The latest [four-box image](assets/originals/packaging/lineup.png) and [Twelvz artwork](assets/originals/packaging/twelvz.png) supplied by the owner replace the earlier storefront references. Homepage, collection, detail and comparison views use the box fronts. The foil sachets are illustrations. The back panels, final warnings and launch approvals are outstanding.
 
 | Product | Strips per box | Front panel information |
 |---|---|---|
@@ -24,7 +24,7 @@ All five homepages viewed visually at desktop width. [Neomaxer](https://neomaxer
 
 ## Ingredient guide
 
-The interactive diagrams explain the names on the two supplied mockups. The layers are illustrative. Food examples describe where compounds occur naturally. Icovin’s actual sources, doses and product effects remain unverified.
+The interactive diagrams explain the names on the five supplied box fronts. The layers are illustrative. Food examples describe where compounds occur naturally. Icovin’s actual sources, doses and product effects remain unverified.
 
 | Ingredient | Basis for the short explanation |
 |---|---|
@@ -40,7 +40,11 @@ The interactive diagrams explain the names on the two supplied mockups. The laye
 The owner confirmed one strip per sachet with counts varying by product. The sachet is slightly smaller than the box face, with roughly the same proportions. The art is illustrative. Exact measurements and production files are pending.
 
 - **First impression.** [Nielsen Norman Group’s homepage guidelines](https://www.nngroup.com/articles/top-ten-guidelines-for-homepage-usability/) recommend stating what the company does early. The opening names the format and explains how it dissolves.
-- **Product recognition.** [Baymard’s homepage testing](https://baymard.com/research-articles/inferring-product-catalog-from-homepage) found that shoppers infer the range from what they see. Both featured strips have direct links in the illustration. The collection opens on all five products.
+- **Product recognition.** [Baymard’s homepage testing](https://baymard.com/research-articles/inferring-product-catalog-from-homepage) found that shoppers infer the range from what they see. The opening shows all five boxes on wide screens. The mobile carousel gives each box a turn in the centre.
 - **Comprehension.** A [systematic review of pictorial health information](https://pubmed.ncbi.nlm.nih.gov/32466864/) supports relevant imagery as an aid to understanding. The sachet and exposed strip illustrate the copy. This evidence does not establish a sales effect for Icovin.
+
+### Design references
+
+[Apple AirPods Pro](https://www.apple.com/in/airpods-pro/) informed the persistent product action. [Seed](https://seed.com/) inspired the ingredient explanations beside the pack. [Oura](https://ouraring.com/) and [Dwell](https://dwell.au/) were references for scroll pacing and transitions. The opening carton follows Icovin’s packaging and reveals a single strip.
 
 For a first-impression check, show the homepage briefly to first-time visitors on a phone. Hide it and ask what Icovin sells, how it is used and what they would expect to find next. Then let them find a product and its ingredients without prompting. No customer test or conversion study has been run.

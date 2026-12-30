@@ -11,51 +11,53 @@ import "./horizon.css";
 import "./compare.css";
 import "./find.css";
 import "./navigation.css";
+import "./ivory.css";
 import { Find } from "./find";
 import { MenuButton } from "./menu";
 import { Motion } from "./motion";
+import { SiteLinks } from "./site-nav";
 import { site } from "./site";
 import type { Metadata } from "next";
 
 const description =
   "Explore Icovin oral thin films, see how a strip dissolves and look inside the range.";
 export const metadata: Metadata = {
-  icons: { icon: "/images/mark.svg" },
+  icons: {
+    icon: [
+      {
+        url: "/images/studio/icovin-mark-32.png",
+        sizes: "32x32",
+        type: "image/png",
+      },
+      {
+        url: "/images/studio/icovin-mark.svg",
+        type: "image/svg+xml",
+        sizes: "any",
+      },
+    ],
+    apple: {
+      url: "/images/studio/icovin-mark-180.png",
+      sizes: "180x180",
+      type: "image/png",
+    },
+  },
   title: { default: "Icovin — Oral thin films", template: "%s · Icovin" },
   description,
   robots: { index: true, follow: true },
   openGraph: {
     title: "Icovin — Oral thin films",
     description,
-    images: ["/images/social.jpg"],
+    images: ["/images/studio/range.jpg"],
     type: "website",
   },
   metadataBase: new URL(site),
   twitter: {
     card: "summary_large_image",
     description,
-    images: ["/images/social.jpg"],
+    images: ["/images/studio/range.jpg"],
   },
 };
-const nav = [
-  ["Collection", "products"],
-  ["How strips work", "how-strips-work"],
-  ["Our story", "about"],
-  ["Compare", "compare"],
-  ["FAQ", "faq"],
-];
 export default function Layout({ children }: { children: React.ReactNode }) {
-  const links = nav.map(([text, path]) => (
-    <a key={path} href={"/" + path + "/"}>
-      {text}
-    </a>
-  ));
-  const home = (
-    <a href="/" className="homeJump">
-      Home
-    </a>
-  );
-  const experience = <a href="/experience/">Strip experience</a>;
   return (
     <html lang="en-IN">
       <body>
@@ -65,14 +67,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <header className="masthead">
           <Wordmark />
           <nav className="desktop" aria-label="Main">
-            {home}
-            {links}
+            <SiteLinks />
           </nav>
           <Find />
           <Enquire />
           <MenuButton>
-            {experience}
-            {links}
+            <SiteLinks mobile />
           </MenuButton>
         </header>
         <main id="content">{children}</main>
@@ -105,8 +105,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="footRow">
             <Wordmark />
             <nav aria-label="Footer">
-              {experience}
-              {links}
+              <SiteLinks footer />
               <a href="/privacy/">Privacy</a>
               <a href="/terms/">Terms</a>
             </nav>
@@ -115,14 +114,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </a>
           </div>
           <div className="fineprint">
-            <span>Design preview · Concept renders · Not for sale</span>
-            <img
-              loading="lazy"
-              src="/images/icovin.jpg"
-              width="1600"
-              height="533"
-              alt="Icovin Premium Healthcare"
-            />
+            <span>Icovin · Product preview · Orders unavailable</span>
           </div>
         </footer>
         <Motion />

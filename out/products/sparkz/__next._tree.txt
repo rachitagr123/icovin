@@ -1,7 +1,8 @@
-:HL["/_next/static/chunks/2mrkmp4z6wogg.css","style"]
+:HL["/_next/static/chunks/3e22uxtuw1ngu.css","style"]
 :HC["/",""]
+:HL["/images/studio/icovin.webp","image"]
 :HL["/images/sparkz.webp","image",{"fetchPriority":"high"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"sparkz","s":[]},"h":131168,"c":"$Q3"}]]
-1:[["children",{"s":"products","h":262208,"c":"$Q2"}]]
-0:{"b":"3a2QpDiGMch2GS7MNAKg9","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+1:[["children",{"s":"products","h":262240,"c":"$Q2"}]]
+0:{"b":"Ly6kUF2WAEnctRx0i7jov","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

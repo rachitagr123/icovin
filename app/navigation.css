@@ -66,3 +66,52 @@
     display: inline-flex;
   }
 }
+
+@media (min-width: 961px) and (aspect-ratio>4/5) {
+  .masthead .wordmark {
+    width: clamp(124px, 10.25vw, 182px);
+  }
+}
+.masthead .desktop a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .masthead .desktop a:not(.homeJump) {
+    display: none;
+  }
+}
+.masthead .desktop a:after {
+  bottom: calc(50% - 1em);
+}
+.masthead .desktop a[aria-current]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.mobile nav a[aria-current] {
+  color: #ffc78a;
+}
+.footRow nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+@media (max-width: 380px) {
+  .masthead .desktop .homeJump {
+    margin-inline: 0;
+  }
+  .masthead .findTrigger {
+    margin-right: 0;
+  }
+}
+@media (max-width: 359px) {
+  .masthead > .outlineBtn {
+    display: none;
+  }
+}
+@media (scripting: none) {
+  .masthead > .outlineBtn {
+    display: inline-flex;
+  }
+}

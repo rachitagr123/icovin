@@ -75,92 +75,138 @@ async function checkJoin(p, selector, width, height) {
 }
 
 async function company(p, reduced) {
-  assert.equal(
-    await p.locator("main .packLink,main .rig,main .productIndex").count(),
-    0,
-  );
   assert.match(
     await p.locator("#companyTitle").textContent(),
-    /supplements\s+in a strip/i,
+    /Nutrition\s+in a strip/i,
   );
   assert.equal(
-    await p.locator(".companyLead .btn").getAttribute("href"),
+    await p.locator(".stripActions .btn").getAttribute("href"),
     "/products/",
   );
   assert.equal(
     await p.locator(".openOne").getAttribute("href"),
-    "/experience/",
+    "/experience/?product=visionz",
   );
-  await p.locator(".stripPainting img").evaluate((img) => img.decode());
-  for (const slug of ["snooz", "visionz"]) {
-    const box = p.locator(`.stripPainting .${slug}Box`);
-    assert.equal(await box.getAttribute("href"), `/products/${slug}/`);
-    assert(
-      await box.evaluate((el) => {
-        const r = el.getBoundingClientRect();
-        return el.contains(
-          document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2),
-        );
-      }),
-      slug + " box should be tappable",
+  assert.equal(
+    await p.locator("header .wordmark img").getAttribute("src"),
+    "/images/studio/icovin.webp",
+  );
+  assert.equal(await p.locator(".homeJump").innerText(), "Home");
+  assert.equal(await p.locator(".dayChapter").count(), 3);
+  assert.equal(await p.locator(".formulaShelf a").count(), 5);
+  assert.equal(await p.locator(".boxPosition").count(), 5);
+  for (const slug of products) {
+    const link = "/products/" + slug + "/";
+    const box = p.locator('.boxPosition[href="' + link + '"]');
+    await box.locator(".cartonFace img").evaluate((img) => img.decode());
+    assert.equal(
+      await p.locator('.formulaShelf a[href="' + link + '"]').count(),
+      1,
     );
   }
-  assert.equal(await p.locator(".dayChapter").count(), 3);
-  assert.equal(await p.locator(".homeJump").innerText(), "Home");
-  await p.locator(".dawn img").evaluate((img) => img.decode());
-  assert.match(
-    await p.locator(".dawn img").evaluate((img) => img.currentSrc),
-    /railway-/,
-  );
+  const current = p.locator('.boxPosition[data-slot="0"]');
+  await current.click({ trial: true });
   if (reduced) {
     assert.equal(await p.locator(".inMotion").count(), 0);
     assert.equal(await p.locator(".dayChapter[inert]").count(), 0);
-    await scroll(p, ".companyClose");
-    await p.locator(".coastArt img").evaluate((img) => img.decode());
-    return;
-  }
-  await p.locator(".companyReel.inMotion").waitFor();
-  for (const [id, selector] of [
-    ["purpose", ".purposeLink"],
-    ["format", ".dayPager a:nth-child(2)"],
-    ["ambition", ".dayPager a:last-child"],
-    ["purpose", ".dayPager a:first-child"],
-  ]) {
-    await p.locator(selector).click();
-    await p.waitForFunction((id) => {
-      const panel = document.getElementById(id);
-      const text = panel.querySelector(".dayReason");
-      return !panel.inert && +getComputedStyle(text).opacity > 0.99;
-    }, id);
-    await p.waitForTimeout(420);
-    assert.deepEqual(
-      await p
-        .locator(".dayChapter h2 > span")
-        .evaluateAll((nodes) =>
-          nodes
-            .filter((n) => +getComputedStyle(n).opacity > 0.02)
-            .map((n) => n.closest("section").id),
-        ),
-      [id],
+  } else {
+    await p.locator(".companyReel.inMotion").waitFor();
+    const next = p.getByRole("button", { name: "Next box" });
+    await next.click();
+    await p
+      .locator('.boxPosition[data-slot="0"][href="/products/snooz/"]')
+      .waitFor();
+    assert.equal(
+      await p.locator(".packNotes a").first().getAttribute("href"),
+      "/products/snooz/?ingredient=melatonin#inside",
     );
     assert.equal(
-      await p.locator(".dayPager [aria-current]").getAttribute("href"),
-      "#" + id,
+      await p.locator(".openOne").getAttribute("href"),
+      "/experience/?product=snooz",
     );
+    assert.equal(
+      await p.locator("#ambition .studioLink").getAttribute("href"),
+      "/compare/?left=snooz#ingredients",
+    );
+    await next.press("ArrowLeft");
+    await p
+      .locator('.boxPosition[data-slot="0"][href="/products/visionz/"]')
+      .waitFor();
+    for (const [id, selector] of [
+      ["purpose", ".purposeLink"],
+      ["format", ".dayPager a:nth-child(2)"],
+      ["ambition", ".dayPager a:last-child"],
+      ["purpose", ".dayPager a:first-child"],
+    ]) {
+      await p.locator(selector).click();
+      await p.waitForFunction((id) => {
+        const panel = document.getElementById(id);
+        return (
+          !panel.inert &&
+          getComputedStyle(panel.querySelector(".dayReason")).visibility ===
+            "visible" &&
+          +getComputedStyle(panel.querySelector(".dayReason")).opacity > 0.99
+        );
+      }, id);
+      await p.waitForTimeout(420);
+      assert.deepEqual(
+        await p.locator(".dayChapter .dayReason").evaluateAll((nodes) =>
+          nodes
+            .filter((n) => {
+              const style = getComputedStyle(n);
+              return style.visibility === "visible" && +style.opacity > 0.02;
+            })
+            .map((n) => n.closest("section").id),
+        ),
+        [id],
+      );
+      assert.equal(
+        await p.locator(".dayPager [aria-current]").getAttribute("href"),
+        "#" + id,
+      );
+      const bounds = await p.locator("#" + id + " .studioLink").boundingBox();
+      assert(
+        bounds.y + bounds.height <
+          (await p.locator(".dayPager").boundingBox()).y,
+        "chapter action obscured",
+      );
+      if (id === "purpose") {
+        const visible = await current.evaluate(
+          (el) =>
+            el.querySelector(".foilOut").getBoundingClientRect().top <
+            el.querySelector(".cartonFace").getBoundingClientRect().top - 10,
+        );
+        assert(visible, "sachet did not clear the carton");
+      }
+      if (id === "format")
+        await p.locator(".cutBody").evaluate((i) => i.decode());
+      if (id === "ambition") {
+        const first = p.locator(".packNotes a").first();
+        await first.click();
+        await p
+          .locator("#chapterBrief")
+          .filter({ hasText: "macula" })
+          .waitFor();
+        assert.equal(await first.getAttribute("aria-expanded"), "true");
+        assert.equal(
+          await p.locator(".chapterProduct").getAttribute("href"),
+          "/products/visionz/",
+        );
+        await first.click();
+      }
+    }
   }
   await scroll(p, ".companyClose");
-  await p.locator(".coastArt img").evaluate((img) => img.decode());
-  assert(await p.locator(".companyClose .btn").isVisible());
+  await p
+    .locator(".formulaShelf img")
+    .first()
+    .evaluate((i) => i.decode());
+  await p.locator(".formulaQuestions summary").first().click();
+  assert.equal(await p.locator(".formulaIndex a:visible").count(), 15);
+  await p.locator(".formulaQuestions summary").first().click();
   await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-  await p.waitForFunction(() => {
-    const scene = document.querySelector(".stripScene");
-    return (
-      !scene.inert &&
-      getComputedStyle(scene).visibility === "visible" &&
-      !scene.closest(".companyHero").inert
-    );
-  });
-  await p.locator(".visionzBox").click({ trial: true });
+  await p.waitForFunction(() => !document.querySelector(".companyHero").inert);
+  await current.click({ trial: true });
 }
 
 async function experience(p, width, height, reduced) {
@@ -264,12 +310,31 @@ async function experience(p, width, height, reduced) {
       String(stage),
     );
   }
-  await scroll(p, ".portraits");
-  const slider = p.locator(".portraitControl input");
-  await slider.press("End");
-  assert.equal(await slider.inputValue(), "76");
-  await slider.press("Home");
-  assert.equal(await slider.inputValue(), "24");
+  await scroll(p, ".pairStudy");
+  assert.equal(
+    await p
+      .locator(
+        '.portraits,[src*="/scene/open.webp"],[src*="/scene/closed.webp"],.ritual img[src*=step0],.ritual img[src*=step1]',
+      )
+      .count(),
+    0,
+  );
+  const left = p.getByLabel("Left strip", { exact: true });
+  const right = p.getByLabel("Right strip", { exact: true });
+  await right.selectOption("3");
+  await left.selectOption("2");
+  assert.equal(
+    await p.locator(".pairStudy .btn").getAttribute("href"),
+    "/compare/?left=sparkz&right=wingz#ingredients",
+  );
+  assert.equal(
+    await right.locator("option:disabled").getAttribute("value"),
+    "2",
+  );
+  assert.equal(
+    await p.locator(".pairPack").first().getAttribute("href"),
+    "/products/sparkz/",
+  );
   await p.locator(".labelIndex summary").first().press("Enter");
   assert(
     await p
@@ -293,6 +358,11 @@ async function experience(p, width, height, reduced) {
   await p.locator("textarea").fill("My enquiry");
   await p.locator("form button[type=submit]").click();
   assert.match(await p.locator(".draft").innerText(), /Visionz\s+My enquiry/);
+  assert.match(await p.locator("#messageCount").innerText(), /10 \//);
+  await p.getByRole("button", { name: "Edit message" }).click();
+  assert(
+    await p.locator("textarea").evaluate((el) => el === document.activeElement),
+  );
   await p.locator("textarea").fill("Changed");
   assert.equal(await p.locator(".draft").count(), 0);
 }
@@ -308,6 +378,10 @@ async function discovery(p) {
   await p.keyboard.press("Escape");
   assert(await open.evaluate((e) => e === document.activeElement));
   await p.keyboard.press("Control+k");
+  await field.fill("vitamin b12");
+  assert.equal(await p.locator(".findList a[href*='ingredient=']").count(), 3);
+  await p.getByRole("button", { name: "Clear search" }).click();
+  assert.equal(await field.inputValue(), "");
   await field.fill("L theanine");
   await field.press("Enter");
   await p.waitForURL("**/products/snooz/?ingredient=l-theanine#inside");
@@ -400,6 +474,18 @@ async function visit(browser, width, height, reduced = false) {
         await p.locator("header .wordmark").getAttribute("href"),
         "/",
       );
+      assert.equal(
+        await p
+          .locator("link[rel=icon][type='image/svg+xml']")
+          .getAttribute("href"),
+        "/images/studio/icovin-mark.svg",
+      );
+      assert.equal(await p.locator("link[rel=apple-touch-icon]").count(), 1);
+      if (route !== "unknown")
+        assert.equal(
+          await p.locator("meta[property='og:title']").getAttribute("content"),
+          data.title,
+        );
       if (!route) await company(p, reduced);
       if (route === "experience") await experience(p, width, height, reduced);
       if (route.startsWith("products/")) {
@@ -439,16 +525,17 @@ async function visit(browser, width, height, reduced = false) {
         await discovery(p);
       }
       if (route === "about") {
-        await p.locator(".chooseArt button").last().click();
-        assert.equal(
-          await p.locator(".studyText a").getAttribute("href"),
-          "/products/visionz/",
-        );
-        await p.locator(".foilSwitch").click();
-        assert.equal(
-          await p.locator(".studyLens").getAttribute("data-foil"),
-          "true",
-        );
+        assert.equal(await p.locator(".emblems").count(), 0);
+        assert.equal(await p.locator(".paperLayer").count(), 10);
+        const reasons = p.locator(".principles summary");
+        for (const n of [1, 2]) {
+          await reasons.nth(n).click();
+          await p.waitForSelector('.sampling[data-focus="' + n + '"]');
+          assert.equal(await p.locator(".principles details[open]").count(), 1);
+        }
+        await p.locator(".principles .inspect").click();
+        assert(await p.locator("dialog[open]").isVisible());
+        await p.keyboard.press("Escape");
       }
       if (route === "compare") {
         const modes = p.locator(".compareModes button");
@@ -544,13 +631,14 @@ async function fallbacks(browser) {
   assert.equal(await q.locator(".screen.webgl, .foilReady").count(), 0);
   await q.locator(".homeJump").tap();
   await q.waitForURL(base + "/");
-  await q.locator(".companyLead .btn").tap();
+  await q.locator(".stripActions .btn").tap();
   await q.waitForURL(base + "/products/");
   assert.equal(await q.locator(".sceneLink").count(), 5);
   await q.locator("header .wordmark").tap();
   await q.waitForURL(base + "/");
   await q.locator(".openOne").tap();
-  await q.waitForURL(base + "/experience/");
+  await q.waitForURL(base + "/experience/?product=visionz");
+  await q.waitForSelector('.opening[data-slug="visionz"]');
   await q.locator("header .wordmark").tap();
   await q.waitForURL(base + "/");
   await q.locator(".inMotion").waitFor();

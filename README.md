@@ -1,4 +1,20 @@
-# Icovin · Dissolve
+# Icovin · Oral supplement strips
+
+Icovin is a static product catalogue for five dissolving supplement strips. Visitors can open a box on scroll, explore a single strip and compare ingredients. The site is a design preview. Enquiries stay on the device, and ordering and payments are disabled.
+
+## What changed since [03efdff](https://github.com/rachitagr123/icovin/commit/03efdffd5b64e87d8425a9d725ee684a51d544c3)
+
+- **Home and company story** — Added a company homepage at `/` and kept the original interactive journey at `/experience/`. The first revision explored watercolour railway and coastal scenes. The current homepage leads with the five supplied boxes and explains what Icovin makes.
+- **Packaging and brand** — Added Snooz, Visionz, Sparkz, Wingz and Twelvz box fronts, matching illustrative single-strip sachets and updated pack details. The green Icovin stamp, tab icon, touch icon and social previews now follow the packaging.
+- **Studio design** — Home and Collection share a warm ivory background and wine typography. The homepage adds soft directional light, fine paper grain and reflected colour that changes with the selected carton.
+- **Collection** — Replaced landscape tiles with box-and-sachet compositions. Preserved the All, Blends and Single nutrient filters, animated filtering, hover movement and scroll drift.
+- **Scroll story** — The selected carton opens, a sachet tears and an amber film dissolves into the ingredient list. Fixed overlapping captions, narrow-screen clipping and the loose strip intersecting the pack. The film renderer loads when the first chapter begins.
+- **Ingredients and search** — Added interactive ingredient labels, plain-language notes, stated amounts and direct product links. Search recognises alternate names and formatted quantities.
+- **Experience and comparison** — Replaced the portrait divider with a two-product selector. The comparison highlights shared ingredients and supports copying the selected pair and view. Product selections carry through from Home.
+- **About and instructions** — Replaced the decorative foil study with an interactive explanation of the format using a ten-sachet Twelvz box. The guide follows the film from its sachet through dissolution.
+- **Navigation and accessibility** — Updated Home and logo links, chapter shortcuts, active navigation, mobile menu dismissal, keyboard focus, touch targets, magnification and reduced-motion layouts.
+- **Enquiries** — Added a character counter, blank-message validation and a way to edit the unsent preview.
+- **Build and QA** — Updated the static export, local AVIF support, TypeScript exclusions, content notes, design reviews and browser tests. See [Studio review](STUDIO-REVIEW.md) for the detailed corrections and [Progress](PROGRESS.md) for earlier iterations.
 
 ## Project files
 
@@ -8,7 +24,7 @@
 
 ## Open the design
 
-From the unzipped `icovin` directory, run `npm run preview` with Node.js 24 and open [the local site](http://127.0.0.1:4173/). The ZIP includes the compiled `out` directory, so preview requires no package downloads. Use `PORT=4174 npm run preview` if 4173 is occupied. The preview server listens on the local machine. Serve from the server root so folder routes, fonts and images resolve.
+From the repository root, run `npm run preview` with Node.js 24 and open [the local site](http://127.0.0.1:4173/). The repository includes the compiled `out` directory, so preview requires no package downloads. Use `PORT=4174 npm run preview` if 4173 is occupied. The preview server listens on the local machine. Serve from the server root so folder routes, fonts and images resolve.
 
 For development, run `npm ci` and `npm run dev`. Rebuild with `npm run build`. This is a Next.js static export using TypeScript, Tailwind, CSS, GSAP and WebGL. All fonts and artwork are local. The preview uses no tracking. The static export enables indexing for icovin.in. Set SITE_URL before building for a different domain.
 
@@ -16,26 +32,26 @@ The previous edition’s archive includes [the opening](outputs/screenshots/Open
 
 ## Company homepage
 
-The root route introduces Icovin. The logo and Home link return here. **Discover our purpose** opens the first of three chapters. Scroll or use the chapter dots to move between the commuter, strip and family scenes. **Explore our strips** opens all five products at `/products/`. **Unwrap one** opens the original interactive experience at `/experience/`. Both illustrated boxes link to their product pages.
+Choose a box by tapping, swiping or using the arrows. Scroll or select **Scroll to open** to follow that box through the three chapters. Select an ingredient for a short explanation. The product link stays available throughout. **See how it works** opens the interactive strip experience at `/experience/`. The logo and Home link return to the homepage.
 
-Edit the proposed mission and format copy in [app/page.tsx](app/page.tsx). Each sachet holds one strip. See CONTENT.md for individual box counts. Confirm the copy and packaging against the approved labels before public release. The mountain railway, chapter scenes and city are generated watercolor illustrations. The people are fictional.
+[Studio](app/studio.tsx) contains the carton, sachet and mission copy. [Company motion](app/company-motion.ts) connects them with native scroll. Reduced motion, short landscape windows and disabled scripts keep a reading layout. The [formula guide](app/page.tsx) links all five products. The homepage and product pages share [ingredient briefs](app/briefs.ts).
 
-The static HTML has all three chapters. [Company motion](app/company-motion.ts) stages the same sections with native scrolling on supported screens. Reduced motion, short landscape windows and disabled scripts keep the reading layout. Generated originals stay under `assets/originals/company`. The deployment uses responsive AVIF and WebP files in `public/images/company`. The moving windows and clock hands in `app/page.tsx` align to the 1200 × 600 coordinate system of the coastal painting. Adjust the coordinates if the artwork changes.
+The box fronts use the owner’s artwork. One strip per sachet is confirmed. The packaging depth, sachet design and strip rendering are illustrative. Confirm the copy, pack counts and dimensions against the approved labels before release. See [CONTENT.md](CONTENT.md).
 
-## Fourth edition
+## Studio review
 
-See [the candid review](FRESH-REVIEW.md) and [new visual direction](ARTWORK.md). The earlier review describes edition three. Drag the portrait divider in the strip experience to see both designs. Keyboard users can focus the divider and use the arrow keys. Select **Compare the strips** or use **Compare** in navigation to switch between the overview, ingredients and label status. The names lead to product details and the links below jump to the relevant label. **Inspect sachet** opens a magnifier on all five product pages and both comparison columns. Use the zoom buttons and drag, or focus the artwork and use the plus, minus and arrow keys. Escape closes the viewer.
+See [20 corrections and 15 improvements](STUDIO-REVIEW.md) for this release. On the homepage, use the chapter links or scroll from carton to sachet, film and ingredient list. On Experience, **Side by side** compares any two different products. **Compare ingredients** carries the pair into Compare, where you can copy a link to the current view.
 
-The five landscape plates in public/images/scene share a waterline. Their reflected pack changes with the selection. The scenes and portraits are generated artwork. They say nothing about timing, sourcing or results.
+**Inspect box** opens a magnifier on all five product pages, both comparison columns and the Twelvz example on About. Double-click to zoom, drag to pan or focus the box and use +, − and the arrow keys. Press 0 to reset and Escape to close.
 
 ## Walkthrough
 
-- Open **Unwrap one** for “A sliver of moonlight.” Choose one of the five symbols, swipe across the sachet or use the arrow keys on the selector. Each pack has its own headline, colour, setting and movement.
+- Open **See how it works** from Home. Switch products in the strip experience by swiping or using the arrow keys on the selector. Each one has its own headline, colour, setting and movement.
 - **Unwrap the strip** takes you through the tear to the amber film. Continue scrolling to erode it into five streams or reverse to see the foil close. **Explore collection** bypasses the scene and goes to the same selection.
 - In the animated collection, choose a side pack to bring it forward. Open the centre pack or follow any name in the comparison index. Each product shows its ingredients on interactive layers.
 - Choose **Collection** for all five products. Filter by blends or single nutrient. **Compare** lets you choose any two strips and share the resulting link.
 - Click the magnifying glass or press Ctrl+K or Command+K. Try “L-theanine” to open Snooz with the matching layer lit. Choose any ingredient to highlight its layer. Choose it again to see all three together. A search for “order” opens the matching FAQ answer. Results are local. The search field sends no requests.
-- **Our story** pairs two original line drawings with the corresponding details on the foil concepts. Change the selected design and toggle between drawing and foil.
+- **Our story** explains the choice of format. Open each section of **Why strips?** to explore the Twelvz sachets, film and box.
 - Scroll through **The ritual** or select a step. **Label details** skips to the available facts and the list of missing information.
 - **Enquire** and **Get in touch** on a product page open a local draft with that product selected. The draft can be copied. The form sends nothing. There is no ordering, prescription service, payment or admin integration.
 
@@ -43,7 +59,7 @@ The 15 content routes include Home, the strip experience, the collection, compar
 
 ## Maintaining the visual system
 
-The opening, guide and labels share dark cherry surfaces. A narrowly lit foil, translucent amber film and five engraved motifs carry the product colours. The custom wordmark and small footer stamp are concept adaptations. The shapes and motion illustrate a design idea. They do not establish product dimensions, packaging, layer structure, colour, or dissolution time.
+The homepage pairs ivory with wine text. The interior pages use dark cherry backgrounds. The header uses the supplied packaging mark in deep green. Use `node assets/icons.mjs` to refresh the browser icons. Run `node assets/share.cjs` with Playwright and the local preview running to capture the five-box share card. Rebuild afterwards. Visuals illustrate the format and do not establish dimensions, colour, dissolution time or ingredient structure.
 
 - Edit product content and the five stream colours in [app/data.ts](app/data.ts). Artwork filenames match the slugs. The shader and collection both read the same stream colours. The scene is composed for five products.
 - Keep the shared edge colours in [app/style.css](app/style.css). The surrounding fields in [app/story.css](app/story.css) and [app/range.css](app/range.css) fade back to these values.
@@ -60,11 +76,12 @@ The optional [browser checks](checks/browser.cjs) use Playwright 1.66.1, its Chr
 node checks/browser.cjs
 node checks/browser.cjs --axe
 node checks/webkit.cjs
+node checks/studio.cjs
 ```
 
 The first command saves Home, Snooz and chapter boundaries under `outputs/screenshots`. It checks 16 routes at 360, 768 and 1440 CSS pixels, document overflow, browser errors, HTTP status including the expected 404, local requests, menu dismissal, focus after unwrapping, arrow-key selection, swiping, comparison, label panels, FAQ and the product enquiry journey. It also checks small landscape screens, reduced motion, static content without JavaScript, a touch journey without WebGL and the rendered colour changes at two section boundaries. The second command scans 16 routes and the open search dialog in reduced motion using axe-core’s wcag2a, wcag2aa and wcag21aa rule tags. The third checks 16 routes at 390 and 1280 pixels in WebKit, including a mobile touch journey. It saves captures for visual review under outputs/screenshots/webkit.
 
-The browser checks also cover the collection filters, search, direct ingredient links, individual layers, engraving controls, portrait divider, three comparison modes, zoom, Escape and the label jump. The automated scan found no violations of the selected rules. Screen readers, physical devices, Safari, Firefox, customer preference and real mobile networks were not tested. Local results cannot establish real-user Core Web Vitals. Validate LCP below 2.5 seconds, CLS below 0.1 and INP below 200 ms on production-like devices and networks before launch.
+The fourth checks caption visibility, lazy rendering, selection, sharing, search and the magnifier. The browser checks also cover the collection filters, search, direct ingredient links, individual layers, the About panels, the paired product selector, three comparison modes, zoom, Escape and the label jump. The automated scan found no violations of the selected rules. Screen readers, physical devices, Safari, Firefox, customer preference and real mobile networks were not tested. Local results cannot establish real-user Core Web Vitals. Validate LCP below 2.5 seconds, CLS below 0.1 and INP below 200 ms on production-like devices and networks before launch.
 
 ## Before public release
 

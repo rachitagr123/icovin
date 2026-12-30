@@ -60,3 +60,11 @@ Verified 16 pages and 884 local references. Chromium, WebKit and selected axe-co
 ## Packaging update
 
 The homepage leads with two linked box illustrations and an open sachet. Scrolling reveals the original railway, company story and coastal sequence. All five supplied products now have box views, individual sachet animations, searchable ingredient layers and shareable comparisons. The catalogue is a preview. See CONTENT.md for unconfirmed label details.
+
+## Studio homepage
+
+The supplied logo and five box fronts now lead the homepage. Visitors can pick a product, open the carton on scroll, watch one sachet release its strip and read ingredient notes in place. The original interactive experience remains at /experience/. Sachets and carton depth are illustrative. Verified all 16 pages and 961 local links and asset references in the extracted static ZIP. Chromium, WebKit and axe checks passed. All 15 ingredient links across the five formulas were also exercised at 320 × 568.
+
+## Studio refinement
+
+See [the studio review](STUDIO-REVIEW.md) for the 20 fixes, 15 additions and test coverage. The ivory animation follows the strip into the ingredient list. Experience now compares a pair of sachets and About explains the format through Twelvz. The header, favicon and social previews share the updated identity. The static archive passed verification after extraction.

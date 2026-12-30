@@ -3,9 +3,8 @@
 import { useState } from "react";
 import { ArrowUpRight, MoveHorizontal } from "lucide-react";
 import { products } from "../data";
-import { count, palette } from "../objects";
+import { palette } from "../objects";
 import { useArtworkChange } from "../art-transition";
-import { Seal } from "../identity";
 
 const groups = ["All", "Blends", "Single nutrient"];
 
@@ -47,25 +46,24 @@ export function CollectionGallery() {
             href={"/products/" + p.slug + "/"}
             style={palette(p)}
           >
-            <img
-              className="sceneLight"
-              alt=""
-              src={"/images/scene/" + p.slug + ".webp"}
-            />
-            <span className="sceneNumber" aria-hidden="true">
-              {count(products.indexOf(p))}
-            </span>
             <span className="scenePack">
               <img
                 src={"/images/thumbnails/" + p.slug + ".webp"}
                 alt=""
                 width={388}
                 height={485}
+                className="sceneBox"
                 style={{ viewTransitionName: "sachet-" + p.slug }}
+              />
+              <img
+                className="sceneUnit"
+                src={"/images/sachets/" + p.slug + ".webp"}
+                alt=""
+                width={540}
+                height={675}
               />
             </span>
             <span className="sceneName">
-              <Seal slug={p.slug} />
               <strong>{p.name}</strong>
               <span>{p.goal}</span>
               <small>

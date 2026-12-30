@@ -10,6 +10,8 @@ const subjects = [general, "Partnerships", ...products.map((p) => p.name)];
 export function ContactForm() {
   const [ready, setReady] = useState(false);
   const [subject, setSubject] = useState(general);
+  const message = useRef<HTMLTextAreaElement>(null);
+  const [length, setLength] = useState(0);
   const [draft, setDraft] = useState("");
   const [status, setStatus] = useState("");
   const preview = useRef<HTMLDivElement>(null);
@@ -76,7 +78,11 @@ export function ContactForm() {
             e.preventDefault();
             const data = new FormData(e.currentTarget);
             setDraft(
-              [subject, data.get("message"), data.get("name")].join("\n\n"),
+              [
+                subject,
+                String(data.get("message")).trim(),
+                String(data.get("name")).trim(),
+              ].join("\n\n"),
             );
           }}
         >
@@ -112,11 +118,14 @@ export function ContactForm() {
               Message
               <textarea
                 name="message"
+                ref={message}
+                aria-describedby="notice messageCount"
                 rows={3}
                 maxLength={1500}
                 required
                 onChange={(e) => {
                   const field = e.currentTarget;
+                  setLength(field.value.length);
                   field.setCustomValidity(
                     field.value && !field.value.trim()
                       ? "Please enter a message."
@@ -126,6 +135,7 @@ export function ContactForm() {
                 placeholder="What would you like to know?"
               />
             </label>
+            <small id="messageCount">{length} / 1,500 characters</small>
             <button type="submit" className="btn" aria-describedby="notice">
               Preview enquiry <ArrowDown size={18} />
             </button>
@@ -143,10 +153,19 @@ export function ContactForm() {
               <button type="button" className="folioLink" onClick={copyMessage}>
                 {status === "Copied" ? <Check /> : <Copy />} Copy draft
               </button>
+              <button
+                type="button"
+                className="folioLink editDraft"
+                onClick={() => message.current?.focus()}
+              >
+                Edit message
+              </button>
               <span role="status">{status}</span>
             </div>
           )}
-          <p className="folioNote">Email and phone details pending.</p>
+          <noscript>
+            <p className="folioNote">Enable JavaScript to prepare a draft.</p>
+          </noscript>
         </form>
       </div>
     </section>

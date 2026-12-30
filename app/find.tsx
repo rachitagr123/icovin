@@ -50,7 +50,7 @@ const pages: Result[] = [
   },
   {
     name: "Our story",
-    note: "The designs behind the films",
+    note: "Why we chose strips",
     href: "/about/",
     keywords: "about icovin india",
   },
@@ -95,16 +95,21 @@ const designs: Result[] = products.map((p) => ({
   note: p.goal,
   href: "/products/" + p.slug + "/",
   pack: p.slug,
-  keywords: [p.motif, p.flavour, p.slug === "visionz" ? "eye care" : ""].join(
-    " ",
-  ),
+  keywords: [
+    p.motif,
+    p.flavour,
+    p.slug === "visionz" ? "eye care" : "",
+    p.strips ? p.strips + " strips sachets" : "",
+    ...p.ingredients.map(([name]) => name),
+  ].join(" "),
 }));
 const index: Result[] = [
   ...designs,
   ...products.flatMap((p) =>
-    p.ingredients.map(([name]) => ({
+    p.ingredients.map(([name, amount]) => ({
       name,
-      note: p.name + " · Ingredients",
+      note: p.name + " · Ingredients" + (amount ? " · " + amount : ""),
+      keywords: name === "Methylcobalamin" ? "vitamin b12" : "",
       href:
         "/products/" +
         p.slug +
@@ -126,6 +131,7 @@ const suggestions = [designs[0], designs[1], pages[0], pages[1], pages[2]];
 const normalize = (s: string) =>
   s
     .toLowerCase()
+    .replace(/[,](?=\d{3})/g, "")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
@@ -163,6 +169,11 @@ export function Find() {
   const field = useRef<HTMLInputElement>(null);
   const results = useRef<HTMLDivElement>(null);
   const [value, update] = useState("");
+  const clear = () => {
+    update("");
+    field.current?.focus();
+    if (results.current) results.current.scrollTop = 0;
+  };
   const hits = find(value);
   const open = () => {
     // A native dialog can dispatch its old close event after the next open.
@@ -237,6 +248,15 @@ export function Find() {
                   results.current?.querySelector("a")?.click();
               }}
             />
+            {value.trim() && hits.length > 0 && (
+              <button
+                className="clearQuery"
+                aria-label="Clear search"
+                onClick={clear}
+              >
+                Clear
+              </button>
+            )}
             <button
               aria-label="Close search"
               onClick={() => popup.current?.close()}
@@ -253,7 +273,7 @@ export function Find() {
             {hits.map((hit) => (
               <a
                 href={hit.href}
-                key={hit.name}
+                key={hit.href}
                 onClick={(e) => {
                   if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
                   popup.current?.close();
@@ -287,14 +307,7 @@ export function Find() {
             {!hits.length && (
               <div className="noResults">
                 <p>Try a product, an ingredient or a question.</p>
-                <button
-                  onClick={() => {
-                    update("");
-                    field.current?.focus();
-                  }}
-                >
-                  Clear search
-                </button>
+                <button onClick={clear}>Clear search</button>
               </div>
             )}
           </div>
