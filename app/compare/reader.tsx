@@ -6,7 +6,6 @@ import { palette } from "../objects";
 import { Inspect } from "../inspect";
 const views = ["Overview", "Ingredients", "Label status"];
 function rows(p: Product, view: number) {
-  if (view === 1) return p.ingredients;
   if (view === 2)
     return [
       ["Ingredients", "Partial list"],
@@ -49,9 +48,15 @@ export function Comparison() {
   useEffect(() => {
     setCopy("ready");
   }, [pair, view]);
-  const common = pair[0].ingredients
-    .map(([n]) => n)
-    .filter((n) => pair[1].ingredients.some(([other]) => other === n));
+  const nutrient = (name: string) =>
+    name === "Methylcobalamin" ? "Vitamin B12" : name;
+  const ingredientFor = (p: Product, n: string) =>
+    p.ingredients.find(([name]) => nutrient(name) === n);
+  const all = Array.from(
+    new Set(pair.flatMap((p) => p.ingredients.map(([name]) => nutrient(name)))),
+  );
+  const common = all.filter((n) => pair.every((p) => ingredientFor(p, n)));
+  const order = [...common, ...all.filter((n) => !common.includes(n))];
   async function share() {
     try {
       await navigator.clipboard.writeText(location.href);
@@ -111,7 +116,7 @@ export function Comparison() {
           </select>
         ))}
       </div>
-      <div className="duet">
+      <div className={view === 1 ? "duet withMatrix" : "duet"}>
         {pair.map((p) => (
           <article className="compareItem" key={p.slug} style={palette(p)}>
             <a
@@ -139,25 +144,16 @@ export function Comparison() {
                 </a>
               </h2>
               <p>{p.goal}</p>
-              <dl key={view}>
-                {rows(p, view).map(([k, v]) => (
-                  <div key={k}>
-                    <dt>
-                      {view === 1 ? (
-                        <a
-                          className="ingredientLink"
-                          href={`/products/${p.slug}/?ingredient=${ingredientKey(k)}#inside`}
-                        >
-                          {k}
-                        </a>
-                      ) : (
-                        k
-                      )}
-                    </dt>
-                    <dd>{v || "Not listed"}</dd>
-                  </div>
-                ))}
-              </dl>
+              {view !== 1 && (
+                <dl key={view}>
+                  {rows(p, view).map(([k, v]) => (
+                    <div key={k}>
+                      <dt>{k}</dt>
+                      <dd>{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
               <noscript>
                 <p className="staticCompare">
                   Box amounts · Serving size unconfirmed
@@ -175,6 +171,70 @@ export function Comparison() {
             </div>
           </article>
         ))}
+        {view === 1 && (
+          <div className="ingredientMatrix">
+            <table>
+              <caption className="sr-only">
+                Ingredients listed on the box fronts
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Ingredient</th>
+                  {pair.map((p) => (
+                    <th scope="col" key={p.slug}>
+                      {p.name}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {order.map((n) => (
+                  <tr
+                    key={n}
+                    className={common.includes(n) ? "sharedNutrient" : ""}
+                  >
+                    <th scope="row">{n}</th>
+                    {pair.map((p) => {
+                      const entry = ingredientFor(p, n);
+                      return (
+                        <td key={p.slug}>
+                          {entry ? (
+                            <a
+                              className="ingredientLink"
+                              aria-label={[
+                                entry[0],
+                                entry[1] || "Listed",
+                                p.name,
+                              ].join(" · ")}
+                              href={
+                                "/products/" +
+                                p.slug +
+                                "/?ingredient=" +
+                                ingredientKey(entry[0]) +
+                                "#inside"
+                              }
+                            >
+                              {entry[0] !== n && <small>{entry[0]}</small>}
+                              {entry[1] || "Listed"}
+                            </a>
+                          ) : (
+                            <span aria-label="Not shown on the box front">
+                              —
+                            </span>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p>
+              “Listed” means the amount is unspecified. A dash means the
+              ingredient is absent from the front panel.
+            </p>
+          </div>
+        )}
       </div>
       <div className="compareNote" role="status">
         {view === 1 && common.length > 0 && (

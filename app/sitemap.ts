@@ -12,6 +12,7 @@ const pages = [
   ...products.map((p) => "products/" + p.slug),
   "how-strips-work",
   "about",
+  "ingredients",
   "faq",
   "contact",
   "privacy",

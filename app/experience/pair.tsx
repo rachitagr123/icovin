@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { ArrowUpRight, ChevronDown, MoveHorizontal } from "lucide-react";
 import { products } from "../data";
-import { palette } from "../objects";
+import { palette, FoilFinish } from "../objects";
 import { useEdition } from "../selection";
 
 export function PairStudy() {
@@ -36,6 +36,7 @@ export function PairStudy() {
                     alt=""
                     src={"/images/sachets/" + p.slug + ".webp"}
                   />
+                  <FoilFinish slug={p.slug} />
                 </a>
               </div>
               <div className="pairText">

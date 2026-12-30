@@ -48,3 +48,7 @@ The owner confirmed one strip per sachet with counts varying by product. The sac
 [Apple AirPods Pro](https://www.apple.com/in/airpods-pro/) informed the persistent product action. [Seed](https://seed.com/) inspired the ingredient explanations beside the pack. [Oura](https://ouraring.com/) and [Dwell](https://dwell.au/) were references for scroll pacing and transitions. The opening carton follows Icovin’s packaging and reveals a single strip.
 
 For a first-impression check, show the homepage briefly to first-time visitors on a phone. Hide it and ask what Icovin sells, how it is used and what they would expect to find next. Then let them find a product and its ingredients without prompting. No customer test or conversion study has been run.
+
+Wingz names AB-Fortis on the supplied front. The [adult tolerability study](https://pubmed.ncbi.nlm.nih.gov/36293136/) covers the iron ingredient, without testing Wingz or children. [Coverage of the microencapsulation technology](https://www.nutraingredients.com/Article/2017/11/15/Frutarom-acquires-iron-micro-encapsulation-patent-from-AB-BIOTICS/) describes the taste rationale. Ingredient reading links in `app/briefs.ts` provide background only.
+
+Only insert approved company details into `app/[info]/company-record.tsx` and approved public documents into `app/product-records.tsx`. Verify licence numbers, certificate scope and expiry, sources, batch identifiers and lab reports before linking. Update pending fields in `app/data.ts` and FAQ copy when full labels arrive.

@@ -1,6 +1,14 @@
 # Icovin · Oral supplement strips
 
-Icovin is a static product catalogue for five dissolving supplement strips. Visitors can open a box on scroll, explore a single strip and compare ingredients. The site is a design preview. Enquiries stay on the device, and ordering and payments are disabled.
+Icovin is a static product catalogue for five dissolving supplement strips. Visitors can open a box on scroll, explore a single strip and compare ingredients. The site is a design preview. Enquiries stay on the device.
+
+## Catalogue and ingredient guide
+
+The 15 requested improvements are tracked in [Progress](PROGRESS.md). The preview uses owner-supplied front panels and illustrative sachets. [Content sources](CONTENT.md) lists what still needs confirmation.
+
+Try **Energy & focus** in Collection, open Sparkz and return using **Collection**. The URL keeps the filter. Search for “energy strips” to reach the same product directly. Compare Wingz with Twelvz to see how the matrix shows two forms of label information for vitamin B12.
+
+**Our story** follows two cousins from a conversation over chai to a paper prototype. The origin story, dialogue and personal details are fictional placeholders. Replace these passages in `app/[info]/about.tsx` with the owner’s account before publishing. The kitchen-table illustration uses CSS, SVG and the local sachet artwork. The closing note links to the [ingredient guide](app/[info]/guide.tsx) at `/ingredients/`. The guide uses the same product data, ingredient explanations and references as the individual boxes. Try B12, AB-Fortis or a product name.
 
 ## What changed since [03efdff](https://github.com/rachitagr123/icovin/commit/03efdffd5b64e87d8425a9d725ee684a51d544c3)
 
@@ -49,13 +57,13 @@ See [20 corrections and 15 improvements](STUDIO-REVIEW.md) for this release. On 
 - Open **See how it works** from Home. Switch products in the strip experience by swiping or using the arrow keys on the selector. Each one has its own headline, colour, setting and movement.
 - **Unwrap the strip** takes you through the tear to the amber film. Continue scrolling to erode it into five streams or reverse to see the foil close. **Explore collection** bypasses the scene and goes to the same selection.
 - In the animated collection, choose a side pack to bring it forward. Open the centre pack or follow any name in the comparison index. Each product shows its ingredients on interactive layers.
-- Choose **Collection** for all five products. Filter by blends or single nutrient. **Compare** lets you choose any two strips and share the resulting link.
-- Click the magnifying glass or press Ctrl+K or Command+K. Try “L-theanine” to open Snooz with the matching layer lit. Choose any ingredient to highlight its layer. Choose it again to see all three together. A search for “order” opens the matching FAQ answer. Results are local. The search field sends no requests.
+- Choose **Collection** for all five products. Filter by goal, blends or single nutrient. **Compare** lets you choose any two strips and share the resulting link.
+- Click the magnifying glass or press Ctrl+K or Command+K. Try “L-theanine” to open Snooz with the matching layer lit. Choose any ingredient to highlight its layer. Choose it again to see all three together. Search for “ingredient guide” to open the complete directory. Results are local. The search field sends no requests.
 - **Our story** explains the choice of format. Open each section of **Why strips?** to explore the Twelvz sachets, film and box.
 - Scroll through **The ritual** or select a step. **Label details** skips to the available facts and the list of missing information.
-- **Enquire** and **Get in touch** on a product page open a local draft with that product selected. The draft can be copied. The form sends nothing. There is no ordering, prescription service, payment or admin integration.
+- **Enquire** and **Get in touch** on a product page open a local draft with that product selected. The draft can be copied. The form sends nothing. The demo has no live ordering, prescription, payment or admin integration.
 
-The 15 content routes include Home, the strip experience, the collection, comparison, five individual products, How strips work, Our story, FAQ, Contact and two draft policies. There is also a custom 404.
+The 16 content routes include Home, the strip experience, the collection, comparison, five individual products, How strips work, Our story, the ingredient guide, FAQ, Contact and two draft policies. There is also a custom 404.
 
 ## Maintaining the visual system
 
@@ -68,7 +76,7 @@ The homepage pairs ivory with wine text. The interior pages use dark cherry back
 
 ## Validation
 
-Run `node verify.mjs` from the project directory to check 16 exported pages, local links and files, headings, anchors and the absence of noindex directives. This check runs without a server or packages.
+Run `node verify.mjs` from the project directory to check 17 exported pages, local links and files, headings, anchors and the absence of noindex directives. This check runs without a server or packages.
 
 The optional [browser checks](checks/browser.cjs) use Playwright 1.66.1, its Chromium installation and axe-core 4.14.1. The separate [WebKit check](checks/webkit.cjs) uses Playwright WebKit. Set WEBKIT_PATH if the installed executable is outside its default location. These QA packages are separate from the app. With the preview running, set `NODE_PATH` to the directory containing the installed packages if they are external to this project. Match `PORT` to the preview server in the test shell. Set `SCREENSHOT_DIR` to write fresh captures separately from the archive.
 
@@ -77,9 +85,12 @@ node checks/browser.cjs
 node checks/browser.cjs --axe
 node checks/webkit.cjs
 node checks/studio.cjs
+node checks/journey.cjs
 ```
 
-The first command saves Home, Snooz and chapter boundaries under `outputs/screenshots`. It checks 16 routes at 360, 768 and 1440 CSS pixels, document overflow, browser errors, HTTP status including the expected 404, local requests, menu dismissal, focus after unwrapping, arrow-key selection, swiping, comparison, label panels, FAQ and the product enquiry journey. It also checks small landscape screens, reduced motion, static content without JavaScript, a touch journey without WebGL and the rendered colour changes at two section boundaries. The second command scans 16 routes and the open search dialog in reduced motion using axe-core’s wcag2a, wcag2aa and wcag21aa rule tags. The third checks 16 routes at 390 and 1280 pixels in WebKit, including a mobile touch journey. It saves captures for visual review under outputs/screenshots/webkit.
+The first command saves Home, Snooz and chapter boundaries under `outputs/screenshots`. It checks 17 routes at 360, 768 and 1440 CSS pixels, document overflow, browser errors, HTTP status including the expected 404, local requests, menu dismissal, focus after unwrapping, arrow-key selection, swiping, comparison, label panels, FAQ and the product enquiry journey. It also checks small landscape screens, reduced motion, static content without JavaScript, a touch journey without WebGL and the rendered colour changes at two section boundaries. The second command scans 17 routes and the open search dialog in reduced motion using axe-core’s wcag2a, wcag2aa and wcag21aa rule tags. The third checks 17 routes at 390 and 1280 pixels in WebKit, including a mobile touch journey. It saves captures for visual review under outputs/screenshots/webkit.
+
+The fifth command tests catalogue discovery, ingredient comparisons, source links, guide filters, empty search recovery and navigation to a specific product ingredient. Set `BROWSER=webkit` with a matching `BROWSER_PATH` to run this journey in WebKit.
 
 The fourth checks caption visibility, lazy rendering, selection, sharing, search and the magnifier. The browser checks also cover the collection filters, search, direct ingredient links, individual layers, the About panels, the paired product selector, three comparison modes, zoom, Escape and the label jump. The automated scan found no violations of the selected rules. Screen readers, physical devices, Safari, Firefox, customer preference and real mobile networks were not tested. Local results cannot establish real-user Core Web Vitals. Validate LCP below 2.5 seconds, CLS below 0.1 and INP below 200 ms on production-like devices and networks before launch.
 

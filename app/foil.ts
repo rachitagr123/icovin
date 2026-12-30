@@ -117,9 +117,14 @@ void main(){
     vec2 slope=vec2(value(texture2D(ink,st+vec2(texel.x,0.)).rgb)-lum,
                     value(texture2D(ink,st+vec2(0.,texel.y)).rgb)-lum);
     float band = 1.-smoothstep(.052,.058,min(st.y,1.-st.y));
-    float crimp = 1.-smoothstep(.064,.074,min(st.x,1.-st.x));
+    float seam = min(st.x,1.-st.x);
+    float crimp = 1.-smoothstep(.137,.149,seam);
     vec2 emboss=.12*vec2(band*sin(st.x*644.),crimp*cos(st.y*833.));
-    vec3 n=normalize(normal-vec3(slope*.26+emboss,0.));
+    // Narrow pressure lines relax towards the printed centre of the sachet.
+    float pleat = bell(20.*(seam-.163));
+    float wave = st.y*93. + 8.*sin(11.*st.y) + seam*29.;
+    vec2 buckle = pleat*vec2(.043*sin(wave),.066*cos(wave));
+    vec3 n=normalize(normal-vec3(slope*.26+emboss+buckle,0.));
     vec3 view=normalize(vec3(vec2(-lean.y,lean.x)-position.xy*.32,1.));
     float facing=dot(n,view);
     if(facing<0.) n=-n;
@@ -139,6 +144,7 @@ void main(){
     vec3 light=metal*((.018+.050*metallic)*strip+
                       (.012+.044*metallic)*key+.038*rim+.115*grazing+
                       (.016+.038*metallic)*sweep);
+    light+=metal*(.12*bell(line*37.)*(pleat+.45*band)+.06*rim*crimp);
     vec3 colour=pigment*(.977+.058*key+.12*rim+.043*r.y)+light;
     if(part>1.5 && facing<0.){
         float bright=.22+.64*bell(2.3*(r.x-r.y+.2))+.19*key+.18*grazing+.16*lum;
@@ -157,7 +163,7 @@ function pillow(x: number, y: number) {
   const { min, max, sin, cos, sqrt } = Math;
   const dx = min(x, 1 - x),
     dy = min(y * 0.81, 1 - y);
-  const rim = min(dx - 0.058, dy - 0.047);
+  const rim = min(dx - 0.118, dy - 0.047);
   const air = smooth(-0.005, 0.12, rim);
   const crown = sqrt(max(0, 16 * x * (1 - x) * y * (1 - y)));
   const tuck = bell((rim - 0.009) * 23);
@@ -166,7 +172,7 @@ function pillow(x: number, y: number) {
     0.45 * sin(x * 54 + 3.4 * cos(y * 5.2)) * bell(14 * (dy - 0.1));
   const bend = 0.0019 * sin(17 * x + y * 7) * sin(10.5 * y - 2.6 * x);
   const height =
-    0.044 * crown * (0.38 + 0.62 * air) + bend + 0.0031 * crease - 0.004 * tuck;
+    0.044 * crown * (0.38 + 0.62 * air) + bend + 0.0042 * crease - 0.004 * tuck;
   return (
     height * smooth(-0.03, 0.038, rim) +
     0.0011 * bell(260 * rim) -

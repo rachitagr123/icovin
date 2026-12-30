@@ -228,21 +228,6 @@
   .packLink:not(.enterLeft, .enterRight) {
     animation: zoomOut 1.7s cubic-bezier(0.14, 0.72, 0.12, 1) both;
   }
-  .visionz .orbitWorld,
-  .wingz .orbitWorld,
-  .twelvz .orbitWorld,
-  .sparkz .orbitWorld {
-    animation: unwind 20s ease-in-out alternate infinite;
-  }
-  .wingz .orbitWorld {
-    animation-duration: 15s;
-  }
-  .sparkz .orbitWorld {
-    animation-duration: 9s;
-  }
-  .twelvz .orbitWorld {
-    animation-duration: 24s;
-  }
   .surround.snooz .ribbon,
   .foreground.snooz .ribbon {
     animation: lift 10s ease-in-out alternate infinite;
@@ -544,10 +529,6 @@
   .dial span {
     display: none;
   }
-  .sparkz .orbitWorld {
-    top: 69%;
-    left: 50%;
-  }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 760px) {
   .heroBar .renderNote {
@@ -634,11 +615,6 @@
     height: 100%;
     top: 0;
     left: 0;
-  }
-  .screen .orbitWorld {
-    left: 74%;
-    top: 50%;
-    width: 65vw;
   }
   .screen .heroBar {
     bottom: 1svh;

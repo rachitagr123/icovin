@@ -77,6 +77,10 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
     let active = -2;
     let focusTarget: number | undefined;
     const sync = (time: number) => {
+      pager.style.setProperty(
+        "--read",
+        String(Math.min(1, Math.max(0, (time - 0.45) / (stops[2] - 0.45)))),
+      );
       const current = time < 0.45 ? -1 : time < 1.57 ? 0 : time < 2.84 ? 1 : 2;
       if (current !== active) {
         active = current;
@@ -121,6 +125,11 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
       .to(
         ".purposeLink,.currentBox,.stripActions,.shotControls",
         { autoAlpha: 0, y: 25, duration: 0.3 },
+        0,
+      )
+      .to(
+        ".showcase",
+        { "--sample-opacity": 0, "--sample-drop": "23%", duration: 0.25 },
         0,
       )
       .to(".stageLight", { autoAlpha: 0, duration: 0.64 }, 0)
@@ -305,6 +314,7 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
       cancelAnimationFrame(frame);
       film.dispose();
       hero.inert = pager.inert = false;
+      pager.style.removeProperty("--read");
       reel.removeEventListener("click", onClick);
       window.removeEventListener("hashchange", hashJump);
       chapters.forEach((chapter, i) => {

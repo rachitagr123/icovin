@@ -49,10 +49,11 @@ export const questions = [
     link: ["/about/#designs", "Why we chose strips"],
   },
   {
-    id: "orders",
-    question: "Can I order here?",
+    id: "guide",
+    question: "Where can I look up an ingredient?",
     answer:
-      "This is a design preview. Orders, payments and prescription uploads are unavailable.",
+      "Search by name in the ingredient guide. Each entry explains the term, links to further reading and shows which boxes list it.",
+    link: ["/ingredients/", "Open the ingredient guide"],
   },
   {
     id: "enquiry",

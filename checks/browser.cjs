@@ -15,6 +15,7 @@ const routes = [
   ...products.map((p) => "products/" + p),
   "how-strips-work",
   "about",
+  "ingredients",
   "faq",
   "privacy",
   "terms",
@@ -401,11 +402,11 @@ async function discovery(p) {
   await p.locator(".stratum label").first().click();
   assert.match(await brief.innerText(), /hormone/);
   await p.keyboard.press("Control+k");
-  await field.fill("order");
+  await field.fill("look up");
   await field.press("ArrowDown");
   await p.keyboard.press("Enter");
-  await p.waitForURL("**/faq/#orders");
-  await p.waitForFunction(() => document.querySelector("#orders")?.open);
+  await p.waitForURL("**/faq/#guide");
+  await p.waitForFunction(() => document.querySelector("#guide")?.open);
   await p.keyboard.press("Control+k");
   await field.fill("How do I compare");
   await field.press("Enter");
@@ -413,7 +414,7 @@ async function discovery(p) {
   await p.locator("#ingredients a").click();
   await p.waitForURL("**/compare/#ingredients");
   await p.waitForFunction(
-    () => document.querySelectorAll(".duet dt").length === 6,
+    () => document.querySelectorAll(".duet .ingredientLink").length === 6,
   );
   await p.getByRole("link", { name: "Astaxanthin" }).click();
   await p.waitForURL("**/products/visionz/?ingredient=astaxanthin#inside");
@@ -540,11 +541,11 @@ async function visit(browser, width, height, reduced = false) {
       if (route === "compare") {
         const modes = p.locator(".compareModes button");
         await modes.nth(1).click();
-        assert.equal(await p.locator(".duet dt").count(), 6);
+        assert.equal(await p.locator(".duet .ingredientLink").count(), 6);
         await p.getByLabel("Second strip").selectOption("twelvz");
         assert.match(await p.locator(".duet").innerText(), /1,500 mcg/);
         await p.getByLabel("First strip").selectOption("wingz");
-        assert.equal(await p.locator(".duet dt").count(), 5);
+        assert.equal(await p.locator(".duet .ingredientLink").count(), 5);
         await p.reload();
         await p.waitForFunction(
           () => document.querySelector(".pairPicker select")?.value === "wingz",

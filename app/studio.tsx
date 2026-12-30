@@ -1,4 +1,7 @@
 "use client";
+import { StripArt } from "./strip-art";
+import { FoilFinish } from "./objects";
+import { finishes } from "./finishes";
 
 import { useEffect, useState, type CSSProperties } from "react";
 import {
@@ -16,15 +19,6 @@ import { useSwipe } from "./swipe";
 const lineup = ["visionz", "snooz", "sparkz", "twelvz", "wingz"].map((slug) =>
   products.find((p) => p.slug === slug)!,
 );
-// Reflected colour is softer than the carton ink on the ivory surface.
-const finishes: Record<string, { board: string; reflection: string }> = {
-  visionz: { board: "#06322d", reflection: "#799f89" },
-  snooz: { board: "#481981", reflection: "#ab88bd" },
-  sparkz: { board: "#262321", reflection: "#d99c57" },
-  wingz: { board: "#780b1d", reflection: "#cc7972" },
-  twelvz: { board: "#002319", reflection: "#a0a264" },
-};
-
 // The opening flaps fold on the back and side edges of the carton. The
 // sachet sits halfway between the front and back and clears the rim first.
 function Carton({ p }: { p: Product }) {
@@ -44,6 +38,7 @@ function Carton({ p }: { p: Product }) {
           draggable={false}
           loading="lazy"
         />
+        <FoilFinish slug={p.slug} />
       </span>
       <span className="cartonWall wallLeft" />
       <span className="cartonWall wallRight" />
@@ -126,6 +121,11 @@ export function Studio() {
                         className="boxPosition"
                         key={p.slug}
                         data-slot={slot}
+                        style={
+                          {
+                            "--pack-transition": "sachet-" + p.slug,
+                          } as CSSProperties
+                        }
                         href={"/products/" + p.slug + "/"}
                         aria-label={
                           (slot ? "Select " : "Explore ") +
@@ -148,6 +148,23 @@ export function Studio() {
                             <Carton p={p} />
                           </span>
                         </span>
+                        {slot === 0 && (
+                          <span className="sampleStill" aria-hidden="true">
+                            <span className="sampleTable">
+                              <StripArt />
+                              <span className="openFoil">
+                                <img
+                                  src={"/images/sachets/" + p.slug + ".webp"}
+                                  width="540"
+                                  height="675"
+                                  alt=""
+                                  draggable={false}
+                                />
+                                <FoilFinish slug={p.slug} />
+                              </span>
+                            </span>
+                          </span>
+                        )}
                       </a>
                     );
                   })}
@@ -208,7 +225,9 @@ function Opening({ p }: { p: Product }) {
   return (
     <div className="sachetStudy" aria-hidden="true">
       <div className="emergingFilm" data-layers={p.ingredients.length}>
-        <div className="filmStandIn" />
+        <div className="filmStandIn">
+          <StripArt />
+        </div>
         <canvas width="480" height="480" />
       </div>
       <div className="splitFoil">

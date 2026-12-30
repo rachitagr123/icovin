@@ -2,10 +2,7 @@
 import { useRef } from "react";
 import { flushSync } from "react-dom";
 
-// Only pages that have a matching foil image need a cross-document animation.
-// A deep link to an FAQ answer can change the destination during page reveal.
-// Keep the transition inside the catalogue so that a filter change can
-// track the same foil object without tying the animation to navigation.
+// Filter updates use same-document snapshots. Cross-page transitions are CSS-only.
 export function useArtworkChange() {
   const latest = useRef(0);
   return (update: () => void) => {

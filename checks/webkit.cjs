@@ -51,6 +51,7 @@ const { webkit } = require("playwright"),
         "products/twelvz",
         "how-strips-work",
         "about",
+        "ingredients",
         "faq",
         "contact",
         "terms",
@@ -136,6 +137,7 @@ const { webkit } = require("playwright"),
         }
         if (route === "about") {
           await press(".narrativeWords a");
+          await press(".firstIdea a");
           await ss("sachets", 1100);
           await press(".principles details:last-of-type summary");
           await ss("label-example", 1200);

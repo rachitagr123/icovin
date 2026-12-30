@@ -1,19 +1,38 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowUpRight, MoveHorizontal } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, ChevronDown, MoveHorizontal } from "lucide-react";
 import { products } from "../data";
-import { palette } from "../objects";
+import { finishes } from "../finishes";
+import { palette, FoilFinish } from "../objects";
 import { useArtworkChange } from "../art-transition";
 
-const groups = ["All", "Blends", "Single nutrient"];
+import {
+  goals,
+  groups,
+  matchesGroup,
+  groupKey,
+  groupFrom,
+  collectionUrl,
+} from "../filters";
 
 export function CollectionGallery() {
   const [group, choose] = useState(0);
   const changeArtwork = useArtworkChange();
-  const shown = products.filter(
-    (p) => group === 0 || p.ingredients.length > 1 === (group === 1),
-  );
+  useEffect(() => {
+    const read = () => choose(groupFrom(location.search));
+    read();
+    window.addEventListener("popstate", read);
+    return () => window.removeEventListener("popstate", read);
+  }, []);
+  function selectGroup(index: number) {
+    changeArtwork(() => {
+      choose(index);
+      history.replaceState(history.state, "", collectionUrl(index));
+      window.dispatchEvent(new Event("collectionchange"));
+    });
+  }
+  const shown = products.filter((p) => matchesGroup(p, group));
   return (
     <section className="panorama" id="products">
       <div className="panoramaHead">
@@ -30,12 +49,30 @@ export function CollectionGallery() {
               key={name}
               aria-pressed={group === i}
               onClick={() => {
-                changeArtwork(() => choose(i));
+                selectGroup(i);
               }}
             >
               {name}
             </button>
           ))}
+          <label className="goalSelect">
+            <select
+              aria-label="Browse by goal"
+              value={group < groups.length ? "" : group}
+              onChange={(e) => {
+                const next = Number(e.target.value);
+                selectGroup(next);
+              }}
+            >
+              <option value="">Browse by goal</option>
+              {goals.map(([id, name], i) => (
+                <option key={id} value={groups.length + i}>
+                  {name}
+                </option>
+              ))}
+            </select>
+            <ChevronDown size={16} aria-hidden="true" />
+          </label>
         </div>
       </div>
       <div className="panoramaScenes" data-count={shown.length}>
@@ -43,10 +80,18 @@ export function CollectionGallery() {
           <a
             key={p.slug}
             className="sceneLink"
-            href={"/products/" + p.slug + "/"}
+            href={
+              "/products/" +
+              p.slug +
+              "/" +
+              (group ? "?filter=" + groupKey(group) : "")
+            }
             style={palette(p)}
           >
-            <span className="scenePack">
+            <span
+              className="scenePack"
+              style={{ color: finishes[p.slug].reflection }}
+            >
               <img
                 src={"/images/thumbnails/" + p.slug + ".webp"}
                 alt=""
@@ -55,13 +100,15 @@ export function CollectionGallery() {
                 className="sceneBox"
                 style={{ viewTransitionName: "sachet-" + p.slug }}
               />
-              <img
-                className="sceneUnit"
-                src={"/images/sachets/" + p.slug + ".webp"}
-                alt=""
-                width={540}
-                height={675}
-              />
+              <span className="sceneUnit">
+                <img
+                  src={"/images/sachets/" + p.slug + ".webp"}
+                  alt=""
+                  width={540}
+                  height={675}
+                />
+                <FoilFinish slug={p.slug} />
+              </span>
             </span>
             <span className="sceneName">
               <strong>{p.name}</strong>
@@ -79,10 +126,22 @@ export function CollectionGallery() {
           {shown.length} {shown.length === 1 ? "formula" : "formulas"} · Final
           labels pending
         </small>
-        <a className="compareShortcut" href="/experience/">
+        <a
+          className="compareShortcut"
+          href={
+            shown.length === 1
+              ? "/experience/?product=" + shown[0].slug
+              : "/experience/"
+          }
+        >
           Unwrap a strip <ArrowUpRight size={20} />
         </a>
-        <a className="compareShortcut" href="/compare/">
+        <a
+          className="compareShortcut"
+          href={
+            shown.length === 1 ? "/compare/?left=" + shown[0].slug : "/compare/"
+          }
+        >
           Compare strips <MoveHorizontal size={20} />
         </a>
       </div>

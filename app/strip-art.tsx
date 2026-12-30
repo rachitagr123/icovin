@@ -5,16 +5,16 @@ export function StripArt() {
   const id = useId();
   const url = (n: string) => "url(#" + id + n + ")";
   const sheet =
-    "M53 103 Q55 91 68 89 C213 71 275 135 432 81 Q440 79 442 89 L501 288 Q504 298 494 302 C358 360 244 272 126 317 Q116 321 112 310 Z";
+    "M48 129 Q50 125 55 124 C188 69 307 162 440 73 Q445 70 447 76 L502 265 Q503 269 500 271 C370 367 239 242 116 321 Q112 323 111 319 Z";
   return (
     <svg viewBox="0 0 556 400" className="amberSheet" aria-hidden="true">
       <defs>
         <linearGradient id={id + "surface"} x1="0" x2="1" y1=".6" y2=".33">
-          <stop stopColor="#974309" />
+          <stop stopColor="#b66515" />
           <stop offset=".095" stopColor="#df8531" />
           <stop offset=".21" stopColor="#ffc672" />
           <stop offset=".33" stopColor="#e6882f" />
-          <stop offset=".64" stopColor="#b35414" />
+          <stop offset=".64" stopColor="#d78725" />
           <stop offset=".86" stopColor="#ea8a25" />
           <stop offset=".97" stopColor="#f9b75b" />
           <stop offset="1" stopColor="#aa4e10" />
@@ -30,7 +30,7 @@ export function StripArt() {
           <stop stopColor="#fff5bc" stopOpacity=".62" />
           <stop offset=".14" stopColor="#ffe29e" stopOpacity=".02" />
           <stop offset=".75" stopColor="#ffc95c" stopOpacity=".04" />
-          <stop offset="1" stopColor="#fff4ac" stopOpacity=".72" />
+          <stop offset="1" stopColor="#fff4ac" stopOpacity=".5" />
         </linearGradient>
         <pattern
           id={id + "dust"}
@@ -53,10 +53,11 @@ export function StripArt() {
         d={sheet}
         fill={url("surface")}
         stroke={url("rim")}
-        strokeWidth="2.1"
+        strokeWidth="1.1"
+        fillOpacity=".78"
       />
       <path d={sheet} fill={url("shine")} />
-      <path d={sheet} fill={url("dust")} opacity=".44" />
+      <path d={sheet} fill={url("dust")} opacity=".29" />
     </svg>
   );
 }

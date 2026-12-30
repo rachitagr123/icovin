@@ -8,16 +8,16 @@ import { products } from "../data";
 
 const values = [
   [
-    "Carry one sachet",
-    "We seal each strip separately. A box of Twelvz holds ten sachets, so you can leave the box at home and carry a single strip.",
+    "What fits in a pocket?",
+    "One sachet. We wrap each strip separately, so you can leave the box at home. Here’s what the ten sachets in a box of Twelvz look like.",
   ],
   [
-    "Skip the glass of water",
-    "The film rests on your tongue and dissolves. We chose this format for people who find tablets hard to swallow.",
+    "What if there’s no water?",
+    "The film dissolves on your tongue. If you find tablets hard to swallow, you’ll know why that matters.",
   ],
   [
-    "Read the ingredients",
-    "Twelvz lists 1,500 mcg of methylcobalamin per strip. That’s a form of vitamin B12. We explain ingredient names alongside the amounts on each box.",
+    "What’s behind a long name?",
+    "Take methylcobalamin. It’s a form of vitamin B12. On the Twelvz box you’ll see 1,500 mcg per film. You can zoom in and read it for yourself.",
   ],
 ];
 const twelvz = products.find((p) => p.slug === "twelvz")!;

@@ -1,10 +1,12 @@
+import { CollectionBack } from "./collection-back";
+import { StripArt } from "./strip-art";
 import { products, type Product } from "./data";
 import { Panel, Instructions } from "./shared";
 import { Pack, palette } from "./objects";
-import { Seal, World } from "./identity";
+import { Seal, StudioLight } from "./identity";
 import { Ingredients } from "./ingredients";
 import { Inspect } from "./inspect";
-import { ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 export function Detail({ p }: { p: Product }) {
   const next = products[(products.indexOf(p) + 1) % products.length];
@@ -16,11 +18,9 @@ export function Detail({ p }: { p: Product }) {
       className={"detail " + p.slug}
     >
       <div className="productTop">
-        <World p={p} />
+        <StudioLight />
         <div className="copy">
-          <a className="back" href="/products/">
-            <ArrowLeft size={18} /> Collection
-          </a>
+          <CollectionBack />
           <h1>{p.name}</h1>
           <p className="goal">
             <Seal slug={p.slug} /> {p.goal}
@@ -39,7 +39,9 @@ export function Detail({ p }: { p: Product }) {
               <div className="detailObject">
                 <Pack p={p} main />
               </div>
-              <div className="looseStrip" aria-hidden="true" />
+              <div className="looseStrip" aria-hidden="true">
+                <StripArt />
+              </div>
             </div>
           </div>
         </div>

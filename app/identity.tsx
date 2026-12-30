@@ -1,5 +1,3 @@
-import type { Product } from "./data";
-
 export function Wordmark() {
   return (
     <a className="wordmark" href="/" aria-label="Icovin home">
@@ -73,35 +71,10 @@ export function Seal({ slug }: { slug: string }) {
     </svg>
   );
 }
-export function World({ p, front = false }: { p: Product; front?: boolean }) {
-  const slug = p.slug;
+export function StudioLight() {
   return (
-    <div
-      aria-hidden="true"
-      className={"world " + slug + (front ? " foreground" : " surround")}
-    >
-      {slug === "snooz" ? (
-        <div className="ribbon" />
-      ) : (
-        <div className="orbitWorld">
-          <div className="orb" />
-          {Array.from(
-            {
-              length:
-                slug === "twelvz"
-                  ? 4
-                  : slug === "wingz"
-                    ? 10
-                    : slug === "visionz"
-                      ? 16
-                      : 24,
-            },
-            (_, i) => (
-              <i key={i} style={{ "--i": i } as React.CSSProperties} />
-            ),
-          )}
-        </div>
-      )}
+    <div aria-hidden="true" className="world">
+      <div className="silkLight" />
     </div>
   );
 }

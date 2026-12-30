@@ -1,6 +1,7 @@
 import { type Product, label, products, pending } from "./data";
 import { Fan, Steps, CompareSelection } from "./gallery";
 import { Seal } from "./identity";
+import { ProductRecords } from "./product-records";
 import { Plus } from "lucide-react";
 export function Range() {
   return (
@@ -51,6 +52,7 @@ export function Panel({ p }: { p: Product }) {
           </ul>
         </div>
       )}
+      <ProductRecords product={p.slug} />
       <a className="compareShortcut" href={"/contact/?product=" + p.slug}>
         Ask about {p.name} ↗
       </a>

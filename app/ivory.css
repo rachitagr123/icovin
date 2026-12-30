@@ -1,4 +1,4 @@
-body:has(.companyReel, .panorama) {
+body:has(.companyReel, .panorama, .aboutPage, .ingredientGuide) {
   --ivory: #faf7f0;
   --clay: #743242;
   --merlot: #45121f;
@@ -6,66 +6,147 @@ body:has(.companyReel, .panorama) {
   background: var(--ivory);
   padding-bottom: clamp(10px, 1.5vw, 32px);
 }
-body:has(.companyReel, .panorama) .masthead {
+body:has(.companyReel, .panorama, .aboutPage, .ingredientGuide) .masthead {
   color: var(--ink);
   font-weight: 520;
 }
-body:has(.companyReel, .panorama) .masthead > .outlineBtn {
+body:has(.companyReel, .panorama, .aboutPage, .ingredientGuide)
+  .masthead
+  > .outlineBtn {
   background-color: var(--merlot);
   color: var(--ivory);
   border-color: transparent;
 }
-body:has(.companyReel, .panorama) .masthead > .outlineBtn:hover {
+body:has(.companyReel, .panorama, .aboutPage, .ingredientGuide)
+  .masthead
+  > .outlineBtn:hover {
   background-color: var(--clay);
 }
-body:has(.companyReel, .panorama) .findTrigger:hover {
+body:has(.companyReel, .panorama, .aboutPage, .ingredientGuide)
+  .findTrigger:hover {
   background-color: #5215140d;
 }
-body:has(.companyReel, .panorama) #content {
+body:has(.companyReel, .panorama, .aboutPage, .ingredientGuide) #content {
   background: var(--ivory);
 }
-body:has(.companyReel, .panorama) footer {
+body:has(.companyReel, .panorama, .aboutPage, .ingredientGuide) footer {
   margin-inline: clamp(10px, 1.5vw, 32px);
   border-radius: calc(var(--corner) * 0.65);
   color: var(--ink);
   --tone: var(--clay);
   background: linear-gradient(170deg, #f0e7db, #f5eee3 48%, #e5d6c3);
 }
-body:has(.companyReel, .panorama) footer .satin {
+body:has(.companyReel, .panorama, .aboutPage, .ingredientGuide) footer .satin {
   mix-blend-mode: luminosity;
   opacity: 0.075;
 }
-body:has(.companyReel, .panorama) footer .invitation .loop {
+body:has(.companyReel, .panorama, .aboutPage, .ingredientGuide)
+  footer
+  .invitation
+  .loop {
   color: var(--clay);
   opacity: 0.32;
 }
-body:has(.companyReel, .panorama) footer .invitation a:hover {
+body:has(.companyReel, .panorama, .aboutPage, .ingredientGuide)
+  footer
+  .invitation
+  a:hover {
   color: #9a462a;
 }
-body:has(.companyReel, .panorama) footer .signature {
+body:has(.companyReel, .panorama, .aboutPage, .ingredientGuide)
+  footer
+  .signature {
   color: #a8582f;
 }
-body:has(.companyReel, .panorama) footer .signature svg {
+body:has(.companyReel, .panorama, .aboutPage, .ingredientGuide)
+  footer
+  .signature
+  svg {
   filter: none;
 }
-body:has(.companyReel, .panorama) footer .signature::before,
-body:has(.companyReel, .panorama) footer .signature::after {
+body:has(.companyReel, .panorama, .aboutPage, .ingredientGuide)
+  footer
+  .signature::before,
+body:has(.companyReel, .panorama, .aboutPage, .ingredientGuide)
+  footer
+  .signature::after {
   background: linear-gradient(90deg, transparent, #aa6448);
 }
-body:has(.companyReel, .panorama) footer .fineprint {
+body:has(.companyReel, .panorama, .aboutPage, .ingredientGuide)
+  footer
+  .fineprint {
   border-color: #571c192e;
 }
-body:has(.companyReel, .panorama) .wordmark {
+body:has(.companyReel, .panorama, .aboutPage, .ingredientGuide) .wordmark {
   mix-blend-mode: multiply;
 }
-body:has(.companyReel, .panorama) .masthead .wordmark::before {
+body:has(.companyReel, .panorama, .aboutPage, .ingredientGuide)
+  .masthead
+  .wordmark::before {
   opacity: 0.35;
 }
-body:has(.companyReel, .panorama) .masthead::after {
+body:has(.companyReel, .panorama, .aboutPage, .ingredientGuide)
+  .masthead::after {
   content: "";
   position: absolute;
   bottom: 0;
   inset-inline: 4.15vw;
   height: 1px;
   background: #63291032;
+}
+
+/* A broad window light and a fine paper texture, behind the entire scene.
+   Fade both to the same ivory as the next section. */
+:is(.companyStage, .panorama, .brandStory)::before,
+:is(.companyStage, .panorama, .brandStory)::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+  pointer-events: none;
+}
+:is(.companyStage, .panorama, .brandStory)::before {
+  z-index: -2;
+  background:
+    radial-gradient(
+      ellipse 58% 75% at 42% 33%,
+      #fffdf7 4%,
+      #fffaf0a8 46%,
+      transparent
+    ),
+    linear-gradient(
+      128deg,
+      #cbb79d4d,
+      #efe2ce4d 12%,
+      #fffdf5bb 18%,
+      #fffaf27a 28%,
+      transparent 41%,
+      #d9c1a44d 67%,
+      #fffdf830 79%,
+      #cbb59d44
+    ),
+    linear-gradient(90deg, #eadac647, #fffaf2 42%, #ebdbc754);
+  mask-image: linear-gradient(#000 58%, transparent 100%);
+}
+:is(.companyStage, .panorama, .brandStory)::after {
+  z-index: -1;
+  background: linear-gradient(#6939190d 62%, transparent);
+  mask-image: url("/images/grain.svg");
+}
+
+.panorama {
+  position: relative;
+  isolation: isolate;
+}
+.panorama::before,
+.panorama::after {
+  height: min(100svh, 100%);
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  body:has(.panorama) .masthead::after {
+    inset-inline: 6vw;
+  }
+  body:has(.panorama) .masthead .wordmark {
+    width: clamp(94px, 27vw, 118px);
+  }
 }

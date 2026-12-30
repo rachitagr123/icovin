@@ -39,6 +39,19 @@ export function Motion() {
         target.scrollIntoView({ behavior: "instant" });
       }
     };
+    // Fragment jumps have their own focus and scroll updates. Let the browser
+    // land directly instead of crossfading a snapshot at the wrong scroll offset.
+    const onPageSwap = (event: PageSwapEvent) => {
+      const target = event.activation?.entry.url;
+      const transition = event.viewTransition;
+      if (!transition || !target || !new URL(target).hash) return;
+      // Skipping before the snapshot rejects ready in WebKit.
+      transition.ready.catch((error) => {
+        if (error.name !== "AbortError") throw error;
+      });
+      transition.skipTransition();
+    };
+    window.addEventListener("pageswap", onPageSwap);
     followFragment();
     window.addEventListener("hashchange", followFragment);
     if (
@@ -638,7 +651,7 @@ export function Motion() {
           });
         }
         if ($(".brandStory")) {
-          gsap.to(".brandFan", {
+          gsap.to(".tableScene", {
             opacity: 0,
             scrollTrigger: {
               trigger: ".brandStory",
@@ -647,15 +660,51 @@ export function Motion() {
               scrub: 0.18,
             },
           });
-          gsap.to(".brandLeaf", {
-            xPercent: (i) => (i - 2) * 19,
-            yPercent: (i) => -9 + Math.abs(i - 2) * 2,
-            rotation: (i) => (i - 2) * 7,
+          const tableScroll = {
+            trigger: ".brandStory",
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.22,
+          };
+          gsap.to(".fieldBook", {
+            rotation: 6,
+            yPercent: 6,
             ease: "none",
+            scrollTrigger: { ...tableScroll },
+          });
+          gsap.to(".chai", {
+            xPercent: 12,
+            yPercent: -14,
+            rotation: 15,
+            ease: "none",
+            scrollTrigger: { ...tableScroll },
+          });
+          gsap.to(".deskPack", {
+            xPercent: -24,
+            yPercent: -29,
+            rotation: -14,
+            ease: "none",
+            scrollTrigger: { ...tableScroll },
+          });
+          gsap.from(".firstIdea p", {
+            y: 26,
+            opacity: 0.38,
+            stagger: 0.15,
             scrollTrigger: {
-              trigger: ".brandStory",
-              start: "top top",
-              end: "bottom top",
+              trigger: ".firstIdea",
+              start: "top 95%",
+              end: "center 64%",
+              scrub: 0.22,
+            },
+          });
+          gsap.from(".companyRecord .letterClose > *, .guideInvitation > *", {
+            y: 22,
+            opacity: 0.45,
+            stagger: 0.07,
+            scrollTrigger: {
+              trigger: ".companyRecord",
+              start: "top 95%",
+              end: "center 72%",
               scrub: 0.22,
             },
           });
@@ -681,7 +730,8 @@ export function Motion() {
             },
           });
           gsap.from(".principleCopy details", {
-            x: 22,
+            x: "2.5vw",
+            y: 12,
             opacity: 0.3,
             stagger: 0.12,
             scrollTrigger: {
@@ -780,6 +830,7 @@ export function Motion() {
     return () => {
       preference.removeEventListener("change", enable);
       window.removeEventListener("hashchange", followFragment);
+      window.removeEventListener("pageswap", onPageSwap);
       quit = true;
       cleanup();
     };

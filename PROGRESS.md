@@ -68,3 +68,31 @@ The supplied logo and five box fronts now lead the homepage. Visitors can pick a
 ## Studio refinement
 
 See [the studio review](STUDIO-REVIEW.md) for the 20 fixes, 15 additions and test coverage. The ivory animation follows the strip into the ingredient list. Experience now compares a pair of sachets and About explains the format through Twelvz. The header, favicon and social previews share the updated identity. The static archive passed verification after extraction.
+
+## Product journey update
+
+1. Home and Collection share ivory lighting, grain and a common header.
+2. The five product stages use softly moving studio light in the colours of each pack.
+3. Each collection composition reflects its box colour onto the surface below.
+4. Foil edge texture, seams and highlights give the sachets depth. The wrapper artwork remains illustrative.
+5. The film has a lighter edge, a softer curl and more transparency.
+6. Supported browsers animate the logo and matching boxes between pages. Direct fragment navigation preserves the intended reading position.
+7. Collection can filter by five goals as well as formulation.
+8. A partly exposed strip accompanies the selected box.
+9. The chapter controls show scroll progress and retain direct jumps.
+10. Search matches product aliases, goals and ingredient terms.
+11. Collection filters travel in product links and survive the return journey.
+12. Comparison aligns matching ingredients and distinguishes missing amounts from missing front-panel entries.
+13. Our Story describes the reason for choosing the format. Founder biographies, company dates and factory details remain unpublished pending owner verification.
+14. The ingredient guide links to reading material. Each product discloses which supporting documents remain unverified.
+15. A clearly marked demo bag supports sample prices, stock limits, quantity changes, delivery choice, totals and simulated completion. No checkout data leaves the tab.
+
+## About and ingredient guide
+
+Removed the demo cart, pricing, mock stock, checkout and session storage. The site now focuses on the company and product information. Product pages keep the ingredient and artwork controls.
+
+About opens as a note from the Icovin team, with a folded envelope built around the five illustrated sachets. It keeps the scroll animation, Twelvz example and box magnifier. No founder names or personal histories are assumed.
+
+The new ingredient guide has 13 searchable entries. It links each term to its product pages and reading material. Search, menu, footer, home, About and FAQ provide routes into the guide.
+
+[The Whole Truth](https://thewholetruthfoods.com/pages/our-story) and [Ritual](https://ritual.com/pages/our-story) informed the conversational opening and the connection to evidence. [OLIPOP](https://drinkolipop.com/pages/our-story) connects its mission to its ingredients. The letter, illustration and copy are original.

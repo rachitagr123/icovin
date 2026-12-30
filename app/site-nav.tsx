@@ -1,4 +1,5 @@
 "use client";
+import { useCollectionUrl } from "./collection-back";
 import { usePathname } from "next/navigation";
 
 const nav = [
@@ -15,6 +16,7 @@ export function SiteLinks({
   mobile?: boolean;
   footer?: boolean;
 }) {
+  const collection = useCollectionUrl();
   const current = usePathname().split("/").filter(Boolean);
   const active = (slug: string) =>
     (current[0] ?? "") === slug
@@ -38,8 +40,17 @@ export function SiteLinks({
           Strip experience
         </a>
       )}
+      {(mobile || footer) && (
+        <a href="/ingredients/" aria-current={active("ingredients")}>
+          Ingredient guide
+        </a>
+      )}
       {nav.map(([label, slug]) => (
-        <a key={slug} href={"/" + slug + "/"} aria-current={active(slug)}>
+        <a
+          key={slug}
+          href={slug === "products" ? collection : "/" + slug + "/"}
+          aria-current={active(slug)}
+        >
           {label}
         </a>
       ))}

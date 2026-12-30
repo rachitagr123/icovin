@@ -72,6 +72,10 @@ function FormulaGuide() {
               </div>
             ))}
           </div>
+          <a className="studioLink" href="/ingredients/">
+            Open the ingredient guide{" "}
+            <ArrowUpRight aria-hidden="true" size={16} />
+          </a>
         </details>
         {questions
           .filter((q) => ["box", "format"].includes(q.id))

@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/3e22uxtuw1ngu.css","style"]
+:HL["/_next/static/chunks/3gngr2yeyd8y1.css","style"]
 :HC["/",""]
-:HL["/_next/static/chunks/2z2leylfypum6.css","style"]
+:HL["/_next/static/chunks/20q2d53uwf_eg.css","style"]
 :HL["/images/studio/icovin.webp","image"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"Ly6kUF2WAEnctRx0i7jov","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"s467WMuZ5lm4HlJFKNBe4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

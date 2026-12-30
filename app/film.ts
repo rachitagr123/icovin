@@ -128,7 +128,7 @@ void main(){
     float reflection=sheen(sweep,161.)*(.17+.83*uv.x);
     float hot=sheen(uv.x-.27+.06*sin(seconds*.6),23.)*exp(-uv.y*16.);
     float corner=sheen(uv.y-.87,53.)*exp(-(1.-uv.x)*11.);
-    float rim=exp(-350.*edge);
+    float rim=exp(-540.*edge);
     float bevel=sheen(edge-.003,379000.);
     vec3 honey=mix(vec3(1.,.51,.08),tint,.29);
     vec3 glow=mix(honey,vec3(1.,.84,.58),.52);
@@ -140,8 +140,8 @@ void main(){
     color+=honey*.18*exp(-68.*edge)+glow*(.51*rim+edgeValue*bevel);
     color+=grain*.051;
     color=mix(color,glow*.62,liquid*.34)+glow*edgeLight;
-    float opacity=.415+.134*window+.14*reflection+.18*grazing+.049*grain;
-    opacity+=.33*exp(-145.*edge)+.2*bevel+.42*hot+.11*corner;
+    float opacity=.38+.115*window+.12*reflection+.18*grazing+.049*grain;
+    opacity+=.29*exp(-220.*edge)+.12*bevel+.42*hot+.11*corner;
     opacity=sat(opacity)*sat(thickness);
     color=clamp(color,vec3(0.),vec3(1.));
     gl_FragColor=vec4(color*min(1.,opacity+.15*amber*thickness),opacity);

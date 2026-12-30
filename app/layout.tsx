@@ -12,6 +12,7 @@ import "./compare.css";
 import "./find.css";
 import "./navigation.css";
 import "./ivory.css";
+import "./catalogue-motion.css";
 import { Find } from "./find";
 import { MenuButton } from "./menu";
 import { Motion } from "./motion";
@@ -60,6 +61,14 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN">
+      <head>
+        {/* Enable the incoming transition before the external CSS has loaded. */}
+        <style>
+          {
+            "@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}"
+          }
+        </style>
+      </head>
       <body>
         <a href="#content" className="skip">
           Skip to content
@@ -114,7 +123,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </a>
           </div>
           <div className="fineprint">
-            <span>Icovin · Product preview · Orders unavailable</span>
+            <span>Icovin · Product preview · Illustrative sachets</span>
           </div>
         </footer>
         <Motion />

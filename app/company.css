@@ -48,44 +48,6 @@
   user-select: none;
   -webkit-user-select: none;
 }
-/* A broad window light and a fine paper texture, behind the entire scene.
-   Fade both to the same ivory as the next section. */
-.companyStage::before,
-.companyStage::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 100svh;
-  pointer-events: none;
-}
-.companyStage::before {
-  z-index: -2;
-  background:
-    radial-gradient(
-      ellipse 58% 75% at 42% 33%,
-      #fffdf7 4%,
-      #fffaf0a8 46%,
-      transparent
-    ),
-    linear-gradient(
-      128deg,
-      #cbb79d4d,
-      #efe2ce4d 12%,
-      #fffdf5bb 18%,
-      #fffaf27a 28%,
-      transparent 41%,
-      #d9c1a44d 67%,
-      #fffdf830 79%,
-      #cbb59d44
-    ),
-    linear-gradient(90deg, #eadac647, #fffaf2 42%, #ebdbc754);
-  mask-image: linear-gradient(#000 58%, transparent 100%);
-}
-.companyStage::after {
-  z-index: -1;
-  background: linear-gradient(#6939190d 62%, transparent);
-  mask-image: url("/images/grain.svg");
-}
 .stageLight {
   position: absolute;
   inset: -55% 0 -60%;
@@ -550,17 +512,29 @@
   font-weight: 500;
   min-height: clamp(54px, 8.5svh, 96px);
 }
-.dayPager a::before {
+.dayPager::after {
   content: "";
   position: absolute;
   inset: auto 0 -1px;
   height: 2px;
-  transform: scaleX(0);
   background: var(--clay);
-  transition: transform 0.5s;
+  transform: scaleX(var(--read, 0));
+  transform-origin: left;
+  pointer-events: none;
 }
-.dayPager a[aria-current]::before {
-  transform: scaleX(1);
+.dayPager a::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--clay);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.dayPager a:is(:hover, [aria-current])::after {
+  opacity: 1;
 }
 .dayPager em {
   font-size: 1.49em;
@@ -648,15 +622,7 @@
   top: 38%;
   clip-path: inset(0%);
   rotate: -4deg;
-  background: linear-gradient(
-    110deg,
-    #ef9410,
-    #ffcb53 30%,
-    #fcac17 65%,
-    #f28b03
-  );
-  border-radius: 4%;
-  box-shadow: inset 1px 2px 2px #fff3cb90;
+  filter: drop-shadow(0 7px 9px #69310930);
 }
 .emergingFilm.hasFilm canvas {
   opacity: 1;
@@ -1252,5 +1218,66 @@
   to {
     opacity: 1;
     translate: 0;
+  }
+}
+
+/* A cut sachet on the table in front of the selected carton. The film
+   extends from beneath the lip of the foil, never through the label. */
+.showcase {
+  --sample-opacity: 1;
+  --sample-drop: 0%;
+}
+.sampleStill {
+  position: absolute;
+  inset: auto 0 -13% 0;
+  height: 37%;
+  pointer-events: none;
+  opacity: var(--sample-opacity);
+  transform: translateY(var(--sample-drop));
+  filter: drop-shadow(1px 4px 2px #3218094a);
+}
+.sampleTable {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: perspective(5em) rotateX(52deg) rotateZ(8deg);
+}
+.sampleTable .amberSheet {
+  position: absolute;
+  left: 55%;
+  top: 17%;
+  width: 69%;
+  height: auto;
+}
+.openFoil {
+  position: absolute;
+  display: block;
+  left: 0;
+  top: -21%;
+  width: 73%;
+  transform: rotate(90deg);
+  clip-path: polygon(
+    0 11%,
+    20% 11.5%,
+    40% 10%,
+    70% 11%,
+    100% 10%,
+    100% 100%,
+    0 100%
+  );
+}
+.openFoil img {
+  width: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sampleStill {
+    animation: presentSample 0.5s ease-out both;
+  }
+  @keyframes presentSample {
+    from {
+      translate: -10% 14%;
+      scale: 0.92;
+      opacity: 0;
+    }
   }
 }

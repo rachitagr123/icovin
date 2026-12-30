@@ -71,173 +71,93 @@
 .frontLight {
   z-index: 4;
 }
-.world.foreground {
-  mask-image: none;
-  clip-path: none;
-  opacity: 1;
-  mix-blend-mode: normal;
-}
-.world.foreground.snooz {
-  mask-image: radial-gradient(
-    ellipse 18% 11% at 49% 77%,
-    black 18%,
-    transparent 94%
-  );
-  clip-path: polygon(
-    31% 60%,
-    37% 69%,
-    51% 77%,
-    61% 83%,
-    64% 88%,
-    58% 92%,
-    28% 100%
-  );
-}
-.world.snooz .ribbon {
-  filter: saturate(0.81);
-  transform-origin: 58% 73%;
-}
-.orbitWorld {
+
+/* Keep the scroll-driven camera and let light move across the fabric. */
+.silkLight {
   position: absolute;
-  width: min(82vw, 134svh);
-  aspect-ratio: 1;
-  left: 69%;
-  top: 51%;
-  translate: -50% -50%;
-  color: var(--tone);
+  inset: -7%;
+  background: center/cover url("/images/satin.webp");
+  filter: grayscale(1) brightness(2);
+  mix-blend-mode: luminosity;
+  opacity: 0.38;
+}
+.world {
   isolation: isolate;
-}
-.orbitWorld i,
-.orb {
-  position: absolute;
-  inset: 14%;
-  border-radius: 50%;
-  display: block;
-}
-.orb {
-  background: radial-gradient(
-    ellipse,
-    color-mix(in srgb, var(--stream) 68%, transparent),
-    transparent 71%
-  );
-}
-.visionz .orbitWorld {
-  rotate: -19deg;
-  scale: 1.2 0.84;
-}
-.visionz i {
-  inset: 17% 19%;
-  border-radius: 88% 2% 86% 2%;
-  border-top: 1px solid #cbfff590;
-  box-shadow:
-    0 -1px 4px #91ffe39e,
-    inset 0 5px 30px #88f4e630;
-  transform: rotate(calc(20deg * var(--i))) scale(calc(0.85 + var(--i) * 0.017));
-  background: linear-gradient(130deg, #b0ffe31c, transparent 42%);
-  mix-blend-mode: screen;
-}
-.visionz .orb {
-  inset: 9% 3%;
-  border: 1px solid #75ede1ad;
-  box-shadow:
-    inset 0 -6px 44px #1fcbbe8c,
-    0 0 46px #1fcbbe4a;
-}
-.sparkz .orb {
-  inset: 17%;
-  box-shadow:
-    inset -10px -5px 45px #ffb85e,
-    0 0 8px 4px #ffe2a5,
-    0 0 85px 28px #ff6f19aa;
-  background: radial-gradient(circle, #3c0e09 50%, #932505 79%, #ffbb51);
-}
-.sparkz .orbitWorld {
-  top: 53%;
-  rotate: -6deg;
-}
-.sparkz i {
-  inset: 0 49.1% 50%;
-  border-radius: 100%;
-  transform-origin: 50% 100%;
-  transform: rotate(calc(15deg * var(--i)))
-    scaleY(calc(0.95 - 0.18 * cos(var(--i) * 43deg)));
-  background: linear-gradient(transparent, #ffad6a6e 42%, transparent);
-  filter: blur(4px);
-  mix-blend-mode: plus-lighter;
-}
-.wingz .orbitWorld {
-  rotate: 17deg;
-  scale: 1 0.93;
-}
-.wingz i {
-  inset: 5% 30% 46%;
-  border-radius: 61% 39% 76% 24% / 35% 48% 52% 65%;
-  transform-origin: 50% 92%;
-  transform: rotate(calc(var(--i) * 36deg))
-    scale(calc(0.93 + 0.13 * cos(var(--i) * 164deg)));
+  transform-origin: 70% 50%;
   background:
-    radial-gradient(ellipse at 60% 110%, #ef769c55, transparent 70%),
-    linear-gradient(122deg, #ffc4bc55, transparent 36%);
-  box-shadow:
-    inset -2px 2px 3px #ffa8af88,
-    inset -14px 17px 50px #eb547633,
-    0 0 12px #f9708533;
-  mix-blend-mode: screen;
+    radial-gradient(
+      ellipse 37% 60% at 70% 51%,
+      color-mix(in srgb, var(--stream) 26%, transparent),
+      transparent
+    ),
+    linear-gradient(
+      calc(122deg + var(--angle)),
+      var(--base) 30%,
+      color-mix(in srgb, var(--base) 89%, var(--tone)) 58%,
+      var(--base) 80%
+    );
 }
-.twelvz .orb {
-  inset: 18%;
-  background: radial-gradient(circle at 15% 20%, #51658f, #081329 50%, #01071c);
-  box-shadow:
-    0 0 65px #627dca99,
-    inset 4px 4px 15px #dfe9ff;
-}
-.twelvz i {
-  inset: 34% -3%;
-  box-shadow:
-    0 -1px 3px #aaccff,
-    inset 0 -3px 8px #ffedc978,
-    0 0 25px #86adff5c;
-  transform: rotate(-25deg) scale(calc(1 - var(--i) * 0.035));
-  border-bottom: 1px solid white;
-}
-.world.foreground:not(.twelvz, .snooz) {
-  display: none;
-}
-.foreground.twelvz .orb {
-  display: none;
-}
-.foreground.twelvz {
-  mask-image: linear-gradient(
-    155deg,
-    transparent 62%,
-    black 68%,
-    transparent 76%
-  );
-  opacity: 0.75;
+@media (prefers-reduced-motion: no-preference) {
+  .silkLight {
+    animation: silkShift 16s ease-in-out alternate infinite;
+  }
+  @keyframes silkShift {
+    to {
+      transform: translate3d(4%, 2%, 0) scale(1.05);
+    }
+  }
 }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
   .masthead .wordmark {
     width: 100px;
   }
-  .orbitWorld {
-    top: 69%;
-    left: 50%;
-    width: min(126vw, 72svh);
-  }
-  .world.foreground.snooz {
-    clip-path: none;
-    mask-image: radial-gradient(
-      ellipse 28% 6% at 16% 87%,
-      #000,
-      transparent 99%
+  .world {
+    transform-origin: 50% 72%;
+    background: radial-gradient(
+      ellipse at 52% 70%,
+      color-mix(in srgb, var(--stream) 24%, var(--base)),
+      var(--base) 64%
     );
   }
-  .surround:not(.snooz) {
-    mask-image: linear-gradient(
-      transparent 35%,
-      #000 55%,
-      #000 87%,
-      transparent 99%
-    );
+}
+
+.foilFinish {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  background:
+    linear-gradient(
+        111deg,
+        transparent 33%,
+        #fff4d313 43%,
+        #fff8de56 46%,
+        #fff5d818 47%,
+        transparent 55%
+      )
+      100% 50% / 230% 100%,
+    repeating-linear-gradient(90deg, #ffecd733 0 1px, #30070322 1px 3px)
+      top/100% 4% no-repeat,
+    repeating-linear-gradient(90deg, #ffecd733 0 1px, #30070322 1px 3px)
+      bottom/100% 4% no-repeat;
+  mix-blend-mode: soft-light;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .foilFinish {
+    transition: background-position 1.2s;
+  }
+  :is(.sceneLink, .pairPack):is(:hover, :focus-visible) .foilFinish {
+    background-position:
+      0 50%,
+      top,
+      bottom;
+  }
+  .foilOut .foilFinish {
+    background-position:
+      50% 50%,
+      top,
+      bottom;
   }
 }

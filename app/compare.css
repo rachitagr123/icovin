@@ -502,3 +502,80 @@ html:has(#label:target, #inside:target, .questions details:target) {
     display: none;
   }
 }
+
+.withMatrix {
+  margin-block: 1.3em 2em;
+}
+.withMatrix::after {
+  display: none;
+}
+.withMatrix .compareArt {
+  width: min(100%, 170px);
+  margin: 0 auto;
+}
+.withMatrix .compareWords > p {
+  margin-bottom: 0;
+}
+.ingredientMatrix {
+  grid-column: 1/-1;
+  margin: 1em auto 0;
+  width: min(100%, 1000px);
+  font-size: clamp(14px, 1.12vw, 20px);
+}
+.ingredientMatrix table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: center;
+}
+.ingredientMatrix :is(th, td) {
+  padding: 0.52em 0.4em;
+  border-bottom: 1px solid #edd7aa36;
+  overflow-wrap: anywhere;
+}
+.ingredientMatrix th {
+  font-weight: 500;
+  text-align: left;
+}
+.ingredientMatrix thead th {
+  color: var(--gold);
+}
+.ingredientMatrix thead th + th {
+  text-align: center;
+}
+.ingredientMatrix .ingredientLink {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 38px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #e8be9991;
+}
+.ingredientMatrix .sharedNutrient {
+  background: #f8deab13;
+  color: #ffe4b6;
+}
+.ingredientMatrix p {
+  font-size: 0.94em;
+  color: #e3c9bf;
+  margin-top: 1em;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .withMatrix .compareArt {
+    width: 22vw;
+  }
+  .withMatrix .compareItem {
+    padding: 0 4px;
+  }
+  .withMatrix .compareWords h2 {
+    font-size: clamp(29px, 9vw, 54px);
+  }
+  .ingredientMatrix :is(th, td) {
+    padding: 0.28em 0.2em;
+  }
+  .ingredientMatrix small {
+    font-size: 11px;
+  }
+}

@@ -4,7 +4,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Plus, Minus } from "lucide-react";
 import { ingredientKey, type Product } from "./data";
 
-import { briefs } from "./briefs";
+import { briefs, references } from "./briefs";
 
 export function Ingredients({ p }: { p: Product }) {
   const layers = p.ingredients;
@@ -17,6 +17,7 @@ export function Ingredients({ p }: { p: Product }) {
       );
   }, [p.ingredients]);
 
+  const source = active >= 0 ? references[layers[active][0]] : undefined;
   function toggle(i: number) {
     const chosen = active === i ? -1 : i;
     setActive(chosen);
@@ -90,6 +91,18 @@ export function Ingredients({ p }: { p: Product }) {
               <div key={active}>
                 <b>{layers[active][0]}</b>
                 <p>{briefs[layers[active][0]]}</p>
+                {source && (
+                  <a
+                    className="briefSource"
+                    href={source[1]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Read more · {source[0]}{" "}
+                    <ArrowUpRight aria-hidden="true" size={15} />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
               </div>
             )}
           </div>

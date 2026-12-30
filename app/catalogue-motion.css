@@ -1,0 +1,18 @@
+/* Native same-origin navigation preserves history, deep links and scroll restoration. */
+@media (prefers-reduced-motion: no-preference) {
+  .masthead .wordmark {
+    view-transition-name: icovin-logo;
+  }
+  .companyHero:not([inert]) .cartonFace img,
+  .productTop .detailObject .sachet > img:first-child {
+    view-transition-name: var(--pack-transition, none);
+  }
+  ::view-transition-group(icovin-logo) {
+    animation-duration: 0.32s;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.32s;
+    animation-timing-function: ease-in-out;
+  }
+}

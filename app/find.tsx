@@ -72,6 +72,12 @@ const pages: Result[] = [
     href: "/",
     keywords: "mission purpose company",
   },
+  {
+    name: "Ingredient guide",
+    note: "Look up a name on a box",
+    href: "/ingredients/",
+    keywords: "glossary library dictionary references sources",
+  },
   { name: "Privacy", note: "Draft policy", href: "/privacy/" },
   { name: "Terms", note: "Draft policy", href: "/terms/" },
   { name: "Questions and answers", note: "FAQ", href: "/faq/" },
@@ -90,6 +96,13 @@ function PageIcon({ href }: { href: string }) {
             : BookOpen;
   return <Glyph size={21} aria-hidden="true" />;
 }
+const aliases: Record<string, string> = {
+  snooz: "snooze bedtime night",
+  visionz: "eyes eyesight eye care",
+  sparkz: "sparks coffee",
+  wingz: "wings ab fortis",
+  twelvz: "twelve b12",
+};
 const designs: Result[] = products.map((p) => ({
   name: p.name,
   note: p.goal,
@@ -98,7 +111,8 @@ const designs: Result[] = products.map((p) => ({
   keywords: [
     p.motif,
     p.flavour,
-    p.slug === "visionz" ? "eye care" : "",
+    "oral film films strip strips sachet sachets supplements",
+    aliases[p.slug],
     p.strips ? p.strips + " strips sachets" : "",
     ...p.ingredients.map(([name]) => name),
   ].join(" "),
@@ -137,9 +151,14 @@ const normalize = (s: string) =>
 
 function find(text: string) {
   if (!text.trim()) return suggestions;
-  const term = normalize(text);
+  const term = normalize(text)
+    .replace(/\bcaffiene\b/g, "caffeine")
+    .replace(/\bb 12\b/g, "b12");
   if (!term) return [];
-  const words = term.split(" ");
+  const meaningful = term
+    .split(" ")
+    .filter((w) => !["for", "a", "the", "my"].includes(w));
+  const words = meaningful.length ? meaningful : term.split(" ");
   return index
     .map((item) => {
       const title = normalize(item.name);
@@ -156,7 +175,9 @@ function find(text: string) {
             : title.includes(term)
               ? 2
               : matches
-                ? 1
+                ? item.pack && !item.href.includes("?ingredient")
+                  ? 1.5
+                  : 1
                 : 0;
       return { item, score };
     })

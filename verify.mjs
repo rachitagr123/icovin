@@ -12,7 +12,8 @@ const pages = files.filter(
       !path.startsWith("_") &&
       !path.startsWith("404/")),
 );
-assert.equal(pages.length, 16, "Expected all 15 content pages and a 404");
+assert.equal(pages.length, 17, "Expected all 16 content pages and a 404");
+const ledger = readFileSync(new URL("./CONTENT.md", import.meta.url), "utf8");
 let count = 0;
 for (const path of pages) {
   const html = readFileSync(join("out", path), "utf8");
@@ -41,6 +42,14 @@ for (const path of pages) {
   }
   for (const ref of references) {
     const url = new URL(ref, page);
+    // The ingredient directory links out only to references in the source ledger.
+    if (
+      path === "ingredients/index.html" &&
+      url.protocol === "https:" &&
+      html.includes('<a href="' + ref + '"') &&
+      ledger.includes("(" + ref + ")")
+    )
+      continue;
     assert.equal(url.origin, page.origin, "External link or asset " + ref);
     const target = join(
       "out",

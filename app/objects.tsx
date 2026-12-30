@@ -5,6 +5,7 @@ export function palette(p: Product) {
   const index = products.indexOf(p);
   return {
     "--tone": p.accent,
+    "--pack-transition": "sachet-" + p.slug,
     "--angle": p.angle + "deg",
     "--base": p.base,
     "--index": index,
@@ -63,5 +64,15 @@ export function Motif() {
       <path d="M40 0C37 36 36 37 0 40C36 43 37 44 40 80C43 44 44 43 80 40C44 37 43 36 40 0" />
       <path d="M20 20L40 38L60 20L42 40L60 60L40 42L20 60L38 40Z" />
     </svg>
+  );
+}
+
+export function FoilFinish({ slug }: { slug: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="foilFinish"
+      style={{ maskImage: "url(/images/sachets/" + slug + ".webp)" }}
+    />
   );
 }

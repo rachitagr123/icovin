@@ -411,99 +411,6 @@
   color: #e1c7bd;
   font-size: clamp(14px, 1vw, 18px);
 }
-.brandStory {
-  margin-top: calc(-1 * var(--nav));
-  padding: var(--nav) 0 0;
-  position: relative;
-  overflow: clip;
-  background:
-    radial-gradient(
-      ellipse 45% 62% at 74% 50%,
-      #87372e,
-      #480f1ad9 60%,
-      transparent
-    ),
-    var(--wine);
-}
-.brandStory:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: url(/images/satin.webp) center/cover;
-  opacity: 0.55;
-  mask-image: linear-gradient(
-    transparent,
-    #000 45%,
-    #000 70%,
-    transparent 100%
-  );
-}
-.brandStory:after {
-  content: "";
-  position: absolute;
-  inset: 79% 0 0;
-  pointer-events: none;
-  background: linear-gradient(transparent, var(--wine));
-}
-.brandStory .wrap {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: calc(92svh - var(--nav));
-  padding: clamp(52px, 7vw, 160px) 0;
-}
-.brandStory .narrativeWords {
-  width: 42%;
-  max-width: 41ch;
-}
-.brandStory h1 {
-  font-size: clamp(82px, 10.25vw, 178px);
-  margin-bottom: 0.22em;
-}
-.brandStory h1 em,
-.principles h2 em {
-  color: var(--gold);
-}
-.brandStory p {
-  font-size: clamp(17px, 1.42vw, 25px);
-  line-height: 1.52;
-  color: #f5e4d7;
-}
-.brandStory p + p {
-  margin-top: 1em;
-}
-.brandStory .btn {
-  margin-top: 2.2em;
-}
-.brandFan {
-  position: relative;
-  width: 53%;
-  aspect-ratio: 1.14;
-}
-.brandLeaf {
-  position: absolute;
-  width: 48%;
-  left: 26%;
-  top: 12%;
-  z-index: calc(5 - var(--order));
-  transform-origin: 50% 107%;
-  rotate: calc(var(--slot) * 19deg);
-  translate: calc(var(--slot) * 5%) calc(var(--order) * -1%);
-  filter: drop-shadow(-0.55vw 0.75vw 1vw #180207b8);
-}
-.brandLeaf img {
-  width: 100%;
-  animation: spreadLeaf 0.95s cubic-bezier(0.24, 0.78, 0.18, 1) both;
-  transform-origin: 50% 107%;
-}
-@keyframes spreadLeaf {
-  from {
-    transform: rotate(calc(var(--slot) * -19deg)) translateY(20%) scale(0.94);
-    opacity: 0.15;
-  }
-}
 .principles {
   display: grid;
   grid-template-columns: 1fr 46%;
@@ -599,14 +506,14 @@
   padding-block: 0.48em;
 }
 .principleCopy summary svg {
-  transition: rotate 0.45s;
+  transition: transform 0.45s;
 }
 .principleCopy details[open] summary,
 .principleCopy summary:hover {
   color: var(--gold);
 }
 .principleCopy details[open] summary svg {
-  rotate: 45deg;
+  transform: rotate(45deg);
 }
 .principleCopy details p {
   max-width: 41ch;
@@ -625,28 +532,6 @@
   max-width: none;
 }
 @media (max-width: 800px) {
-  .brandStory {
-    background:
-      radial-gradient(ellipse 60% 33% at 50% 68%, #843429, transparent),
-      var(--wine);
-  }
-  .brandStory .wrap {
-    flex-direction: column;
-    gap: 2.5em;
-  }
-  .brandStory .narrativeWords {
-    width: 100%;
-    text-align: center;
-  }
-  .brandStory h1 {
-    font-size: clamp(68px, 16vw, 116px);
-  }
-  .brandStory .btn {
-    margin-top: 1.6em;
-  }
-  .brandFan {
-    width: min(91%, 460px);
-  }
   .principles {
     grid-template-columns: 1fr;
     gap: 1.6em;

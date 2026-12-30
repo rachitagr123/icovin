@@ -1,7 +1,8 @@
 import { pageMeta } from "../site";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { notFound } from "next/navigation";
-import { Principles } from "./purpose";
+import { About } from "./about";
+import { IngredientGuide } from "./guide";
 import { questions } from "../questions";
 import { Instructions, Labels } from "../shared";
 import { ContactForm } from "../contact-form";
@@ -10,6 +11,7 @@ import "../editorial.css";
 const names: Record<string, string> = {
   "how-strips-work": "How strips work",
   about: "Our story",
+  ingredients: "Ingredient guide",
   faq: "FAQ",
   contact: "Contact",
   privacy: "Privacy",
@@ -24,6 +26,8 @@ export async function generateMetadata({ params }: Props) {
   const descriptions: Record<string, string> = {
     "how-strips-work":
       "Follow one Icovin strip from its individual sachet to the moment it dissolves on your tongue.",
+    ingredients:
+      "Look up the ingredients listed on Icovin boxes, see which formulas include them and find independent reading.",
     about:
       "Why Icovin makes individually sealed supplement strips for everyday routines in India.",
     faq: "Questions about Icovin ingredients, box counts, labels and product enquiries.",
@@ -52,7 +56,7 @@ const legal = {
   terms: [
     [
       "Preview use",
-      "The designs illustrate an oral film range. Product descriptions and concept artwork may change. Orders and payments are unavailable.",
+      "The designs illustrate an oral film range. Product descriptions and concept artwork may change.",
     ],
     [
       "Product information",
@@ -60,62 +64,12 @@ const legal = {
     ],
     [
       "Before launch",
-      "The operator’s details, contact channel, applicable terms of sale and dispute process remain to be confirmed.",
+      "The operator’s details, contact channel and dispute process remain to be confirmed.",
     ],
   ],
 };
 
-function Story({ about }: { about: boolean }) {
-  if (about)
-    return (
-      <>
-        <section className="brandStory">
-          <div className="wrap">
-            <div className="narrativeWords">
-              <h1>
-                Our <em>story.</em>
-              </h1>
-              <p>
-                We’re Icovin, an Indian nutrition company. We make supplements
-                for the days you leave home early, eat lunch between meetings or
-                pack for a trip.
-              </p>
-              <p>
-                Our goal is simple. Make a strip you can carry in a pocket and a
-                label you can understand.
-              </p>
-              <a href="#designs" className="btn">
-                Why strips? <ArrowDown size={18} aria-hidden="true" />
-              </a>
-            </div>
-            <div className="brandFan" aria-hidden="true">
-              {["sparkz", "visionz", "wingz", "twelvz", "snooz"].map(
-                (slug, i) => (
-                  <div
-                    className="brandLeaf"
-                    key={slug}
-                    style={
-                      {
-                        "--slot": i - 2,
-                        "--order": Math.abs(i - 2),
-                      } as React.CSSProperties
-                    }
-                  >
-                    <img
-                      src={"/images/sachets/" + slug + ".webp"}
-                      width={540}
-                      height={675}
-                      alt=""
-                    />
-                  </div>
-                ),
-              )}
-            </div>
-          </div>
-        </section>
-        <Principles />
-      </>
-    );
+function Format() {
   return (
     <>
       <section className="intro narrative format">
@@ -208,8 +162,11 @@ export default async function Info({ params }: Props) {
   const { info } = await params;
   switch (info) {
     case "how-strips-work":
+      return <Format />;
     case "about":
-      return <Story about={info === "about"} />;
+      return <About />;
+    case "ingredients":
+      return <IngredientGuide />;
     case "faq":
       return <Questions />;
     case "privacy":

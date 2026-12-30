@@ -1,0 +1,184 @@
+.ingredientGuide {
+  color: var(--ink);
+  --rule: #6329103b;
+  display: grid;
+  grid-template-columns: 38% 54%;
+  justify-content: space-between;
+  align-items: start;
+  padding-block: clamp(60px, 7vw, 136px);
+}
+.guideIntro {
+  position: sticky;
+  top: 10vh;
+}
+.guideIntro h1 {
+  font-size: clamp(78px, 8.5vw, 158px);
+  line-height: 0.93;
+  color: var(--merlot);
+  margin-bottom: 32px;
+}
+.guideIntro h1 em {
+  display: block;
+  color: var(--clay);
+}
+.guideIntro p {
+  max-width: 34ch;
+}
+.guideSearch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--clay);
+  min-height: 56px;
+  margin-top: 24px;
+  max-width: 390px;
+}
+.guideSearch input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  font-size: 16px;
+}
+.guideSearch input::placeholder {
+  color: #744e47;
+}
+.guideReset {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.ingredientGuide .resultCount,
+.guideNote {
+  font-size: 14px;
+  color: #67413e;
+  margin-top: 16px;
+}
+.guideNote {
+  margin-top: 32px;
+  max-width: 62ch;
+}
+.guideEntries details {
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 20px;
+}
+.guideEntries details:last-of-type {
+  border-bottom: 1px solid var(--rule);
+}
+.guideEntries summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  list-style: none;
+  min-height: 84px;
+  padding-block: 16px;
+  font: 400 clamp(27px, 2.85vw, 52px)/1.12 var(--serif);
+  letter-spacing: -0.02em;
+}
+.guideEntries summary:hover,
+.guideEntries details[open] summary {
+  color: var(--clay);
+}
+.guideEntries summary::-webkit-details-marker {
+  display: none;
+}
+.guideEntries summary svg {
+  margin-left: 0;
+}
+.guideBoxes {
+  flex-shrink: 0;
+  margin-left: auto;
+  display: flex;
+}
+.guideBoxes img {
+  margin-left: -6px;
+}
+.guideBody p {
+  max-width: 53ch;
+  margin-bottom: 12px;
+}
+.guideBody {
+  padding-bottom: 24px;
+}
+.guideBody a,
+.guideEmpty button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: #74324277;
+  color: var(--merlot);
+  font-weight: 520;
+  margin-right: 16px;
+}
+.guideBody > a {
+  font-size: 14px;
+  font-weight: 400;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guideEntries summary svg,
+  .guideBoxes img {
+    transition: transform 0.36s;
+  }
+  .guideEntries details[open] summary svg {
+    transform: rotate(45deg);
+  }
+  .guideEntries summary:is(:hover, :focus-visible) img {
+    transform: translateY(-3px);
+  }
+  .guideEntries details[open] .guideBody {
+    animation: readEntry 0.36s ease-out;
+  }
+  @keyframes readEntry {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+@media (max-height: 600px) {
+  .guideIntro {
+    position: static;
+  }
+}
+@media (max-width: 800px) {
+  .ingredientGuide {
+    grid-template-columns: 100%;
+    gap: 32px;
+    padding-block: 40px 68px;
+  }
+  .guideIntro {
+    position: static;
+  }
+  .guideIntro h1 {
+    font-size: clamp(48px, 13.5vw, 77px);
+    margin-bottom: 24px;
+  }
+  .guideIntro h1 em {
+    display: inline;
+  }
+  .guideIntro p {
+    max-width: 48ch;
+  }
+  .guideSearch {
+    max-width: none;
+    margin-top: 16px;
+  }
+  .guideEntries summary {
+    gap: 12px;
+    min-height: 72px;
+    font-size: clamp(23px, 6.6vw, 32px);
+  }
+  .guideBoxes img {
+    width: 28px;
+  }
+}
+@media (scripting: none) {
+  .guideSearch,
+  .ingredientGuide .resultCount {
+    display: none;
+  }
+}
