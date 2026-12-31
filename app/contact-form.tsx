@@ -42,11 +42,11 @@ export function ContactForm() {
     >
       <div className="wrap">
         <div className="letterHead">
-          <h1>Get in touch</h1>
-          <p>
-            Questions about a strip, feedback or a partnership idea? Draft your
-            enquiry here.
-          </p>
+          <h1>Prepare a draft</h1>
+          <p>Check the answers first, or write a message to copy for later.</p>
+          <a className="folioLink" href="/faq/">
+            Find an answer <ArrowRight aria-hidden="true" />
+          </a>
           <div className="letterArt">
             {item ? (
               <a key={item.slug} href={"/products/" + item.slug + "/"}>
@@ -82,7 +82,9 @@ export function ContactForm() {
                 subject,
                 String(data.get("message")).trim(),
                 String(data.get("name")).trim(),
-              ].join("\n\n"),
+              ]
+                .filter(Boolean)
+                .join("\n\n"),
             );
           }}
         >
@@ -92,10 +94,9 @@ export function ContactForm() {
           </p>
           <fieldset disabled={!ready}>
             <label>
-              Your name
+              Your name (optional)
               <input
                 name="name"
-                required
                 maxLength={80}
                 pattern=".*\S.*"
                 autoComplete="off"
@@ -137,7 +138,7 @@ export function ContactForm() {
             </label>
             <small id="messageCount">{length} / 1,500 characters</small>
             <button type="submit" className="btn" aria-describedby="notice">
-              Preview enquiry <ArrowDown size={18} />
+              Preview draft <ArrowDown size={18} />
             </button>
           </fieldset>
           {draft && (

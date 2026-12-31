@@ -30,7 +30,7 @@ const pages: Result[] = [
     keywords: "compare ingredients differences",
   },
   {
-    name: "How strips work",
+    name: "How it works",
     note: "An illustrated guide",
     href: "/how-strips-work/",
     keywords:
@@ -49,16 +49,23 @@ const pages: Result[] = [
     keywords: "products",
   },
   {
+    name: "Inside the strip",
+    note: "How an oral film dissolves",
+    href: "/science/",
+    keywords:
+      "science dissolution dissolve absorption saliva polymer hydration research release",
+  },
+  {
     name: "Our story",
     note: "Why we chose strips",
     href: "/about/",
     keywords: "about icovin india",
   },
   {
-    name: "Enquire",
-    note: "Prepare a draft",
+    name: "Draft an enquiry",
+    note: "Product questions and partnerships",
     href: "/contact/",
-    keywords: "contact message support",
+    keywords: "contact enquire message support",
   },
   {
     name: "Strip experience",
@@ -77,6 +84,12 @@ const pages: Result[] = [
     note: "Look up a name on a box",
     href: "/ingredients/",
     keywords: "glossary library dictionary references sources",
+  },
+  {
+    name: "Find your strip",
+    note: "Browse the five formulas by goal",
+    href: "/#formulas",
+    keywords: "goals need chooser choose selection",
   },
   { name: "Privacy", note: "Draft policy", href: "/privacy/" },
   { name: "Terms", note: "Draft policy", href: "/terms/" },
@@ -105,12 +118,14 @@ const aliases: Record<string, string> = {
 };
 const designs: Result[] = products.map((p) => ({
   name: p.name,
-  note: p.goal,
+  note: [p.goal, p.flavour && p.flavour + " flavour"]
+    .filter(Boolean)
+    .join(" · "),
   href: "/products/" + p.slug + "/",
   pack: p.slug,
   keywords: [
     p.motif,
-    p.flavour,
+    p.flavour && "flavor taste",
     "oral film films strip strips sachet sachets supplements",
     aliases[p.slug],
     p.strips ? p.strips + " strips sachets" : "",
@@ -149,12 +164,33 @@ const normalize = (s: string) =>
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
+// A comparison is explicit only when the query names two different boxes.
+function compareResult(term: string): Result[] | undefined {
+  const tokens = term.split(" ");
+  const named = designs
+    .map((product) => ({ product, at: tokens.indexOf(product.pack!) }))
+    .filter(({ at }) => at >= 0)
+    .sort((a, b) => a.at - b.at);
+  if (named.length !== 2) return;
+  const [a, b] = named.map(({ product }) => product);
+  return [
+    {
+      name: a.name + " and " + b.name,
+      note: "Compare ingredients side by side",
+      href: "/compare/?left=" + a.pack + "&right=" + b.pack + "#ingredients",
+    },
+    a,
+    b,
+  ];
+}
 function find(text: string) {
   if (!text.trim()) return suggestions;
   const term = normalize(text)
     .replace(/\bcaffiene\b/g, "caffeine")
     .replace(/\bb 12\b/g, "b12");
   if (!term) return [];
+  const pair = compareResult(term);
+  if (pair) return pair;
   const meaningful = term
     .split(" ")
     .filter((w) => !["for", "a", "the", "my"].includes(w));
@@ -168,17 +204,19 @@ function find(text: string) {
           body.includes(word) || body.replaceAll(" ", "").includes(word),
       );
       const score =
-        title === term
-          ? 4
-          : title.startsWith(term)
-            ? 3
-            : title.includes(term)
-              ? 2
-              : matches
-                ? item.pack && !item.href.includes("?ingredient")
-                  ? 1.5
-                  : 1
-                : 0;
+        item.name === "Twelvz" && matches && words.includes("b12")
+          ? 5
+          : title === term
+            ? 4
+            : title.startsWith(term)
+              ? 3
+              : title.includes(term)
+                ? 2
+                : matches
+                  ? item.pack && !item.href.includes("?ingredient")
+                    ? 1.5
+                    : 1
+                  : 0;
       return { item, score };
     })
     .filter((hit) => hit.score)
@@ -196,6 +234,26 @@ export function Find() {
     if (results.current) results.current.scrollTop = 0;
   };
   const hits = find(value);
+  const related =
+    !hits.length &&
+    designs.find((item) =>
+      normalize(value).split(" ").includes(normalize(item.name)),
+    );
+  const shown: Result[] = related
+    ? [
+        related,
+        {
+          name: related.name + " label",
+          note: "Available facts and pending details",
+          href: related.href + "#label",
+        },
+        {
+          name: "Questions and answers",
+          note: "Using a strip and reading the box",
+          href: "/faq/",
+        },
+      ]
+    : hits;
   const open = () => {
     // A native dialog can dispatch its old close event after the next open.
     // Reset here so a quick second search never loses the typed query.
@@ -257,7 +315,7 @@ export function Find() {
               ref={field}
               autoComplete="off"
               aria-label="Search products, ingredients and questions"
-              placeholder="Search Icovin"
+              placeholder="Search strips and ingredients"
               value={value}
               onChange={(e) => {
                 update(e.target.value);
@@ -291,7 +349,12 @@ export function Find() {
               : "Suggested"}
           </p>
           <div className="findList" ref={results}>
-            {hits.map((hit) => (
+            {related && (
+              <div className="noResults" role="status">
+                No exact match. Explore these {related.name} resources.
+              </div>
+            )}
+            {shown.map((hit) => (
               <a
                 href={hit.href}
                 key={hit.href}
@@ -325,13 +388,36 @@ export function Find() {
                 <ArrowUpRight size={19} />
               </a>
             ))}
-            {!hits.length && (
+            {!shown.length && (
               <div className="noResults">
-                <p>Try a product, an ingredient or a question.</p>
+                <p>Try a shorter search or choose a starting point.</p>
+                {["Sleep", "Eye care", "B12"].map((term) => (
+                  <button
+                    key={term}
+                    onClick={() => {
+                      update(term);
+                      field.current?.focus();
+                    }}
+                  >
+                    {term}
+                  </button>
+                ))}
                 <button onClick={clear}>Clear search</button>
               </div>
             )}
           </div>
+          {!value.trim() && (
+            <button
+              className="findExample"
+              onClick={() => {
+                update("Wingz vs Twelvz");
+                field.current?.focus();
+              }}
+            >
+              Try “Wingz vs Twelvz”{" "}
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </button>
+          )}
         </div>
       </dialog>
     </>

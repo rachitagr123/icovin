@@ -377,32 +377,9 @@
   justify-content: center;
   row-gap: 0;
 }
-.goalSelect {
-  display: flex;
-  align-items: center;
-  position: relative;
-  color: var(--clay);
-  border-bottom: 1px solid #793a2352;
-}
-.goalSelect select {
-  appearance: none;
-  font-size: clamp(14px, 1.15vw, 21px);
-  background: none;
-  min-height: 44px;
-  padding-right: 1.55em;
-  cursor: pointer;
-}
-.goalSelect svg {
-  position: absolute;
-  right: 0;
-  pointer-events: none;
-}
 @media (max-width: 900px) {
   .panoramaFilter {
     column-gap: 20px;
-  }
-  .goalSelect select {
-    font-size: 14px;
   }
 }
 @media (max-width: 490px) {
@@ -419,5 +396,60 @@
 @media (scripting: none) {
   .panoramaFilter {
     display: none;
+  }
+}
+
+.goalRail button[aria-pressed="true"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sceneName .chosenDescription {
+  color: var(--ink);
+  font-size: clamp(15px, 1.19vw, 22px);
+  line-height: 1.55;
+  max-width: 35ch;
+}
+.panoramaScenes[data-count="1"] .sceneName .chosenLink {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid;
+  font-size: clamp(15px, 1.2vw, 21px);
+  font-weight: 510;
+}
+@media (min-width: 901px) {
+  .panoramaScenes[data-count="1"] .sceneName {
+    text-align: left;
+    width: min(37vw, 545px);
+  }
+  .panoramaScenes[data-count="1"] .sceneLink > svg {
+    display: none;
+  }
+  .panoramaScenes[data-count="1"] .sceneName strong {
+    font-size: min(7vw, 11vh);
+  }
+  .sceneName .chosenDescription {
+    margin-block: 0.75em 0.2em;
+  }
+  .panoramaScenes[data-count="1"] .sceneName small {
+    color: var(--clay);
+    font-size: clamp(14px, 1.08vw, 21px);
+  }
+  .panoramaScenes:not([data-count="1"]) .sceneName small {
+    padding-inline: 8px;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 900px) {
+  .panoramaScenes[data-count="1"] .sceneName .chosenLink {
+    display: none;
+  }
+  .panoramaScenes[data-count="1"] .sceneLink {
+    padding-block: 20px;
+  }
+  .sceneName .chosenDescription {
+    font-size: 14px;
   }
 }

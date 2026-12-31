@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, ChevronDown, MoveHorizontal } from "lucide-react";
+import { ArrowUpRight, MoveHorizontal, Check } from "lucide-react";
+import "../choice.css";
 import { products } from "../data";
 import { finishes } from "../finishes";
 import { palette, FoilFinish } from "../objects";
@@ -11,7 +12,8 @@ import {
   goals,
   groups,
   matchesGroup,
-  groupKey,
+  filterQuery,
+  compareUrl,
   groupFrom,
   collectionUrl,
 } from "../filters";
@@ -55,37 +57,29 @@ export function CollectionGallery() {
               {name}
             </button>
           ))}
-          <label className="goalSelect">
-            <select
-              aria-label="Browse by goal"
-              value={group < groups.length ? "" : group}
-              onChange={(e) => {
-                const next = Number(e.target.value);
-                selectGroup(next);
-              }}
-            >
-              <option value="">Browse by goal</option>
-              {goals.map(([id, name], i) => (
-                <option key={id} value={groups.length + i}>
-                  {name}
-                </option>
-              ))}
-            </select>
-            <ChevronDown size={16} aria-hidden="true" />
-          </label>
         </div>
+      </div>
+      <div className="goalRail" role="group" aria-label="Browse by goal">
+        {goals.map(([id, name], i) => {
+          const index = groups.length + i;
+          return (
+            <button
+              key={id}
+              aria-pressed={group === index}
+              onClick={() => selectGroup(group === index ? 0 : index)}
+            >
+              {group === index && <Check size={17} aria-hidden="true" />}
+              {name}
+            </button>
+          );
+        })}
       </div>
       <div className="panoramaScenes" data-count={shown.length}>
         {shown.map((p) => (
           <a
             key={p.slug}
             className="sceneLink"
-            href={
-              "/products/" +
-              p.slug +
-              "/" +
-              (group ? "?filter=" + groupKey(group) : "")
-            }
+            href={"/products/" + p.slug + "/" + filterQuery(group)}
             style={palette(p)}
           >
             <span
@@ -112,10 +106,23 @@ export function CollectionGallery() {
             </span>
             <span className="sceneName">
               <strong>{p.name}</strong>
-              <span>{p.goal}</span>
+              <span>{p.slug === "visionz" ? "Eye care" : p.goal}</span>
+              {shown.length === 1 ? (
+                <span className="chosenDescription">{p.description}</span>
+              ) : (
+                <span className="sceneIngredient">
+                  {p.slug === "wingz" ? "AB-Fortis® iron" : p.ingredients[0][0]}
+                </span>
+              )}
               <small>
-                {p.strips ? p.strips + " strips" : p.flavour + " flavour"}
+                {p.strips ? p.strips + " strips" : "1 strip per sachet"}
+                {p.flavour && " · " + p.flavour + " flavour"}
               </small>
+              {shown.length === 1 && (
+                <span className="chosenLink">
+                  Explore {p.name} <ArrowUpRight size={19} aria-hidden="true" />
+                </span>
+              )}
             </span>
             <ArrowUpRight aria-hidden="true" />
           </a>
@@ -138,9 +145,10 @@ export function CollectionGallery() {
         </a>
         <a
           className="compareShortcut"
-          href={
-            shown.length === 1 ? "/compare/?left=" + shown[0].slug : "/compare/"
-          }
+          href={compareUrl(
+            group,
+            shown.length === 1 ? shown[0].slug : undefined,
+          )}
         >
           Compare strips <MoveHorizontal size={20} />
         </a>

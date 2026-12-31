@@ -28,6 +28,7 @@ export function CollectionSelection({ children }: { children: ReactNode }) {
     const url = new URL(location.href);
     url.searchParams.set("product", products[selected].slug);
     history.replaceState(history.state, "", url);
+    window.dispatchEvent(new Event("stripchange"));
   }, [selected]);
   return (
     <SelectionContext.Provider value={selection}>

@@ -52,3 +52,11 @@ For a first-impression check, show the homepage briefly to first-time visitors o
 Wingz names AB-Fortis on the supplied front. The [adult tolerability study](https://pubmed.ncbi.nlm.nih.gov/36293136/) covers the iron ingredient, without testing Wingz or children. [Coverage of the microencapsulation technology](https://www.nutraingredients.com/Article/2017/11/15/Frutarom-acquires-iron-micro-encapsulation-patent-from-AB-BIOTICS/) describes the taste rationale. Ingredient reading links in `app/briefs.ts` provide background only.
 
 Only insert approved company details into `app/[info]/company-record.tsx` and approved public documents into `app/product-records.tsx`. Verify licence numbers, certificate scope and expiry, sources, batch identifiers and lab reports before linking. Update pending fields in `app/data.ts` and FAQ copy when full labels arrive.
+
+## Inside the strip
+
+The strip animation illustrates a general mechanism. It does not establish the composition, disintegration time, absorption pathway or efficacy of an Icovin product.
+
+- [Materials, 2021](https://www.mdpi.com/1996-1944/14/17/4872) reviews film-forming polymers and their affinity for water.
+- [Pharmaceutics, 2022](https://www.mdpi.com/1999-4923/14/4/820) describes hydration by saliva, breakup and swallowing.
+- [Pharmaceutics, 2023](https://www.mdpi.com/1999-4923/15/12/2753) covers release, routes of absorption and the influence of formulation.

@@ -132,6 +132,7 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
         { "--sample-opacity": 0, "--sample-drop": "23%", duration: 0.25 },
         0,
       )
+      .to(".studioPlinth", { yPercent: 38, scaleX: 1.18, duration: 0.56 }, 0)
       .to(".stageLight", { autoAlpha: 0, duration: 0.64 }, 0)
       .to(".dolly", { "--scatter": 1, duration: 0.55 }, 0)
       .to(
@@ -350,6 +351,22 @@ export function companyMotion(g: typeof gsap, reel: HTMLElement) {
       ease: "power2.out",
     });
   });
+  g.fromTo(
+    ".stillLife a",
+    { scale: 1.1, rotation: 4, yPercent: 7 },
+    {
+      yPercent: -2,
+      scale: 1,
+      rotation: 0,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".stillLife",
+        start: "top bottom",
+        end: "bottom 35%",
+        scrub: 0.35,
+      },
+    },
+  );
   g.from(".formulaQuestions details", {
     scrollTrigger: {
       trigger: ".formulaQuestions",

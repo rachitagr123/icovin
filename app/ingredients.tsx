@@ -1,20 +1,71 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
-import { ArrowUpRight, Plus, Minus } from "lucide-react";
-import { ingredientKey, type Product } from "./data";
+import { ArrowUpRight, ArrowRight, ArrowLeft, Plus, Minus } from "lucide-react";
+import { products, ingredientKey, type Product } from "./data";
 
+import { compareUrl, filterQuery, matchesGroup } from "./filters";
+import { useCollectionGroup } from "./collection-back";
 import { briefs, references } from "./briefs";
 
+// A goal can isolate a single formula. Keep its return link, but let
+// the arrows browse the range instead of trapping the user on one box.
+export function ProductStepper({ slug }: { slug: string }) {
+  const group = useCollectionGroup();
+  const selection = products.filter((p) => matchesGroup(p, group));
+  const filtered =
+    selection.length > 1 && selection.some((p) => p.slug === slug);
+  const range = filtered ? selection : products;
+  const index = range.findIndex((p) => p.slug === slug);
+  const sibling = (direction: number) => {
+    const target = range[(index + direction + range.length) % range.length];
+    const Icon = direction === 1 ? ArrowRight : ArrowLeft;
+    return (
+      <a
+        aria-label={
+          (direction === 1 ? "Next strip, " : "Previous strip, ") + target.name
+        }
+        href={
+          "/products/" +
+          target.slug +
+          "/" +
+          (filtered ? filterQuery(group) : "")
+        }
+        title={target.name}
+      >
+        <Icon size={19} aria-hidden="true" />
+      </a>
+    );
+  };
+  return (
+    <div className="stripStepper">
+      {sibling(-1)}
+      <span>
+        <span className="sr-only">Strip </span>
+        {String(index + 1).padStart(2, "0")}
+        <span aria-hidden="true"> / </span>
+        <span className="sr-only"> of </span>
+        {String(range.length).padStart(2, "0")}
+      </span>
+      {sibling(1)}
+    </div>
+  );
+}
+
 export function Ingredients({ p }: { p: Product }) {
+  const group = useCollectionGroup();
   const layers = p.ingredients;
   const [active, setActive] = useState(-1);
   useEffect(() => {
-    const selected = new URLSearchParams(location.search).get("ingredient");
-    if (selected)
+    const restore = () => {
+      const selected = new URLSearchParams(location.search).get("ingredient");
       setActive(
         p.ingredients.findIndex(([name]) => ingredientKey(name) === selected),
       );
+    };
+    restore();
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
   }, [p.ingredients]);
 
   const source = active >= 0 ? references[layers[active][0]] : undefined;
@@ -31,7 +82,9 @@ export function Ingredients({ p }: { p: Product }) {
     <section className="inside labelledFilm" id="inside" data-layer={active}>
       <div className="wrap split spaceBlock">
         <div className="heading">
-          <h2>Inside the film</h2>
+          <h2>
+            What’s in <em>{p.name}?</em>
+          </h2>
         </div>
         <div
           className="layerFigure"
@@ -83,13 +136,13 @@ export function Ingredients({ p }: { p: Product }) {
               <div>
                 <b>On the {p.name} pack</b>
                 <p>
-                  Select an ingredient to learn about it. The layers are a
-                  visual guide to the box front.
+                  Select a name or a layer to see what the ingredient is. This
+                  illustration shows the ingredients separately.
                 </p>
               </div>
             ) : (
               <div key={active}>
-                <b>{layers[active][0]}</b>
+                <b>{layers[active].filter(Boolean).join(" · ")}</b>
                 <p>{briefs[layers[active][0]]}</p>
                 {source && (
                   <a
@@ -115,15 +168,35 @@ export function Ingredients({ p }: { p: Product }) {
             ))}
           </noscript>
           <p className="amountNote">
-            Amounts appear where listed on the box front. Check the full label
-            for serving information.
+            {layers.every(([, amount]) => amount)
+              ? "Amounts shown come from the box front."
+              : "The box front does not list all amounts."}{" "}
+            <a href="#label">Check label details</a>
           </p>
-          <a
-            className="compareShortcut"
-            href={`/compare/?left=${p.slug}#ingredients`}
-          >
-            Compare strips <ArrowUpRight size={18} />
-          </a>
+          <div className="ingredientRoutes">
+            <a
+              className="compareShortcut"
+              href={
+                "/ingredients/?product=" +
+                p.slug +
+                (active < 0 ? "" : "#" + ingredientKey(layers[active][0]))
+              }
+            >
+              Ingredient guide <ArrowUpRight size={18} />
+            </a>
+            <a
+              className="compareShortcut"
+              href={compareUrl(group, p.slug) + "#ingredients"}
+            >
+              Compare strips <ArrowUpRight size={18} />
+            </a>
+            <a
+              className="compareShortcut useGuide"
+              href={"/how-strips-work/?product=" + p.slug}
+            >
+              How to use a strip <ArrowUpRight size={18} />
+            </a>
+          </div>
         </div>
       </div>
     </section>

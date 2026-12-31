@@ -1,8 +1,9 @@
-:HL["/_next/static/chunks/3gngr2yeyd8y1.css","style"]
+:HL["/_next/static/chunks/132axnokulsny.css","style"]
 :HC["/",""]
-:HL["/_next/static/chunks/0ca6abo8j-n0s.css","style"]
+:HL["/_next/static/chunks/24ta26bhs7ltx.css","style"]
+:HL["/_next/static/chunks/2g9k0v3bpqgb5.css","style"]
 :HL["/images/studio/icovin.webp","image"]
 :HL["/images/step2.webp","image",{"fetchPriority":"high"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
-1:[["children",{"s":{"n":"info","t":"d","k":"how-strips-work","s":["compare","experience","products"]},"h":131168,"c":"$Q2"}]]
-0:{"b":"s467WMuZ5lm4HlJFKNBe4","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+1:[["children",{"s":{"n":"info","t":"d","k":"how-strips-work","s":["compare","experience","products","science"]},"h":131168,"c":"$Q2"}]]
+0:{"b":"YANwUBgTyF1O74xr7T9D-","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

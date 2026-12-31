@@ -1,4 +1,5 @@
 "use client";
+import { returnNav } from "./return-nav";
 import { companyMotion } from "./company-motion";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
@@ -14,11 +15,12 @@ const experienceAnchors = [
 ];
 export function Motion() {
   const path = usePathname();
+  useEffect(returnNav, [path]);
   useEffect(() => {
     // Cross-document fragment scrolling can race font loading and the initial
     // ScrollTrigger refresh. Align once unless the visitor takes over.
     const anchor =
-      (["#label", "#inside"].includes(location.hash) ||
+      (["#label", "#inside", "#formulas", "#pack"].includes(location.hash) ||
         (path.startsWith("/experience") &&
           experienceAnchors.includes(location.hash))) &&
       document.getElementById(location.hash.slice(1));
@@ -639,16 +641,18 @@ export function Motion() {
               scrub: 0.26,
             },
           });
-          gsap.from(".nextProduct img", {
-            rotation: -23,
-            yPercent: 60,
-            scrollTrigger: {
-              trigger: ".nextProduct",
-              start: "top bottom",
-              end: "bottom 80%",
-              scrub: true,
-            },
-          });
+          // A single-result filter ends with a collection link instead of a next carton.
+          if ($(".nextProduct img"))
+            gsap.from(".nextProduct img", {
+              rotation: -23,
+              yPercent: 60,
+              scrollTrigger: {
+                trigger: ".nextProduct",
+                start: "top bottom",
+                end: "bottom 80%",
+                scrub: true,
+              },
+            });
         }
         if ($(".brandStory")) {
           gsap.to(".tableScene", {

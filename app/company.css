@@ -466,14 +466,14 @@
 }
 .studioLink svg,
 .packNotes svg,
-.formulaShelf svg {
+.formulaOptions button svg {
   transition: transform 0.35s;
 }
 .studioLink svg {
   width: 0.8em;
   height: 0.8em;
 }
-:is(.studioLink, .packNotes a, .formulaShelf a):hover svg {
+:is(.studioLink, .packNotes a):hover svg {
   transform: translate(3px, -3px);
 }
 .dayPager {
@@ -682,42 +682,6 @@
 .formulaHeading h2 {
   font-size: clamp(56px, 7.1vw, 140px);
 }
-.formulaShelf {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 2.3vw;
-  margin: clamp(35px, 4.8vw, 88px) 0;
-}
-.formulaShelf a {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-}
-.boxPortrait {
-  width: 100%;
-  margin-bottom: 2vw;
-}
-.boxPortrait img {
-  width: 94%;
-  margin-inline: auto;
-  transform: rotate(7deg);
-  filter: drop-shadow(-0.53vw 0.9vw 0.58vw #6f311340);
-  transition: transform 0.6s cubic-bezier(0.23, 0.8, 0.35, 1);
-}
-.formulaShelf a:hover img {
-  transform: translateY(-4%) rotate(0);
-}
-.formulaShelf h3 {
-  font-size: clamp(32px, 3.1vw, 62px);
-  letter-spacing: -0.025em;
-}
-.formulaShelf span {
-  display: block;
-  font: italic 400 clamp(20px, 1.68vw, 33px)/1.3 var(--serif);
-  color: var(--clay);
-  margin-top: 0.16em;
-}
 .formulaQuestions details {
   border-bottom: 1px solid var(--line);
 }
@@ -789,7 +753,7 @@
   color: var(--clay);
 }
 @media (max-width: 1060px) {
-  .formulaShelf a > svg {
+  .formulaOptions button > svg {
     display: none;
   }
   .dayChapter {
@@ -855,33 +819,6 @@
     font-size: clamp(14px, 3.55vw, 21px);
     line-height: 1.25;
     padding: 0.62em 0;
-  }
-  .formulaShelf {
-    display: block;
-    margin: 25px 0 0;
-  }
-  .formulaShelf a {
-    flex-wrap: nowrap;
-    gap: 6vw;
-    justify-content: flex-start;
-    padding: 1.2em 0;
-    border-top: 1px solid var(--line);
-  }
-  .formulaShelf a > svg {
-    margin-left: auto;
-  }
-  .boxPortrait {
-    width: clamp(68px, 20vw, 112px);
-    margin-bottom: 0;
-  }
-  .boxPortrait img {
-    filter: drop-shadow(-2px 6px 3px #70351742);
-  }
-  .formulaShelf h3 {
-    font-size: clamp(34px, 7vw, 60px);
-  }
-  .formulaShelf span {
-    font-size: clamp(21px, 4.8vw, 32px);
   }
   .formulaHeading h2 {
     font-size: min(14.8vw, 95px);
@@ -1182,6 +1119,14 @@
   color: var(--wine);
   font-weight: 500;
 }
+@media (min-width: 1051px) and (min-height: 680px) and (aspect-ratio > 4/5) {
+  .inMotion .chapterProduct {
+    transition: top 0.32s ease;
+  }
+  body:has(.masthead[data-return]) .inMotion .chapterProduct {
+    top: calc(var(--nav) + 8px);
+  }
+}
 .chapterProduct:hover {
   text-decoration: underline;
   text-underline-offset: 0.35em;
@@ -1280,4 +1225,391 @@
       opacity: 0;
     }
   }
+}
+
+/* Goal index and an editorial flat lay share the selected carton. */
+.formulaPicker {
+  display: grid;
+  grid-template-columns: 46fr 48fr;
+  gap: 6%;
+  margin-block: clamp(36px, 4vw, 72px) clamp(64px, 7vw, 120px);
+  align-items: stretch;
+}
+.formulaOptions {
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  border-block: 1px solid var(--line);
+}
+.formulaOptions button {
+  display: grid;
+  grid-template-columns: clamp(46px, 4.6vw, 88px) auto 1fr 24px;
+  gap: 1.1vw;
+  align-items: center;
+  position: relative;
+  padding: 14px 0;
+  text-align: left;
+  transition: color 0.35s ease;
+}
+.formulaOptions button:not(:last-child) {
+  border-bottom: 1px solid var(--line);
+}
+.formulaOptions button:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--clay);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.48s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+.formulaOptions button[aria-pressed="true"]:after {
+  transform: scaleX(1);
+}
+.formulaOptions button:is([aria-pressed="true"], :hover) {
+  color: var(--clay);
+}
+.formulaOptions button svg {
+  opacity: 0;
+  translate: -8px 0;
+  transition:
+    opacity 0.36s,
+    translate 0.36s;
+}
+.formulaOptions button:is([aria-pressed="true"], :hover) svg {
+  opacity: 1;
+  translate: 0;
+}
+.goalFull {
+  font: 400 clamp(26px, 2.85vw, 58px)/1.07 var(--serif);
+  letter-spacing: -0.025em;
+}
+.goalShort {
+  display: none;
+}
+.goalProduct {
+  text-align: right;
+  font-size: clamp(14px, 1.05vw, 20px);
+}
+.boxPortrait img {
+  width: 83%;
+  margin: auto;
+  transform: rotate(-7deg);
+  filter: drop-shadow(1px 5px 3px #6f311338);
+  transition: transform 0.5s cubic-bezier(0.23, 0.8, 0.35, 1);
+}
+.formulaOptions button:is([aria-pressed="true"], :hover) img {
+  transform: rotate(0) translateY(-5%);
+}
+.formulaPreview {
+  display: flex;
+  flex-direction: column;
+}
+.stillLife {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f1e7d8;
+  min-height: clamp(310px, 26vw, 540px);
+}
+.stillLife:before,
+.stillLife:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.stillLife:before {
+  background-color: var(--tint);
+  opacity: 0.23;
+  transition: background-color 0.6s ease;
+}
+.stillLife:after {
+  background:
+    linear-gradient(
+      128deg,
+      #63433228 0%,
+      transparent 17%,
+      #fffef592 40%,
+      transparent 43%
+    ),
+    linear-gradient(
+      135deg,
+      transparent 47%,
+      #fffcf445 67%,
+      #71514219 68%,
+      transparent 85%
+    ),
+    radial-gradient(ellipse 83% 120% at 45% 50%, #fffaf37d, transparent);
+}
+.stillLife > a {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.stillObjects {
+  position: relative;
+  width: min(94%, 36vw, 714px);
+  aspect-ratio: 1.36;
+  display: block;
+}
+.stillCarton,
+.stillUnit,
+.stillObjects .amberSheet {
+  position: absolute;
+  height: auto;
+  transition: translate 0.62s cubic-bezier(0.23, 0.8, 0.35, 1);
+}
+.stillCarton {
+  width: 32%;
+  left: 15%;
+  top: 12%;
+  rotate: -12deg;
+  filter: drop-shadow(2px 4px 2px #33110233)
+    drop-shadow(12px 15px 10px #35161050);
+}
+.stillUnit {
+  width: 35%;
+  left: 48%;
+  top: 15%;
+  rotate: 15deg;
+  filter: drop-shadow(1px 2px 1px #30130736) drop-shadow(5px 8px 5px #43170742);
+}
+.stillUnit img {
+  width: 100%;
+  height: auto;
+}
+.stillObjects .amberSheet {
+  width: 22%;
+  left: 57%;
+  top: 65%;
+  rotate: -17deg;
+  filter: drop-shadow(4px 5px 2px #82300040);
+}
+.stillLife:hover .stillCarton {
+  translate: -1% -3%;
+}
+.stillLife:hover .stillUnit {
+  translate: 2% -4%;
+}
+.formulaCaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px 20px;
+  padding-top: 20px;
+}
+.formulaCaption > div {
+  flex: 1 1 245px;
+}
+.formulaCaption h3 {
+  font: 400 clamp(40px, 3.5vw, 68px)/1.05 var(--serif);
+}
+.formulaCaption h3 a,
+.formulaCaption > a {
+  display: inline-flex;
+  gap: 0.3em;
+  align-items: center;
+}
+.formulaCaption a:hover {
+  color: var(--clay);
+}
+.formulaCaption p {
+  min-height: 4.5em;
+  max-width: 42ch;
+  font-size: clamp(15px, 1.1vw, 20px);
+  line-height: 1.5;
+  margin-top: 8px;
+}
+.formulaCaption > a {
+  font-size: clamp(14px, 1vw, 18px);
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--line);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stillObjects > * {
+    animation: arrangeObjects 0.6s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+  }
+  .stillObjects > :nth-child(2) {
+    animation-delay: 0.045s;
+  }
+  .stillObjects > :last-child {
+    animation-delay: 0.09s;
+  }
+  @keyframes arrangeObjects {
+    from {
+      opacity: 0;
+      transform: translateY(14px) rotate(-6deg);
+    }
+  }
+}
+@media (max-width: 1060px) {
+  .formulaOptions button {
+    grid-template-columns: 52px auto 1fr;
+  }
+}
+@media (max-width: 920px) {
+  .formulaPicker {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .formulaOptions {
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: auto;
+    border-top: none;
+  }
+  .formulaOptions button {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    gap: 10px;
+    font-size: clamp(14px, 2.2vw, 19px);
+  }
+  .formulaOptions button:not(:last-child) {
+    border-bottom: none;
+  }
+  .goalFull,
+  .goalProduct {
+    display: none;
+  }
+  .goalShort {
+    display: block;
+  }
+  .boxPortrait img {
+    width: min(9vw, 66px);
+  }
+  .stillObjects {
+    width: min(93%, 570px);
+  }
+  .stillLife {
+    min-height: clamp(232px, 70vw, 440px);
+  }
+  .formulaCaption {
+    gap: 5px;
+  }
+  .formulaCaption p {
+    min-height: 0;
+  }
+}
+@media (scripting: none) {
+  .formulaPicker {
+    display: none;
+  }
+  .fallbackGoals {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    margin-block: 42px;
+  }
+}
+
+/* A shallow rim catches the same reflected colour as the cartons. */
+@media (min-width: 961px) and (aspect-ratio > 4/5) {
+  .studioPlinth {
+    position: absolute;
+    z-index: -1;
+    width: 115%;
+    left: -7.5%;
+    height: 21%;
+    top: 55%;
+    border-radius: 50%;
+    background:
+      linear-gradient(123deg, transparent 8%, #fffcf5a8 32%, transparent 65%),
+      radial-gradient(
+        closest-side at 50% 68%,
+        #eadacc 12%,
+        #f5e9dd 77%,
+        #f9f0e3 99%
+      );
+    border-block: 1px solid #fffaf0;
+    box-shadow:
+      0 2px 0 #9a785044,
+      0 5px 0 #f9eedf,
+      0 6px 0 #b79f8255,
+      0 14px 0 #f9eedf,
+      0 16px 2px #9d6a3814,
+      0 21px 29px #6732081a;
+    mask-image: linear-gradient(transparent, #000 33%);
+  }
+  .studioPlinth:before {
+    content: "";
+    position: absolute;
+    inset: 20% 6% 0;
+    background:
+      radial-gradient(ellipse 40% 33% at 50% 68%, #6b3e2226, transparent),
+      radial-gradient(ellipse 18% 28% at 50% 74%, currentColor, transparent);
+    opacity: 0.34;
+  }
+  .companyHero:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background: linear-gradient(
+      122deg,
+      transparent 8%,
+      #fffcf4a6 10%,
+      #fffdf484 14%,
+      transparent 16%,
+      transparent 73%,
+      #b397740f 77%,
+      transparent 80%
+    );
+    mask-image: linear-gradient(
+      transparent,
+      #000 14%,
+      #000 38%,
+      transparent 69%
+    );
+  }
+  .companyHero .shotControls button {
+    width: 52px;
+    height: 52px;
+    background: #fffcf461;
+  }
+  .companyHero .shotControls button:hover {
+    background: var(--merlot);
+  }
+  .companyHero .shotControls button svg {
+    transition: translate 0.4s ease-out;
+  }
+  .companyHero .shotControls button:first-child:hover svg {
+    translate: -3px 0;
+  }
+  .companyHero .shotControls button:last-child:hover svg {
+    translate: 3px 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .companyLead p {
+    max-width: 29ch;
+    margin-inline: auto;
+    text-wrap: balance;
+    line-height: 1.4;
+  }
+  .companyHero .boxPosition[data-slot="-1"],
+  .companyHero .boxPosition[data-slot="1"] {
+    --shift: calc(var(--side) * 106%);
+    --size: 0.69;
+    --angle: calc(var(--side) * -19deg);
+  }
+  .boxPosition .boxFlight { transition: opacity 420ms ease; }
+  .boxPosition:not([data-slot="0"]) .boxFlight {
+    opacity: calc(0.72 - var(--scatter, 0) * 1.45);
+  }
+  .companyHero .shotControls button { min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 760px) and (min-height: 710px) {
+  .companyReel { --carton: min(38vw, 17.8svh); }
+  .companyLead h1 { font-size: min(17vw, 9svh); }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .boxPosition .boxFlight { transition: none; }
 }

@@ -15,6 +15,7 @@ const routes = [
   ...products.map((p) => "products/" + p),
   "how-strips-work",
   "about",
+  "science",
   "ingredients",
   "faq",
   "privacy",
@@ -75,7 +76,7 @@ async function checkJoin(p, selector, width, height) {
   assert(delta <= 10, "Broad colour jump at " + selector + " on " + width);
 }
 
-async function company(p, reduced) {
+async function company(p, reduced, scripted = true) {
   assert.match(
     await p.locator("#companyTitle").textContent(),
     /Nutrition\s+in a strip/i,
@@ -94,14 +95,20 @@ async function company(p, reduced) {
   );
   assert.equal(await p.locator(".homeJump").innerText(), "Home");
   assert.equal(await p.locator(".dayChapter").count(), 3);
-  assert.equal(await p.locator(".formulaShelf a").count(), 5);
+  assert.equal(await p.locator(".formulaOptions button").count(), 5);
   assert.equal(await p.locator(".boxPosition").count(), 5);
   for (const slug of products) {
     const link = "/products/" + slug + "/";
     const box = p.locator('.boxPosition[href="' + link + '"]');
     await box.locator(".cartonFace img").evaluate((img) => img.decode());
     assert.equal(
-      await p.locator('.formulaShelf a[href="' + link + '"]').count(),
+      await p
+        .locator(
+          '.formulaOptions button img[src="/images/thumbnails/' +
+            slug +
+            '.webp"]',
+        )
+        .count(),
       1,
     );
   }
@@ -199,9 +206,44 @@ async function company(p, reduced) {
   }
   await scroll(p, ".companyClose");
   await p
-    .locator(".formulaShelf img")
+    .locator(".formulaOptions img")
     .first()
     .evaluate((i) => i.decode());
+  if (!scripted) {
+    for (const slug of products)
+      assert(
+        await p
+          .locator('.fallbackGoals a[href="/products/' + slug + '/"]')
+          .isVisible(),
+      );
+  } else
+    for (const slug of [...products, "visionz"]) {
+      const option = p
+        .locator(".formulaOptions button")
+        .filter({
+          has: p.locator('img[src="/images/thumbnails/' + slug + '.webp"]'),
+        });
+      await option.click();
+      await p
+        .locator('.formulaCaption h3 a[href="/products/' + slug + '/"]')
+        .waitFor();
+      await p.locator(".stillCarton").evaluate((img) => img.decode());
+      assert(
+        await p
+          .locator(".stillCarton")
+          .evaluate((img) => img.getBoundingClientRect().width > 40),
+        "collapsed preview for " + slug,
+      );
+      assert.equal(await option.getAttribute("aria-pressed"), "true");
+      assert.equal(
+        await p.locator(".formulaCaption>a").getAttribute("href"),
+        "/ingredients/?product=" + slug,
+      );
+      assert.equal(
+        await p.locator(".openOne").getAttribute("href"),
+        "/experience/?product=" + slug,
+      );
+    }
   await p.locator(".formulaQuestions summary").first().click();
   assert.equal(await p.locator(".formulaIndex a:visible").count(), 15);
   await p.locator(".formulaQuestions summary").first().click();
@@ -348,9 +390,9 @@ async function experience(p, width, height, reduced) {
   await p.waitForURL("**/products/visionz/");
   assert.equal(
     await p.locator(".invitation a").getAttribute("href"),
-    "/contact/?product=visionz",
+    "/compare/?left=visionz#ingredients",
   );
-  await p.locator("header>.outlineBtn").click();
+  await p.locator("main a[href='/contact/?product=visionz']").first().click();
   await p.waitForURL("**/contact/?product=visionz");
   await p.waitForFunction(
     () => document.querySelector("select")?.value === "Visionz",
@@ -525,6 +567,33 @@ async function visit(browser, width, height, reduced = false) {
         );
         await discovery(p);
       }
+      if (route === "science") {
+        await p.waitForSelector(".sciReel.painted");
+        assert.equal(await p.locator(".sciSources a").count(), 3);
+        if (reduced || height < 650 || width < 350) {
+          assert.equal(await p.locator(".sciSteps:visible").count(), 0);
+          assert.equal(await p.locator(".sciChapter:visible").count(), 3);
+        } else {
+          const stages = p.locator(".sciSteps button");
+          for (const stage of [1, 2, 0]) {
+            await stages.nth(stage).click();
+            await p.waitForSelector('.sciReel[data-stage="' + stage + '"]');
+            await p.waitForTimeout(650);
+            assert.equal(
+              await stages.nth(stage).getAttribute("aria-current"),
+              "step",
+            );
+            assert.equal(await p.locator(".sciChapter.isCurrent").count(), 1);
+            assert(
+              await p
+                .locator(".sciSteps")
+                .evaluate(
+                  (el) => el.getBoundingClientRect().bottom <= innerHeight + 1,
+                ),
+            );
+          }
+        }
+      }
       if (route === "about") {
         assert.equal(await p.locator(".emblems").count(), 0);
         assert.equal(await p.locator(".paperLayer").count(), 10);
@@ -601,7 +670,7 @@ async function fallbacks(browser) {
     viewport: { width: 360, height: 800 },
   });
   await go(p, "");
-  await company(p, true);
+  await company(p, true, false);
   await go(p, "experience");
   assert(await p.locator(".shopLink").isVisible());
   assert.equal(await p.locator(".productIndex a").count(), 5);

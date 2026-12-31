@@ -4,11 +4,30 @@
   min-height: calc(96svh - var(--nav));
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  background:
-    radial-gradient(ellipse at 25% 48%, #48111c, transparent 48%),
-    radial-gradient(ellipse at 84% 54%, #142825, transparent 45%), var(--wine);
-  padding: 4svh 4vw 8svh;
+  background: var(--wine);
+  padding: clamp(24px, 4svh, 64px) 4vw 8svh;
+}
+.compareHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin: 0 auto;
+  width: min(100%, 1860px);
+  border-bottom: 1px solid #e7b79a4a;
+  padding-bottom: clamp(20px, 2.5vw, 44px);
+}
+.compareHeading h1 {
+  font-size: clamp(50px, 6.2vw, 114px);
+}
+.compareHeading em {
+  color: var(--gold);
+}
+@media (max-width: 900px), (max-aspect-ratio: 4/5) {
+  .compareHeading {
+    flex-direction: column;
+    gap: 16px;
+  }
 }
 .compareModes,
 .viewerTools,
@@ -24,6 +43,8 @@
   padding: 5px;
 }
 .compareModes button {
+  min-height: 44px;
+  white-space: nowrap;
   padding: 0.84em 2.1em;
   font-size: clamp(14px, 1.1vw, 19px);
   border-radius: 99px;
@@ -45,8 +66,8 @@
 }
 .duet {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-block: clamp(40px, 8svh, 110px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: clamp(24px, 4svh, 64px);
   position: relative;
   max-width: 1860px;
   width: 100%;
@@ -69,7 +90,7 @@
 .compareItem:first-child {
   padding-left: 0;
 }
-.compareItem:last-child {
+.compareItem:last-of-type {
   padding-right: 0;
 }
 .compareArt {
@@ -80,13 +101,13 @@
 .compareArt img {
   width: 85%;
   margin: auto;
-  transform: rotate(10deg);
+  transform: rotate(var(--angle));
   filter: drop-shadow(2px 20px 23px #09030699);
   transition: transform 0.66s cubic-bezier(0.12, 0.68, 0.31, 1);
   animation: foilIn 0.9s ease both;
 }
 .compareArt:is(:hover, :focus-visible) img {
-  transform: rotate(3deg) scale(1.04);
+  transform: rotate(0deg) scale(1.04);
 }
 @keyframes foilIn {
   from {
@@ -102,13 +123,8 @@
   pointer-events: none;
 }
 .compareArt:before {
-  inset: 24% -18% -13% -20%;
-  background: url("/images/ambrosia.webp") center / cover;
-  mask-image: radial-gradient(ellipse at center, black 0%, transparent 72%);
-  transform: rotate(48deg);
-}
-.compareItem:last-child .compareArt:before {
-  filter: hue-rotate(126deg) saturate(0.64);
+  inset: -50%;
+  background: radial-gradient(ellipse closest-side, var(--base), transparent);
 }
 .compareArt:after {
   inset: 88% -11% -22%;
@@ -141,7 +157,7 @@
 }
 .compareWords dl {
   font-size: clamp(14px, 1.08vw, 20px);
-  min-height: 13.6em;
+  min-height: 10.05em;
   animation: up 0.43s ease;
 }
 .compareWords dl div {
@@ -316,7 +332,7 @@ body:has(dialog[open]) {
   }
   .compareModes button {
     font-size: clamp(12px, 3.25vw, 16px);
-    padding: 0.82em 1.25em;
+    padding: 0.82em min(1.25em, 3.6vw);
   }
   .compareWords h2 {
     font-size: clamp(37px, 10vw, 66px);
@@ -358,7 +374,7 @@ body:has(dialog[open]) {
 }
 @media (max-width: 374px) {
   .compareModes button {
-    padding: 0.82em 0.87em;
+    padding: 0.82em 0.73em;
   }
   .detailActions .btn,
   .detailActions .inspect {
@@ -368,7 +384,7 @@ body:has(dialog[open]) {
     gap: 0.8em;
   }
   .compareWords dl div {
-    min-height: 6.1em;
+    min-height: 5em;
   }
 }
 @media (scripting: none) {
@@ -439,20 +455,61 @@ html:has(#label:target, #inside:target, .questions details:target) {
 }
 
 .pairPicker {
-  display: flex;
-  gap: clamp(12px, 3vw, 38px);
-  margin: 1.25rem auto 0;
+  margin: clamp(20px, 3svh, 40px) auto 0;
+  width: min(100%, 1860px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
 }
-.pairPicker select {
-  width: clamp(118px, 30vw, 175px);
-  padding: 0.7em 1em;
-  border: 1px solid #e7b79a77;
-  border-radius: 0.55rem;
+.stripSelector {
+  position: relative;
+  width: min(calc(100% - 2vw), 208px);
+  font-size: clamp(16px, 1.2vw, 21px);
+}
+.stripSelector svg {
+  position: absolute;
+  pointer-events: none;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--tone);
+}
+.stripSelector .seal {
+  left: clamp(8px, 1.4vw, 20px);
+}
+.stripSelector svg:last-child {
+  right: clamp(8px, 1.4vw, 18px);
+}
+.stripSelector select {
+  color-scheme: dark;
+  width: 100%;
+  padding: 10px 32px;
+  min-height: 48px;
+  appearance: none;
+  background: transparent;
+  text-align: center;
+  text-align-last: center;
+  border: 1px solid #e7b79a66;
+  border-radius: 4px;
+  font: inherit;
+  color: var(--paper);
+  cursor: pointer;
+  transition: border-color 0.24s;
+}
+.stripSelector select:hover {
+  border-color: var(--tone);
+}
+.stripSelector option {
   background: var(--wine);
   color: var(--paper);
-  font: inherit;
-  cursor: pointer;
-  color-scheme: dark;
+}
+@media (forced-colors: active) {
+  .stripSelector select {
+    appearance: auto;
+    padding-inline: 8px;
+  }
+  .stripSelector svg {
+    display: none;
+  }
 }
 .compareWords,
 .compareItem {
@@ -468,10 +525,36 @@ html:has(#label:target, #inside:target, .questions details:target) {
   }
 }
 
-.compareNote .bothList {
+.ingredientMatrix .matrixHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 24px;
+  padding: 12px 0;
+  border-top: 1px solid #edd7aa36;
+}
+.matrixHeading p {
+  margin: 0;
   color: var(--paper);
-  font-weight: 550;
-  margin-bottom: 0.44em;
+}
+.matrixHeading div {
+  display: flex;
+  gap: 24px;
+}
+.matrixHeading button {
+  min-height: 44px;
+  font-weight: 500;
+}
+.matrixHeading button:is(:hover, [aria-pressed="true"]) {
+  text-decoration: underline;
+  text-underline-offset: 0.42em;
+  color: var(--gold);
+}
+@media (min-width: 800px) {
+  .matrixHeading div {
+    margin-left: auto;
+  }
 }
 .sharePair {
   margin: 1.05em auto 0;
@@ -540,6 +623,38 @@ html:has(#label:target, #inside:target, .questions details:target) {
 .ingredientMatrix thead th {
   color: var(--gold);
 }
+.ingredientMatrix thead th:first-child {
+  width: 39%;
+}
+.ingredientMatrix td {
+  font-variant-numeric: tabular-nums;
+}
+.ingredientMatrix small {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.ingredientMatrix .ingredientLink {
+  max-width: 100%;
+}
+.ingredientMatrix .ingredientLink:hover {
+  color: var(--gold);
+}
+.comparison .commonLabel {
+  margin-top: 1em;
+}
+@media (max-width: 500px) {
+  .withMatrix .compareWords > p {
+    margin-top: 0;
+  }
+  .withMatrix .inspect {
+    margin-top: 0;
+  }
+  .withMatrix .ingredientMatrix {
+    margin-top: 0.5em;
+  }
+}
+
 .ingredientMatrix thead th + th {
   text-align: center;
 }
@@ -547,7 +662,7 @@ html:has(#label:target, #inside:target, .questions details:target) {
   display: inline-flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 38px;
+  min-height: 44px;
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-color: #e8be9991;
@@ -556,7 +671,7 @@ html:has(#label:target, #inside:target, .questions details:target) {
   background: #f8deab13;
   color: #ffe4b6;
 }
-.ingredientMatrix p {
+.ingredientMatrix > p {
   font-size: 0.94em;
   color: #e3c9bf;
   margin-top: 1em;

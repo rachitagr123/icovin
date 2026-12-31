@@ -1,3 +1,5 @@
+import { QuickGuide } from "../learning";
+import { CollectionSelection } from "../selection";
 import { pageMeta } from "../site";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -7,9 +9,10 @@ import { questions } from "../questions";
 import { Instructions, Labels } from "../shared";
 import { ContactForm } from "../contact-form";
 import "../editorial.css";
+import "../trust.css";
 
 const names: Record<string, string> = {
-  "how-strips-work": "How strips work",
+  "how-strips-work": "How it works",
   about: "Our story",
   ingredients: "Ingredient guide",
   faq: "FAQ",
@@ -49,8 +52,8 @@ const legal = {
       "The enquiry form keeps your draft on the open page. Nothing is submitted or saved to a database. Your browser might remember form entries through autofill. Please leave out personal health information.",
     ],
     [
-      "Before launch",
-      "Operator contact information, hosting logs, retention, data processors and procedures for privacy requests still need review.",
+      "Privacy requests",
+      "We have yet to confirm the operator’s contact details, the handling of hosting logs, retention periods and service providers. This preview cannot accept privacy requests.",
     ],
   ],
   terms: [
@@ -63,8 +66,8 @@ const legal = {
       "Information here is incomplete. It cannot guide personal use or replace a final label or professional advice.",
     ],
     [
-      "Before launch",
-      "The operator’s details, contact channel and dispute process remain to be confirmed.",
+      "Operator and enquiries",
+      "The site operator’s details, contact channel and dispute process await confirmation. A draft prepared in this preview stays on your device. It does not reach the operator.",
     ],
   ],
 };
@@ -74,17 +77,7 @@ function Format() {
     <>
       <section className="intro narrative format">
         <div className="wrap">
-          <div className="narrativeWords">
-            <h1>How strips work</h1>
-            <p>
-              An oral thin film is a small sheet that dissolves on your tongue.
-              Follow a single strip from the moment you take it out of its
-              sachet.
-            </p>
-            <a href="#how" className="btn">
-              See the steps <ArrowDown size={18} aria-hidden="true" />
-            </a>
-          </div>
+          <QuickGuide />
           <figure>
             <img
               src="/images/step2.webp"
@@ -97,11 +90,26 @@ function Format() {
           <small>Concept render</small>
         </div>
       </section>
-      <Instructions />
+      <CollectionSelection>
+        <Instructions />
+      </CollectionSelection>
       <Labels />
     </>
   );
 }
+const topics = [
+  {
+    title: "Using a strip",
+    anchor: "using",
+    ids: ["format", "box", "frequency"],
+  },
+  {
+    title: "Ingredients and labels",
+    anchor: "facts",
+    ids: ["guide", "ingredients", "labels", "artwork"],
+  },
+  { title: "Getting help", anchor: "help", ids: ["range", "enquiry"] },
+];
 function Questions() {
   return (
     <section className="reading folio questions">
@@ -111,23 +119,38 @@ function Questions() {
             Questions <br />
             <span>&amp;</span> answers
           </h1>
+          <nav aria-label="Help topics" className="topicLinks">
+            {topics.map(({ title, anchor }) => (
+              <a href={"#" + anchor} key={anchor}>
+                {title}
+                <ArrowDown size={16} aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
         </div>
         <div className="answerList">
-          {questions.map(({ id, question, answer, link }) => (
-            <details id={id} key={id}>
-              <summary>
-                {question}
-                <ChevronDown aria-hidden="true" />
-              </summary>
-              <div>
-                <p>{answer}</p>
-                {link && (
-                  <a className="folioLink" href={link[0]}>
-                    {link[1]} <ArrowUpRight />
-                  </a>
-                )}
-              </div>
-            </details>
+          {topics.map(({ title, anchor, ids }) => (
+            <section key={anchor} id={anchor} className="helpTopic">
+              <h2>{title}</h2>
+              {questions
+                .filter((q) => ids.includes(q.id))
+                .map(({ id, question, answer, link }) => (
+                  <details id={id} key={id}>
+                    <summary>
+                      {question}
+                      <ChevronDown aria-hidden="true" />
+                    </summary>
+                    <div>
+                      <p>{answer}</p>
+                      {link && (
+                        <a className="folioLink" href={link[0]}>
+                          {link[1]} <ArrowUpRight />
+                        </a>
+                      )}
+                    </div>
+                  </details>
+                ))}
+            </section>
           ))}
         </div>
       </div>
@@ -153,6 +176,9 @@ function Policy({ info }: { info: keyof typeof legal }) {
               <p>{text}</p>
             </section>
           ))}
+          <a href="/faq/#enquiry" className="folioLink">
+            How enquiry drafts work <ArrowRight aria-hidden="true" />
+          </a>
         </div>
       </div>
     </article>

@@ -26,7 +26,7 @@ export const questions = [
     question: "What’s in a box?",
     answer:
       "Each sealed sachet holds one strip. Snooz, Visionz and Wingz come in boxes of 30. Twelvz contains 10. The Sparkz box count is pending.",
-    link: ["/how-strips-work/", "How strips work"],
+    link: ["/products/#label", "See details for each box"],
   },
   {
     id: "labels",
@@ -46,7 +46,7 @@ export const questions = [
     question: "Is this the final packaging?",
     answer:
       "The collection shows our box fronts. The sachets and loose strips are illustrations.",
-    link: ["/about/#designs", "Why we chose strips"],
+    link: ["/products/", "Choose a box to inspect"],
   },
   {
     id: "guide",
@@ -60,6 +60,6 @@ export const questions = [
     question: "Where does my enquiry go?",
     answer:
       "Your draft stays on the open page. You can copy the text for later. The form cannot send messages yet, so please leave out personal health details.",
-    link: ["/contact/", "Prepare an enquiry"],
+    link: ["/contact/", "Prepare a draft"],
   },
 ];

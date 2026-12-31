@@ -13,6 +13,7 @@ export function pageMeta(
   const images = [image];
   return {
     title: { absolute: headline },
+    alternates: { canonical: site + path },
     description,
     openGraph: {
       type: "website" as const,

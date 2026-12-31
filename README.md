@@ -2,13 +2,31 @@
 
 Icovin is a static product catalogue for five dissolving supplement strips. Visitors can open a box on scroll, explore a single strip and compare ingredients. The site is a design preview. Enquiries stay on the device.
 
+**Inside the strip** at `/science/` uses an interactive illustration to explain dry film, hydration and release. Scroll or choose a stage. Reduced motion and short screens show a reading layout. The linked reviews cover the format in general. They do not establish absorption rates for Icovin products.
+
+## Mobile and desktop updates
+
+- On phones up to 760px wide, Help moves into the Support menu. Home, search and the menu retain 44px touch targets.
+- The carousel brings the selected carton forward and softens the neighbouring boxes. Scroll animations and reduced-motion layouts remain available.
+- Collection filters wrap into two rows on phones. The mobile pass left the desktop homepage visually unchanged at 1440 × 900.
+- Release checks covered 18 routes, 1,333 local links and assets, Chromium and WebKit browser tests, and an axe scan including the open search dialog.
+
 ## Catalogue and ingredient guide
 
 The 15 requested improvements are tracked in [Progress](PROGRESS.md). The preview uses owner-supplied front panels and illustrative sachets. [Content sources](CONTENT.md) lists what still needs confirmation.
 
 Try **Energy & focus** in Collection, open Sparkz and return using **Collection**. The URL keeps the filter. Search for “energy strips” to reach the same product directly. Compare Wingz with Twelvz to see how the matrix shows two forms of label information for vitamin B12.
 
-**Our story** follows two cousins from a conversation over chai to a paper prototype. The origin story, dialogue and personal details are fictional placeholders. Replace these passages in `app/[info]/about.tsx` with the owner’s account before publishing. The kitchen-table illustration uses CSS, SVG and the local sachet artwork. The closing note links to the [ingredient guide](app/[info]/guide.tsx) at `/ingredients/`. The guide uses the same product data, ingredient explanations and references as the individual boxes. Try B12, AB-Fortis or a product name.
+**Our story** explains why the sachets are individually sealed. Its kitchen-table illustration uses CSS, SVG and local packaging artwork. The scene illustrates the format. It makes no claims about the founders. Add verified history and manufacturing details in [CompanyRecord](app/[info]/company-record.tsx).
+
+## Desktop refinements
+
+- On Home, scroll from the five cartons to **Find your strip**. Select a goal to change the product preview, ingredients link and comparison. The same box stays selected when scrolling back to the top.
+- Open the menu beside **How it works** for the sachet animation or **Inside the strip**. On a long page, scroll up to bring the desktop navigation back.
+- Select any step in **How it works** to see the illustration. In **Inside the strip**, follow the three stages, then switch between all five box fronts.
+- The ingredient guide follows the printed order for a selected box. The address `/ingredients/?product=wingz#iron` opens the corresponding entry.
+- Search for “Wingz vs Twelvz” to compare the two boxes. **In both** and **In one only** filter the ingredient list. Copying a comparison link preserves the selected pair and filter.
+- The source of truth for packaging facts is [app/data.ts](app/data.ts). For unconfirmed quantities and the limits of the artwork, see [CONTENT.md](CONTENT.md).
 
 ## What changed since [03efdff](https://github.com/rachitagr123/icovin/commit/03efdffd5b64e87d8425a9d725ee684a51d544c3)
 
@@ -54,20 +72,20 @@ See [20 corrections and 15 improvements](STUDIO-REVIEW.md) for this release. On 
 
 ## Walkthrough
 
-- Open **See how it works** from Home. Switch products in the strip experience by swiping or using the arrow keys on the selector. Each one has its own headline, colour, setting and movement.
-- **Unwrap the strip** takes you through the tear to the amber film. Continue scrolling to erode it into five streams or reverse to see the foil close. **Explore collection** bypasses the scene and goes to the same selection.
+- Open **Watch Visionz open** from Home. Switch products in the strip experience by swiping or using the arrow keys on the selector. Each one has its own headline, colour, setting and movement.
+- **Unwrap the strip** takes you through the tear to the amber film. Continue scrolling to erode it into five streams or reverse to see the foil close. **Skip to collection** bypasses the scene and goes to the same selection.
 - In the animated collection, choose a side pack to bring it forward. Open the centre pack or follow any name in the comparison index. Each product shows its ingredients on interactive layers.
 - Choose **Collection** for all five products. Filter by goal, blends or single nutrient. **Compare** lets you choose any two strips and share the resulting link.
 - Click the magnifying glass or press Ctrl+K or Command+K. Try “L-theanine” to open Snooz with the matching layer lit. Choose any ingredient to highlight its layer. Choose it again to see all three together. Search for “ingredient guide” to open the complete directory. Results are local. The search field sends no requests.
 - **Our story** explains the choice of format. Open each section of **Why strips?** to explore the Twelvz sachets, film and box.
 - Scroll through **The ritual** or select a step. **Label details** skips to the available facts and the list of missing information.
-- **Enquire** and **Get in touch** on a product page open a local draft with that product selected. The draft can be copied. The form sends nothing. The demo has no live ordering, prescription, payment or admin integration.
+- **Draft a question** in the product label opens a local draft with that product selected. The draft can be copied. The form sends nothing. The demo has no live ordering, prescription, payment or admin integration.
 
-The 16 content routes include Home, the strip experience, the collection, comparison, five individual products, How strips work, Our story, the ingredient guide, FAQ, Contact and two draft policies. There is also a custom 404.
+The 17 content routes include Home, the strip experience, the collection, comparison, five individual products, How it works, Inside the strip, Our story, the ingredient guide, FAQ, Contact and two draft policies. There is also a custom 404.
 
 ## Maintaining the visual system
 
-The homepage pairs ivory with wine text. The interior pages use dark cherry backgrounds. The header uses the supplied packaging mark in deep green. Use `node assets/icons.mjs` to refresh the browser icons. Run `node assets/share.cjs` with Playwright and the local preview running to capture the five-box share card. Rebuild afterwards. Visuals illustrate the format and do not establish dimensions, colour, dissolution time or ingredient structure.
+The homepage pairs ivory with wine text. Product pages, comparisons and the animated experience use darker studio lighting. The header uses the supplied packaging mark in deep green. Use `node assets/icons.mjs` to refresh the browser icons. Run `node assets/share.cjs` with Playwright and the local preview running to capture the five-box share card. Rebuild afterwards. Visuals illustrate the format and do not establish dimensions, colour, dissolution time or ingredient structure.
 
 - Edit product content and the five stream colours in [app/data.ts](app/data.ts). Artwork filenames match the slugs. The shader and collection both read the same stream colours. The scene is composed for five products.
 - Keep the shared edge colours in [app/style.css](app/style.css). The surrounding fields in [app/story.css](app/story.css) and [app/range.css](app/range.css) fade back to these values.
@@ -76,7 +94,7 @@ The homepage pairs ivory with wine text. The interior pages use dark cherry back
 
 ## Validation
 
-Run `node verify.mjs` from the project directory to check 17 exported pages, local links and files, headings, anchors and the absence of noindex directives. This check runs without a server or packages.
+Run `node verify.mjs` from the project directory to check 18 exported pages, canonical URLs, local links and files, headings, anchors and the absence of noindex directives. This check runs without a server or packages.
 
 The optional [browser checks](checks/browser.cjs) use Playwright 1.66.1, its Chromium installation and axe-core 4.14.1. The separate [WebKit check](checks/webkit.cjs) uses Playwright WebKit. Set WEBKIT_PATH if the installed executable is outside its default location. These QA packages are separate from the app. With the preview running, set `NODE_PATH` to the directory containing the installed packages if they are external to this project. Match `PORT` to the preview server in the test shell. Set `SCREENSHOT_DIR` to write fresh captures separately from the archive.
 
@@ -88,7 +106,7 @@ node checks/studio.cjs
 node checks/journey.cjs
 ```
 
-The first command saves Home, Snooz and chapter boundaries under `outputs/screenshots`. It checks 17 routes at 360, 768 and 1440 CSS pixels, document overflow, browser errors, HTTP status including the expected 404, local requests, menu dismissal, focus after unwrapping, arrow-key selection, swiping, comparison, label panels, FAQ and the product enquiry journey. It also checks small landscape screens, reduced motion, static content without JavaScript, a touch journey without WebGL and the rendered colour changes at two section boundaries. The second command scans 17 routes and the open search dialog in reduced motion using axe-core’s wcag2a, wcag2aa and wcag21aa rule tags. The third checks 17 routes at 390 and 1280 pixels in WebKit, including a mobile touch journey. It saves captures for visual review under outputs/screenshots/webkit.
+The first command saves Home, Snooz and chapter boundaries under `outputs/screenshots`. It checks 18 routes at 360, 768 and 1440 CSS pixels, document overflow, browser errors, HTTP status including the expected 404, local requests, menu dismissal, focus after unwrapping, arrow-key selection, swiping, comparison, label panels, FAQ and the product enquiry journey. It also checks small landscape screens, reduced motion, static content without JavaScript, a touch journey without WebGL and the rendered colour changes at two section boundaries. The second command scans 18 routes and the open search dialog in reduced motion using axe-core’s wcag2a, wcag2aa and wcag21aa rule tags. The third checks 18 routes at 390 and 1280 pixels in WebKit, including a mobile touch journey. It saves captures for visual review under outputs/screenshots/webkit.
 
 The fifth command tests catalogue discovery, ingredient comparisons, source links, guide filters, empty search recovery and navigation to a specific product ingredient. Set `BROWSER=webkit` with a matching `BROWSER_PATH` to run this journey in WebKit.
 

@@ -1,3 +1,4 @@
+import { FilmExit } from "../learning";
 import { pageMeta } from "../site";
 import { PairStudy } from "./pair";
 import { CollectionSelection } from "../selection";
@@ -14,11 +15,13 @@ export default function Experience() {
     <>
       <CollectionSelection>
         <Opening />
+        <FilmExit />
         <Range />
         <Instructions defer />
         <PairStudy />
+        <Labels />
+        <FilmExit />
       </CollectionSelection>
-      <Labels />
     </>
   );
 }

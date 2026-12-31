@@ -3,7 +3,8 @@ import { StripArt } from "./strip-art";
 import { FoilFinish } from "./objects";
 import { finishes } from "./finishes";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useStrip, selectStrip } from "./strip-route";
+import { useState, type CSSProperties } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -57,20 +58,10 @@ function Carton({ p }: { p: Product }) {
 }
 
 export function Studio() {
-  const [center, setCenter] = useState(0);
-
-  useEffect(() => {
-    const slug = new URLSearchParams(location.search).get("product");
-    const n = lineup.findIndex((p) => p.slug === slug);
-    if (n >= 0) setCenter(n);
-  }, []);
+  const current = useStrip() ?? lineup[0];
+  const center = lineup.indexOf(current);
   function turn(delta: number) {
-    const n = (center + delta + lineup.length) % lineup.length;
-    setCenter(n);
-    const url = new URL(location.href);
-    url.searchParams.set("product", lineup[n].slug);
-    url.hash = "";
-    history.replaceState(history.state, "", url);
+    selectStrip(lineup[(center + delta + lineup.length) % lineup.length].slug);
   }
   const swipe = useSwipe(turn);
   const active = lineup[center];
@@ -110,7 +101,9 @@ export function Studio() {
               className="stageLight"
               style={{ color: finishes[active.slug].reflection }}
               aria-hidden="true"
-            />
+            >
+              <span className="studioPlinth" />
+            </div>
             <div className="turntable" {...swipe}>
               <div className="boxOrigin">
                 <div className="dolly">
@@ -172,26 +165,36 @@ export function Studio() {
               </div>
             </div>
             <div className="shotControls">
-              <button aria-label="Previous box" onClick={() => turn(-1)}>
+              <button
+                aria-label="Previous box"
+                title={
+                  lineup[(center + lineup.length - 1) % lineup.length].name
+                }
+                onClick={() => turn(-1)}
+              >
                 <ArrowLeft size={22} />
               </button>
               <span className="sr-only" aria-live="polite" aria-atomic="true">
                 {active.name}, {active.goal}. {center + 1} of 5
               </span>
-              <button aria-label="Next box" onClick={() => turn(1)}>
+              <button
+                aria-label="Next box"
+                title={lineup[(center + 1) % lineup.length].name}
+                onClick={() => turn(1)}
+              >
                 <ArrowRight size={22} />
               </button>
             </div>
           </div>
           <div className="stripActions">
             <a className="btn" href="/products/">
-              Explore our strips <ArrowUpRight size={19} aria-hidden="true" />
+              View collection <ArrowUpRight size={19} aria-hidden="true" />
             </a>
             <a className="openOne" href={"/experience/?product=" + active.slug}>
               <span>
                 <Play size={14} fill="currentColor" aria-hidden="true" />
               </span>
-              See how it works
+              Watch {active.name} open
             </a>
           </div>
           <a className="purposeLink" href="#purpose">
@@ -306,7 +309,7 @@ const chapters = [
   },
   {
     id: "format",
-    name: "How it works",
+    name: "How to use",
     title: ["Let it", "dissolve."],
     copy: "Open the sachet with dry hands. Lift out the strip and place it on your tongue. It dissolves without water.",
     href: "/how-strips-work/",
@@ -360,7 +363,9 @@ function Story({ p }: { p: Product }) {
               href={
                 id === "ambition"
                   ? "/compare/?left=" + p.slug + "#ingredients"
-                  : href
+                  : id === "format"
+                    ? href + "?product=" + p.slug
+                    : href
               }
             >
               {link} <ArrowUpRight aria-hidden="true" />

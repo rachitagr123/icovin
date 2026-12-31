@@ -12,7 +12,7 @@ const pages = files.filter(
       !path.startsWith("_") &&
       !path.startsWith("404/")),
 );
-assert.equal(pages.length, 17, "Expected all 16 content pages and a 404");
+assert.equal(pages.length, 18, "Expected all 17 content pages and a 404");
 const ledger = readFileSync(new URL("./CONTENT.md", import.meta.url), "utf8");
 let count = 0;
 for (const path of pages) {
@@ -30,8 +30,20 @@ for (const path of pages) {
     path === "404.html" || !html.includes("noindex"),
     path + " blocks search engines with noindex",
   );
+  const canonical = /<link rel="canonical" href="([^"]+)"\s*\/?>/;
+  if (path !== "404.html") {
+    const base = (process.env.SITE_URL || "https://icovin.in").replace(
+      /\/$/,
+      "",
+    );
+    assert.equal(
+      html.match(canonical)?.[1],
+      base + page.pathname,
+      path + " canonical URL",
+    );
+  }
   const references = Array.from(
-    html.matchAll(/ (?:href|src)="([^"]+)"/g),
+    html.replace(canonical, "").matchAll(/ (?:href|src)="([^"]+)"/g),
     (m) => m[1],
   );
   // Responsive artwork has multiple local candidates per image.
@@ -42,9 +54,9 @@ for (const path of pages) {
   }
   for (const ref of references) {
     const url = new URL(ref, page);
-    // The ingredient directory links out only to references in the source ledger.
+    // Educational pages link out only to references in the source ledger.
     if (
-      path === "ingredients/index.html" &&
+      ["ingredients/index.html", "science/index.html"].includes(path) &&
       url.protocol === "https:" &&
       html.includes('<a href="' + ref + '"') &&
       ledger.includes("(" + ref + ")")

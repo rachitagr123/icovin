@@ -1,0 +1,202 @@
+/* The heading and description straddle the same moving carton on small screens. */
+.detail .productTop {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-block: calc(var(--nav) + 2vw) 5vw;
+}
+.detail .productTop > .copy {
+  width: min(38vw, 650px);
+}
+.productBrowse,
+.stripStepper,
+.stripStepper a,
+.detail .watchStrip {
+  display: flex;
+  align-items: center;
+}
+.productBrowse {
+  justify-content: space-between;
+  border-bottom: 1px solid #ffe8cd42;
+  padding-bottom: 4px;
+  font-size: clamp(14px, 1.1vw, 19px);
+}
+.productBrowse .back {
+  margin: 0;
+  font-size: inherit;
+}
+.stripStepper {
+  font-size: 0.94em;
+  font-variant-numeric: tabular-nums;
+}
+.stripStepper > span {
+  color: var(--tone);
+}
+.stripStepper a {
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+}
+.stripStepper a:last-child {
+  justify-content: flex-end;
+}
+.detail .productTop .copy h1 {
+  margin: 0.17em 0 0.08em;
+  font-size: min(11.2vw, 16svh);
+}
+.detail .productTop .productSummary p {
+  margin: 1.2em 0;
+  max-width: 37ch;
+}
+.detail .packPaths {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  border-block: 1px solid #ffe8cd42;
+  padding-block: 3px;
+  margin-bottom: clamp(20px, 2.1vw, 32px);
+  font-size: clamp(14px, 1.08vw, 19px);
+}
+.detail .packPaths a {
+  gap: 6px;
+  text-decoration: none;
+  color: var(--tone);
+}
+.detail .packPaths a:hover,
+.detail .amountNote a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.detail .watchStrip {
+  gap: 8px;
+  min-height: 44px;
+  font-size: clamp(14px, 1.14vw, 19px);
+  font-weight: 500;
+}
+.detail .detailActions {
+  gap: 8px clamp(16px, 2.2vw, 40px);
+}
+.detail .detailActions .btn:hover svg {
+  transform: translateY(15%);
+}
+.detail :is(.watchStrip, .productBrowse a):hover {
+  color: var(--tone);
+}
+.detail .productTop .rig {
+  text-align: center;
+  top: 51%;
+  flex: none;
+  min-height: 0;
+}
+@media (min-width: 761px) and (aspect-ratio > 4/5) {
+  .detail .productTop .rig {
+    left: 72%;
+    width: min(33vw, 46svh);
+  }
+  .detail .looseStrip {
+    left: -26%;
+  }
+}
+/* Extend the viewer trigger across the carton, leaving the tilt and strip untouched. */
+.detail .rig .inspect {
+  position: static;
+  margin-top: max(3svh, 18px);
+  font-size: clamp(14px, 1.12vw, 18px);
+  cursor: zoom-in;
+  color: var(--paper);
+}
+.detail .rig .inspect::before {
+  content: "";
+  position: absolute;
+  inset: 0 9%;
+  z-index: 3;
+}
+.detail .rig .inspect:is(:hover, :focus-visible),
+.detail .labelledFilm h2 em {
+  color: var(--tone);
+}
+.detail .ingredientRoutes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.2em;
+}
+.detail .ingredientRoutes a {
+  margin-left: 0;
+  min-height: 44px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stripStepper a svg,
+  .detail .inspect svg {
+    transition: transform 0.32s ease-out;
+  }
+  .stripStepper a:first-child:hover svg {
+    transform: translateX(-4px);
+  }
+  .stripStepper a:last-child:hover svg {
+    transform: translateX(4px);
+  }
+  .detail .inspect:hover svg {
+    transform: scale(1.14);
+  }
+}
+@media (max-width: 960px) {
+  .detail .detailActions .btn {
+    padding: 1em 1.12em;
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .detail .productTop {
+    align-items: center;
+    padding-block: var(--nav) 40px;
+    text-align: center;
+  }
+  .detail .productTop > .copy {
+    width: min(100%, 480px);
+  }
+  .detail .productTop .copy h1 {
+    font-size: min(21vw, 10svh);
+    margin: 12px 0 4px;
+  }
+  .detail .productTop .goal {
+    justify-content: center;
+    font-size: clamp(23px, 6.6vw, 32px);
+  }
+  .detail .productTop .rig {
+    top: auto;
+    left: auto;
+    position: relative;
+    translate: none;
+    margin: clamp(20px, 3.5svh, 40px) auto 64px;
+    width: min(55vw, 27svh);
+  }
+  .detail .rig .inspect {
+    margin-top: 12px;
+    white-space: nowrap;
+  }
+  .detail .productTop .productSummary p {
+    margin: 8px auto 16px;
+    text-wrap: balance;
+  }
+  .detail .packPaths {
+    padding-block: 0;
+    margin-bottom: 18px;
+    font-size: clamp(13px, 3.6vw, 16px);
+  }
+  .detail .detailActions {
+    justify-content: center;
+  }
+}
+@media (max-width: 359px) {
+  .detail .detailActions {
+    gap: 12px;
+  }
+  .detail .detailActions .btn,
+  .detail .watchStrip {
+    font-size: 13px;
+  }
+  .detail .packPaths a {
+    gap: 2px;
+  }
+}

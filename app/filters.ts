@@ -19,3 +19,14 @@ export const groupFrom = (query: string) =>
   Math.max(0, keys.indexOf(new URLSearchParams(query).get("filter") || "all"));
 export const collectionUrl = (n: number) =>
   n ? "/products/?filter=" + groupKey(n) : "/products/";
+
+export function filterQuery(group: number) {
+  return group ? "?filter=" + groupKey(group) : "";
+}
+
+export function compareUrl(group: number, slug?: string) {
+  const params = new URLSearchParams();
+  if (slug) params.set("left", slug);
+  if (group) params.set("filter", groupKey(group));
+  return "/compare/" + (params.toString() ? "?" + params.toString() : "");
+}

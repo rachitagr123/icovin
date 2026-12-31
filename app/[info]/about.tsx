@@ -6,7 +6,7 @@ import { CompanyRecord } from "./company-record";
 import { Principles } from "./purpose";
 import "./letter.css";
 
-// Illustrated scene for the draft origin story, not an archival photograph.
+// Illustrated kitchen table and concept sachet.
 function KitchenTable() {
   return (
     <div className="tableScene" aria-hidden="true">
@@ -63,21 +63,21 @@ export function About() {
       <section className="brandStory">
         <div className="wrap">
           <div className="narrativeWords">
-            <span className="storyDraft">Our story · Fictional draft</span>
+            <span className="storyDraft">Our story</span>
             <h1>
-              It started <em>over chai.</em>
+              What leaves <em>with you?</em>
             </h1>
             <p>
-              One Sunday, two cousins sat at the kitchen table comparing the
-              reminders on their phones. Both had one for vitamins. Both had
-              silenced it that morning.
+              You finish your chai, pick up your keys and head out. How often
+              does the bottle of vitamins on the kitchen shelf make it into your
+              bag?
             </p>
             <p>
-              “Mine went off on the bus,” one of us said. “What was I supposed
-              to do? The bottle was here.”
+              At Icovin, we think about that moment. It’s why we put each
+              supplement strip in its own sealed sachet.
             </p>
             <a href="#beginning" className="letterLink">
-              How Icovin began <ArrowDown size={18} aria-hidden="true" />
+              Why one sachet <ArrowDown size={18} aria-hidden="true" />
             </a>
           </div>
           <KitchenTable />
@@ -85,23 +85,21 @@ export function About() {
       </section>
       <section className="firstIdea wrap" id="beginning">
         <h2>
-          Our first prototype was <em>a scrap of paper.</em>
+          One strip can <em>travel alone.</em>
         </h2>
         <div>
           <p>
-            We tore a corner off the shopping list, folded it once and slipped
-            it behind a bus pass. For the next week, we took that little
-            rectangle everywhere.
+            We want a supplement to fit into something you already carry. Slip a
+            sachet into the pocket you use for your bus pass and leave the box
+            at home.
           </p>
           <p>
-            It made it to the office, to a wedding and, almost, through the
-            wash. By Saturday we had our first design rule. A supplement should
-            fit in something you already carry.
+            The next part matters just as much. An oral film dissolves on your
+            tongue, so you don’t have to find a glass of water.
           </p>
           <p>
-            That’s how we came to oral films. A strip could fit inside its own
-            sealed sachet and dissolve on the tongue, even on a bus with no
-            water to hand.
+            And when you want to know what’s in that little strip, you should be
+            able to read the names on the box and understand them.
           </p>
           <a className="letterLink" href="#designs">
             See how the idea took shape{" "}
@@ -116,14 +114,21 @@ export function About() {
             One idea, <em>five strips.</em>
           </h2>
           <p>
-            Back at that table, the questions got more specific. Could we put
-            vitamin B12 in a strip? What would it take to make one with iron?
+            Look at Twelvz and Wingz side by side. Both boxes list vitamin B12.
+            Twelvz names its form, methylcobalamin. Wingz lists B12 alongside
+            iron, vitamin C and L-methylfolate.
           </p>
           <p>
-            Today, Icovin is an Indian nutrition company with five formulas.
-            Each one still has to pass that first test. Can you take it with you
-            as easily as a bus pass?
+            We’re an Indian nutrition company with five formulas. We want you to
+            be able to tell them apart as easily as you can carry them.
           </p>
+          <a
+            className="letterLink"
+            href="/compare/?left=twelvz&right=wingz#ingredients"
+          >
+            Compare Twelvz and Wingz{" "}
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
         </div>
         <nav aria-label="Explore our five formulas">
           {products.map((p) => (

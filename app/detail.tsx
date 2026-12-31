@@ -1,16 +1,16 @@
-import { CollectionBack } from "./collection-back";
+import "./choice.css";
+import "./product-detail.css";
+import { CollectionBack, NextProduct } from "./collection-back";
 import { StripArt } from "./strip-art";
-import { products, type Product } from "./data";
+import { type Product } from "./data";
 import { Panel, Instructions } from "./shared";
 import { Pack, palette } from "./objects";
 import { Seal, StudioLight } from "./identity";
-import { Ingredients } from "./ingredients";
+import { Ingredients, ProductStepper } from "./ingredients";
 import { Inspect } from "./inspect";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, Play } from "lucide-react";
 
 export function Detail({ p }: { p: Product }) {
-  const next = products[(products.indexOf(p) + 1) % products.length];
-
   return (
     <article
       style={palette(p)}
@@ -19,19 +19,16 @@ export function Detail({ p }: { p: Product }) {
     >
       <div className="productTop">
         <StudioLight />
-        <div className="copy">
-          <CollectionBack />
+        <div className="copy productTitle">
+          <nav className="productBrowse" aria-label="Browse strips">
+            <CollectionBack />
+            <ProductStepper slug={p.slug} />
+          </nav>
           <h1>{p.name}</h1>
           <p className="goal">
-            <Seal slug={p.slug} /> {p.goal}
+            <Seal slug={p.slug} />{" "}
+            {p.slug === "visionz" ? "Eye care · Screen comfort" : p.goal}
           </p>
-          <p>{p.description}</p>
-          <div className="detailActions">
-            <a href="#inside" className="btn">
-              See ingredients <ArrowDown size={20} />
-            </a>
-            <Inspect p={p} />
-          </div>
         </div>
         <div className="rig">
           <div className="swing">
@@ -44,10 +41,41 @@ export function Detail({ p }: { p: Product }) {
               </div>
             </div>
           </div>
+          <Inspect p={p} />
         </div>
-        <small>
-          {p.strips ? `${p.strips} sachets · ` : ""}1 strip per sachet
-        </small>
+        <div className="copy productSummary">
+          <p>
+            {p.description}
+            {p.slug !== "twelvz" && (
+              <span className="frontNote">
+                {p.slug === "snooz" && "Melatonin · 5 mg on the box front"}
+                {p.slug === "visionz" && "Orange flavour"}
+                {p.slug === "wingz" &&
+                  "Intended age group awaiting confirmation."}
+                {p.slug === "sparkz" &&
+                  "Caffeine amount and box count unconfirmed."}
+              </span>
+            )}
+          </p>
+          <div className="packPaths">
+            <span>
+              {p.strips
+                ? p.strips + " single-strip sachets"
+                : "1 strip per sachet"}
+            </span>
+            <a href="#label">
+              Label details <ArrowDown size={15} aria-hidden="true" />
+            </a>
+          </div>
+          <div className="detailActions">
+            <a href="#inside" className="btn">
+              See ingredients <ArrowDown size={18} aria-hidden="true" />
+            </a>
+            <a className="watchStrip" href={"/experience/?product=" + p.slug}>
+              <Play size={16} aria-hidden="true" /> Watch it open
+            </a>
+          </div>
+        </div>
       </div>
       <Ingredients p={p} />
       <Instructions slug={p.slug} />
@@ -55,29 +83,13 @@ export function Detail({ p }: { p: Product }) {
         <div className="heading">
           <h2>Label details</h2>
           <p>
-            This preview is incomplete. Check the approved product label before
-            use.
+            These details come from the front of the {p.name} box. Check the
+            full, approved label before use.
           </p>
         </div>
         <Panel p={p} />
       </section>
-      <a
-        href={"/products/" + next.slug + "/"}
-        className="nextProduct"
-        style={palette(next)}
-      >
-        <span>Next in the collection</span>
-        <em>
-          {next.name} <ArrowUpRight />
-        </em>
-        <img
-          loading="lazy"
-          src={"/images/thumbnails/" + next.slug + ".webp"}
-          alt=""
-          width="400"
-          height="500"
-        />
-      </a>
+      <NextProduct slug={p.slug} />
     </article>
   );
 }

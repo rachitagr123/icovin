@@ -1,0 +1,52 @@
+.topicLinks {
+  display: grid;
+  gap: 0.15em;
+  margin-top: 2em;
+  width: fit-content;
+}
+.topicLinks a {
+  display: flex;
+  align-items: center;
+  gap: 1.3em;
+  justify-content: space-between;
+  min-height: 44px;
+  border-bottom: 1px solid #efd6b64a;
+}
+.topicLinks a:hover,
+.recoverLinks :not(.btn):hover {
+  color: var(--gold);
+}
+.questions .helpTopic h2 {
+  font: 500 clamp(13px, 1vw, 17px)/1.35 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--gold);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1.2em;
+}
+.helpTopic + .helpTopic {
+  margin-top: 3.3em;
+}
+.helpTopic,
+.helpTopic details {
+  scroll-margin-top: 2rem;
+}
+.recoverLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6em 1.5em;
+}
+.recoverLinks > :not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+@media (max-width: 760px) {
+  .topicLinks {
+    width: 100%;
+    margin-top: 1em;
+  }
+}

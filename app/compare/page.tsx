@@ -8,7 +8,6 @@ export const metadata = pageMeta(
 export default function Page() {
   return (
     <section className="comparison">
-      <h1 className="sr-only">Compare Icovin strips</h1>
       <Comparison />
     </section>
   );

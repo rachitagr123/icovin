@@ -14,6 +14,7 @@ export function Opening() {
   return (
     <section
       className="opening"
+      id="opening"
       data-index={index}
       data-slug={p.slug}
       style={palette(p)}
@@ -68,7 +69,7 @@ export function Opening() {
               Unwrap the strip <ArrowDown size={19} />
             </a>
             <a href="#products" className="textlink shopLink">
-              Explore collection <ArrowUpRight size={17} />
+              Skip to collection <ArrowUpRight size={17} />
             </a>
           </div>
         </div>

@@ -54,7 +54,7 @@ export function Panel({ p }: { p: Product }) {
       )}
       <ProductRecords product={p.slug} />
       <a className="compareShortcut" href={"/contact/?product=" + p.slug}>
-        Ask about {p.name} ↗
+        Draft a question about {p.name} ↗
       </a>
     </div>
   );

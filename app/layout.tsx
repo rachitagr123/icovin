@@ -1,5 +1,6 @@
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
+import { ArrowUp } from "lucide-react";
 import { Wordmark, Motif } from "./objects";
 import "@fontsource-variable/instrument-sans";
 import "./style.css";
@@ -112,18 +113,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Motif />
           </div>
           <div className="footRow">
-            <Wordmark />
+            <div className="footBrand">
+              <Wordmark />
+              <p>
+                Supplement strips that dissolve on your tongue, without water.
+              </p>
+            </div>
             <nav aria-label="Footer">
               <SiteLinks footer />
-              <a href="/privacy/">Privacy</a>
-              <a href="/terms/">Terms</a>
             </nav>
-            <a href="#content" className="totop">
-              Back to top ↑
-            </a>
           </div>
           <div className="fineprint">
             <span>Icovin · Product preview · Illustrative sachets</span>
+            <a href="#content" className="totop">
+              Back to top <ArrowUp size={16} aria-hidden="true" />
+            </a>
           </div>
         </footer>
         <Motion />

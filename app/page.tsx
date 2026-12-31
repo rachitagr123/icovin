@@ -2,6 +2,7 @@ import { pageMeta } from "./site";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { ingredientKey, products } from "./data";
 import { questions } from "./questions";
+import { FormulaPicker } from "./formula-picker";
 import { Studio } from "./studio";
 import "./company.css";
 
@@ -22,34 +23,7 @@ function FormulaGuide() {
       id="formulas"
       aria-labelledby="formulaTitle"
     >
-      <div className="formulaHeading">
-        <h2 id="formulaTitle">
-          Inside <em>our strips.</em>
-        </h2>
-        <a className="studioLink" href="/compare/">
-          Compare strips <ArrowUpRight aria-hidden="true" />
-        </a>
-      </div>
-      <div className="formulaShelf">
-        {range.map(({ slug, name, goal }) => (
-          <a key={slug} href={"/products/" + slug + "/"}>
-            <div className="boxPortrait">
-              <img
-                alt=""
-                width="388"
-                height="485"
-                src={"/images/thumbnails/" + slug + ".webp"}
-                loading="lazy"
-              />
-            </div>
-            <div>
-              <h3>{name}</h3>
-              <span>{goal}</span>
-            </div>
-            <ArrowUpRight size={22} aria-hidden="true" />
-          </a>
-        ))}
-      </div>
+      <FormulaPicker />
       <div className="formulaQuestions">
         <details>
           <summary>

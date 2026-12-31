@@ -1,22 +1,42 @@
 "use client";
 import { ArrowUpRight } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { products } from "./data";
+import { useStrip } from "./strip-route";
 export function Enquire({ footer = false }: { footer?: boolean }) {
-  const path = usePathname();
-  const product = products.find(
-    (p) =>
-      path === "/products/" + p.slug + "/" || path === "/products/" + p.slug,
-  );
-  const href = product ? "/contact/?product=" + product.slug : "/contact/";
-  return footer ? (
-    <a href={href}>
-      Get in <em>touch</em>
-      <ArrowUpRight strokeWidth={1.15} />
-    </a>
-  ) : (
-    <a className="outlineBtn" href={href}>
-      Enquire <ArrowUpRight size={17} />
+  const path = usePathname(),
+    strip = useStrip();
+  if (!footer)
+    return (
+      <a
+        className="outlineBtn"
+        href="/faq/"
+        aria-current={path === "/faq/" ? "page" : undefined}
+      >
+        Help <ArrowUpRight size={17} aria-hidden="true" />
+      </a>
+    );
+  const pack = path.startsWith("/products/") && strip;
+  const compare = path === "/products/" && !pack;
+  return (
+    <a
+      href={
+        pack
+          ? "/compare/?left=" + strip.slug + "#ingredients"
+          : compare
+            ? "/compare/"
+            : "/products/"
+      }
+    >
+      {pack || compare ? (
+        <>
+          Compare <em>strips</em>
+        </>
+      ) : (
+        <>
+          Explore <em>our strips</em>
+        </>
+      )}
+      <ArrowUpRight aria-hidden="true" strokeWidth={1.15} />
     </a>
   );
 }
