@@ -7,6 +7,9 @@ import { products } from "../data";
 import { finishes } from "../finishes";
 import { palette, FoilFinish } from "../objects";
 import { useArtworkChange } from "../art-transition";
+import { AddToCart } from "../shop/add-to-cart";
+import { useCatalog } from "../shop/catalog";
+import { rupees } from "../shop/money";
 
 import {
   goals,
@@ -21,6 +24,7 @@ import {
 export function CollectionGallery() {
   const [group, choose] = useState(0);
   const changeArtwork = useArtworkChange();
+  const { bySlug, ready } = useCatalog();
   useEffect(() => {
     const read = () => choose(groupFrom(location.search));
     read();
@@ -76,8 +80,8 @@ export function CollectionGallery() {
       </div>
       <div className="panoramaScenes" data-count={shown.length}>
         {shown.map((p) => (
+          <div key={p.slug} className="sceneBuy" style={palette(p)}>
           <a
-            key={p.slug}
             className="sceneLink"
             href={"/products/" + p.slug + "/" + filterQuery(group)}
             style={palette(p)}
@@ -126,6 +130,11 @@ export function CollectionGallery() {
             </span>
             <ArrowUpRight aria-hidden="true" />
           </a>
+          {ready && bySlug(p.slug) && (
+            <small>{rupees(bySlug(p.slug)!.price_paise)}</small>
+          )}
+          <AddToCart slug={p.slug} compact />
+          </div>
         ))}
       </div>
       <div className="panoramaNote">

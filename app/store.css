@@ -1,0 +1,966 @@
+/* Header actions */
+.storeActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 8px;
+}
+.storeIcon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  position: relative;
+}
+.storeIcon b {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 99px;
+  background: #45121f;
+  color: #faf7f0;
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+}
+.adminPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: #1f2933;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* The account and cart buttons leave no room for a dead-centred nav. */
+@media (min-width: 761px) and (max-width: 1500px) {
+  body .masthead .desktop {
+    position: static;
+    transform: none;
+    margin: 0 0 0 auto;
+    gap: clamp(12px, 1.5vw, 26px) !important;
+  }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  body .masthead > .outlineBtn {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  body .masthead > .outlineBtn {
+    display: none;
+  }
+  .storeActions {
+    gap: 2px;
+    margin-left: 4px;
+  }
+  .storeIcon {
+    padding: 0 8px;
+  }
+  .adminPill {
+    padding: 0 10px;
+    gap: 6px;
+  }
+}
+@media (max-width: 1150px) {
+  .storeIcon span,
+  .adminPill .wideOnly {
+    display: none;
+  }
+}
+
+/* Shared controls */
+.storeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid #45121f;
+  border-radius: 999px;
+  background: #45121f;
+  color: #faf7f0;
+  font: 520 16px/1.2 var(--sans);
+  cursor: pointer;
+  transition: opacity 0.2s, background 0.2s;
+}
+.storeBtn:hover {
+  background: #611c2d;
+}
+.storeBtn.ghost {
+  background: transparent;
+  color: #45121f;
+  border-color: #cbb9ad;
+}
+.storeBtn.ghost:hover {
+  background: #45121f0d;
+}
+.storeBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 999px;
+  font: 16px/1 var(--sans);
+}
+.qty button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.qty button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.qty span {
+  min-width: 28px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Product page buy box */
+.buyBox {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  margin: 0 0 20px;
+}
+.buyPrice {
+  font: 400 clamp(30px, 2.6vw, 44px) / 1 var(--serif);
+}
+.buyRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.buyRow .qty {
+  min-height: 48px;
+}
+.buyRow .btn,
+.detailActions .outlineBtn {
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+.buyRow .btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.productTop .copy p:not(.goal) {
+  margin-bottom: 1.1em;
+}
+.addCart.compact {
+  border: 0;
+  background: #45121f;
+  color: #faf7f0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  margin-top: 8px;
+}
+.addCart:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Store pages */
+.storePage {
+  width: min(760px, calc(100% - 2 * var(--edge)));
+  margin: 0 auto;
+  padding: calc(var(--nav) * 0.5) 0 80px;
+  color: var(--ink);
+}
+.storePage.wide {
+  width: min(1040px, calc(100% - 2 * var(--edge)));
+}
+.storePage.authPage {
+  width: min(460px, calc(100% - 2 * var(--edge)));
+}
+body:has(.storePage) {
+  background: #faf7f0;
+  color: var(--ink);
+}
+body:has(.storePage) .masthead {
+  color: var(--ink);
+}
+.pageHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 28px;
+}
+.storePage h1 {
+  font-size: clamp(40px, 5vw, 64px);
+}
+.storePage h2 {
+  font-size: 28px;
+}
+.card {
+  background: #fff;
+  border: 1px solid #eadfd3;
+  border-radius: 20px;
+  padding: 24px;
+}
+.storePage > .card + .card {
+  margin-top: 16px;
+}
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.quietLink {
+  color: #45121f;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 15px;
+}
+.note {
+  color: #6b5b52;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.storeError {
+  color: #a3182c;
+}
+.emptyCard {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 40px 24px;
+}
+
+/* Forms */
+.storePage form {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.storePage label,
+.adminApp label,
+.adminLogin label {
+  margin: 0;
+}
+.storePage label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.storePage input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid #d5c8ba;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: 16px var(--sans);
+}
+.storeTwo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.shortField {
+  max-width: 220px;
+}
+.formCard h2 {
+  margin-bottom: 4px;
+}
+.authPage .formCard {
+  display: grid;
+  gap: 18px;
+}
+
+/* Cart lines and summary */
+.splitLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.lineList,
+.orderList,
+.miniLines,
+.drawerBody {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.lineCard {
+  display: flex;
+  gap: 16px;
+}
+.lineCard.card {
+  padding: 18px;
+}
+.thumb {
+  flex: none;
+  display: block;
+  width: 64px;
+  height: 80px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f1e9df;
+}
+.thumb.large {
+  width: 96px;
+  height: 120px;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lineInfo {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+.lineInfo > span {
+  color: #6b5b52;
+  font-size: 14px;
+}
+.lineTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 18px;
+}
+.lineActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+.removeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  color: #6b5b52;
+  font-size: 14px;
+  cursor: pointer;
+}
+.removeBtn:hover {
+  color: #a3182c;
+}
+.summaryCard {
+  display: grid;
+  gap: 16px;
+  position: sticky;
+  top: 16px;
+  text-align: left;
+}
+.summaryCard .quietLink {
+  justify-self: center;
+}
+.sumRows {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.sumRows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.sumRows dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.sumTotal {
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid #eadfd3;
+  font-size: 20px;
+  font-weight: 600;
+}
+.miniLines li {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+.miniLines .thumb {
+  width: 44px;
+  height: 56px;
+}
+.card > .miniLines {
+  margin: 16px 0 20px;
+}
+.payInactive {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px dashed #cbbfb3;
+  border-radius: 16px;
+  font-size: 14px;
+}
+
+/* Cart drawer */
+.cartScrim {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: flex-end;
+  background: #20060b80;
+}
+.cartDrawer {
+  display: flex;
+  flex-direction: column;
+  width: min(440px, 100%);
+  height: 100%;
+  background: #faf7f0;
+  color: #2b0b12;
+  font: 16px/1.4 var(--sans);
+}
+.drawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid #eadfd3;
+}
+.drawerHead h2 {
+  font-size: 32px;
+}
+.drawerHead span {
+  color: #6b5b52;
+  font-size: 14px;
+}
+.iconBtn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ddd0c3;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.drawerBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 22px;
+}
+.drawerBody .lineCard {
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #eadfd3;
+  border-radius: 16px;
+}
+.drawerFoot {
+  display: grid;
+  gap: 10px;
+  padding: 18px 22px 22px;
+  background: #fff;
+  border-top: 1px solid #eadfd3;
+}
+.drawerFoot .sumRows {
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.drawerEmpty {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 60px 22px;
+  text-align: center;
+}
+
+/* Account and orders */
+.accountLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: 24px;
+  align-items: start;
+}
+.profileCard {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.profileCard p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.profileCard svg {
+  flex: none;
+}
+.profileCard .storeBtn {
+  margin-top: 10px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #45121f;
+  color: #faf7f0;
+  font: 32px/1 var(--serif);
+}
+.orderRow {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #eadfd3;
+  border-radius: 16px;
+}
+.orderRow:hover {
+  border-color: #45121f;
+}
+.orderInfo,
+.orderEnd {
+  display: grid;
+  gap: 4px;
+  align-content: center;
+}
+.orderInfo {
+  flex: 1;
+  min-width: 0;
+}
+.orderInfo span {
+  color: #6b5b52;
+  font-size: 14px;
+}
+.orderEnd {
+  justify-items: end;
+}
+.statusPill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #fbeed7;
+  color: #7a4b00;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.statusPill.shipped {
+  background: #e3ecfb;
+  color: #1d4591;
+}
+.statusPill.delivered {
+  background: #e0f1e4;
+  color: #1c6434;
+}
+.statusPill.cancelled {
+  background: #f6e1e3;
+  color: #8d1d2c;
+}
+.track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.track li {
+  border: 1px solid #d9cfc3;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 14px;
+}
+.track .done {
+  background: #45121f;
+  color: #faf7f0;
+  border-color: #45121f;
+}
+
+/* Admin portal: deliberately unlike the customer pages */
+body:has(.adminApp, .adminLogin) .masthead,
+body:has(.adminApp, .adminLogin) footer,
+body:has(.adminApp, .adminLogin) .skip {
+  display: none;
+}
+.adminLogin {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #151b22;
+  color: #1f2933;
+  font: 15px/1.5 var(--sans);
+}
+.adminLoginCard {
+  display: grid;
+  gap: 16px;
+  width: min(400px, 100%);
+  padding: 32px;
+  border-radius: 16px;
+  background: #fff;
+}
+.adminLoginCard h1 {
+  font: 700 26px/1.2 var(--sans);
+  letter-spacing: -0.02em;
+}
+.adminLoginCard form,
+.adminLoginCard label {
+  display: grid;
+  gap: 14px;
+}
+.adminLoginCard label {
+  gap: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.passwordField {
+  display: flex;
+  gap: 8px;
+}
+.adminLogin input,
+.adminApp input,
+.adminApp select {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #c5ced6;
+  border-radius: 8px;
+  background: #fff;
+  color: #1f2933;
+  font: 15px var(--sans);
+}
+.adminLogin input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+.adminSubmit,
+.adminApp button.primary {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid #1f2933;
+  border-radius: 8px;
+  background: #1f2933;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.passwordField button,
+.adminApp button {
+  padding: 8px 12px;
+  border: 1px solid #c5ced6;
+  border-radius: 8px;
+  background: #fff;
+  color: #1f2933;
+  cursor: pointer;
+}
+.adminSubmit:disabled,
+.adminApp button:disabled {
+  opacity: 0.55;
+}
+.adminBack {
+  justify-self: center;
+  color: #5c6b76;
+  font-size: 14px;
+  text-decoration: underline;
+}
+.adminApp {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  background: #f4f5f7;
+  color: #1f2933;
+  font: 15px/1.45 var(--sans);
+}
+.adminApp aside {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px 12px;
+  background: #151b22;
+  color: #d7dde3;
+}
+.adminBrand {
+  padding: 0 10px;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+}
+.adminBrand em {
+  margin-left: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #e0a84e;
+  color: #151b22;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.adminApp nav,
+.adminUser {
+  display: grid;
+  gap: 4px;
+}
+.adminApp nav a,
+.adminUser a,
+.adminApp .adminUser button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #c3ccd4;
+  text-align: left;
+}
+.adminApp nav a:hover,
+.adminUser a:hover,
+.adminApp .adminUser button:hover {
+  background: #ffffff12;
+  color: #fff;
+}
+.adminApp nav a[aria-current="page"] {
+  background: #ffffff1f;
+  color: #fff;
+  font-weight: 600;
+}
+.adminUser {
+  margin-top: auto;
+}
+.adminUser > span {
+  padding: 0 10px 6px;
+  color: #8b98a5;
+  font-size: 13px;
+}
+.adminMain {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  padding: 28px;
+}
+.adminHeading h1 {
+  font: 700 28px/1.2 var(--sans);
+  letter-spacing: -0.02em;
+}
+.adminHeading p {
+  color: #5c6b76;
+}
+.adminCard,
+.adminStats div {
+  background: #fff;
+  border: 1px solid #e2e6ea;
+  border-radius: 12px;
+  padding: 18px;
+}
+.adminApp h2 {
+  font: 600 18px/1.3 var(--sans);
+  letter-spacing: 0;
+}
+.adminApp h3 {
+  font: 600 13px/1.3 var(--sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #5c6b76;
+  margin-bottom: 6px;
+}
+.adminStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.adminStats span {
+  display: block;
+  color: #5c6b76;
+  font-size: 13px;
+}
+.adminStats b {
+  font-size: 24px;
+}
+.tableWrap {
+  overflow-x: auto;
+}
+.adminApp table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.adminApp th {
+  color: #5c6b76;
+  font-size: 13px;
+  font-weight: 600;
+}
+.adminApp th,
+.adminApp td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid #e6eaee;
+  font-size: 14px;
+}
+.adminApp tbody tr:last-child td {
+  border-bottom: 0;
+}
+.adminApp td input:not([type="checkbox"]) {
+  width: 100%;
+  min-width: 90px;
+}
+.adminApp input[type="checkbox"] {
+  width: 18px;
+  min-height: 18px;
+}
+.rowActions {
+  display: flex;
+  gap: 8px;
+}
+.orderDetail td {
+  background: #f8f9fa;
+}
+.orderDetail td > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 56px;
+  padding: 8px;
+}
+.adminForm {
+  display: grid;
+  gap: 14px;
+}
+.adminForm.narrow {
+  max-width: 420px;
+}
+.adminForm label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.adminForm button {
+  justify-self: start;
+}
+.adminFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.adminOk {
+  color: #1c6434;
+}
+
+/* Collection page */
+.panoramaScenes > .sceneBuy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 12px;
+}
+.panoramaScenes > .sceneBuy + .sceneBuy {
+  border-left: 1px solid #57211a21;
+}
+.sceneBuy .sceneLink {
+  width: 100%;
+  flex: 1;
+}
+.sceneBuy > small {
+  font-size: 14px;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .buyBox {
+    justify-items: center;
+  }
+  .buyRow {
+    justify-content: center;
+  }
+}
+@media (max-width: 800px) {
+  .storeIcon span,
+  .adminPill .wideOnly {
+    display: none;
+  }
+  .splitLayout,
+  .accountLayout,
+  .adminApp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .adminApp {
+    grid-template-rows: auto 1fr;
+  }
+  .summaryCard {
+    position: static;
+  }
+  .adminApp aside {
+    position: static;
+    height: auto;
+    gap: 12px;
+  }
+  .adminApp nav,
+  .adminUser {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 0;
+  }
+  .adminUser > span {
+    display: none;
+  }
+  .adminMain {
+    padding: 18px;
+  }
+  .adminStats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .storeTwo,
+  .adminFields {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 18px;
+  }
+  .thumb.large {
+    width: 72px;
+    height: 90px;
+  }
+}

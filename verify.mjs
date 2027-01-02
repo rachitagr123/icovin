@@ -12,7 +12,23 @@ const pages = files.filter(
       !path.startsWith("_") &&
       !path.startsWith("404/")),
 );
-assert.equal(pages.length, 18, "Expected all 17 content pages and a 404");
+assert.equal(pages.length, 32, "Expected all content and store pages plus a 404");
+const privatePages = new Set([
+  "login/index.html",
+  "signup/index.html",
+  "cart/index.html",
+  "checkout/index.html",
+  "account/index.html",
+  "orders/index.html",
+  "orders/view/index.html",
+  "products/item/index.html",
+  "admin/index.html",
+  "admin/login/index.html",
+  "admin/orders/index.html",
+  "admin/products/index.html",
+  "admin/accounts/index.html",
+  "admin/settings/index.html",
+]);
 const ledger = readFileSync(new URL("./CONTENT.md", import.meta.url), "utf8");
 let count = 0;
 for (const path of pages) {
@@ -27,8 +43,13 @@ for (const path of pages) {
     path + " missing a unique heading",
   );
   assert(
-    path === "404.html" || !html.includes("noindex"),
-    path + " blocks search engines with noindex",
+    path === "404.html" || privatePages.has(path)
+      ? html.includes("noindex")
+      : !html.includes("noindex"),
+    path +
+      (privatePages.has(path) || path === "404.html"
+        ? " needs noindex"
+        : " blocks search engines with noindex"),
   );
   const canonical = /<link rel="canonical" href="([^"]+)"\s*\/?>/;
   if (path !== "404.html") {

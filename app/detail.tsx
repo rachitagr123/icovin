@@ -9,6 +9,7 @@ import { Seal, StudioLight } from "./identity";
 import { Ingredients, ProductStepper } from "./ingredients";
 import { Inspect } from "./inspect";
 import { ArrowDown, Play } from "lucide-react";
+import { AddToCart } from "./shop/add-to-cart";
 
 export function Detail({ p }: { p: Product }) {
   return (
@@ -67,8 +68,9 @@ export function Detail({ p }: { p: Product }) {
               Label details <ArrowDown size={15} aria-hidden="true" />
             </a>
           </div>
+          <AddToCart slug={p.slug} />
           <div className="detailActions">
-            <a href="#inside" className="btn">
+            <a href="#inside" className="outlineBtn">
               See ingredients <ArrowDown size={18} aria-hidden="true" />
             </a>
             <a className="watchStrip" href={"/experience/?product=" + p.slug}>

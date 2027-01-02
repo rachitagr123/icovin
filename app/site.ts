@@ -3,6 +3,14 @@ export const site = (process.env.SITE_URL || "https://icovin.in").replace(
   "",
 );
 
+export function privateMeta(path: string, title: string) {
+  return {
+    title,
+    robots: { index: false, follow: false },
+    alternates: { canonical: site + path },
+  };
+}
+
 export function pageMeta(
   path: string,
   title: string,

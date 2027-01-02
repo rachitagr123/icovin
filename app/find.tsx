@@ -91,6 +91,8 @@ const pages: Result[] = [
     href: "/#formulas",
     keywords: "goals need chooser choose selection",
   },
+  { name: "Cart", note: "Review items before checkout", href: "/cart/", keywords: "bag basket buy" },
+  { name: "Sign in", note: "Account, checkout and orders", href: "/login/", keywords: "login account" },
   { name: "Privacy", note: "Draft policy", href: "/privacy/" },
   { name: "Terms", note: "Draft policy", href: "/terms/" },
   { name: "Questions and answers", note: "FAQ", href: "/faq/" },

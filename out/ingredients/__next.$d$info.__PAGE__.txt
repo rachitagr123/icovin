@@ -1,59 +1,63 @@
 1:"$Sreact.fragment"
-2:"/_next/static/chunks/03er68tdagnoq.js"
-3:"/_next/static/chunks/2p2l8q5z2lcxy.js"
-4:I[30055,["$2","$3"],"SiteLinks"]
-5:I[56916,["$2","$3"],"Find"]
-6:I[29664,["$2","$3"],"Enquire"]
-7:I[28896,["$2","$3"],"MenuButton"]
-8:I[39756,["$2","$3"],"default"]
-9:I[37457,["$2","$3"],"default"]
-a:"/_next/static/chunks/2v8pa-xurim_4.js"
-b:I[36768,["$2","$3","$a"],"default"]
-c:"/_next/static/chunks/2voiamp2mlpnr.js"
-d:I[5014,["$2","$3","$c"],"default"]
-e:I[56190,["$2","$3"],"Motion"]
-15:I[26352,["$2","$3","$c"],"IngredientGuide"]
-19:"ViewportBoundary"
-1a:I[97367,["$2","$3"],"$19"]
-1b:"MetadataBoundary"
-1c:I[97367,["$2","$3"],"$1b"]
-1d:"$Sreact.suspense"
-:HL["/_next/static/chunks/132axnokulsny.css","style"]
+2:"/_next/static/chunks/3otr2187mkxpl.js"
+3:"/_next/static/chunks/0hubv31bm3n_6.js"
+4:"/_next/static/chunks/1fvmnkkt_e9xa.js"
+5:"/_next/static/chunks/457b5uze2u9wa.js"
+6:I[40416,["$2","$3","$4","$5"],"StoreProvider"]
+7:I[30055,["$2","$3","$4","$5"],"SiteLinks"]
+8:I[56916,["$2","$3","$4","$5"],"Find"]
+9:I[18426,["$2","$3","$4","$5"],"StoreActions"]
+a:I[29664,["$2","$3","$4","$5"],"Enquire"]
+b:I[28896,["$2","$3","$4","$5"],"MenuButton"]
+c:I[39756,["$2","$3","$4","$5"],"default"]
+d:I[37457,["$2","$3","$4","$5"],"default"]
+e:"/_next/static/chunks/2v8pa-xurim_4.js"
+f:I[36768,["$2","$3","$4","$5","$e"],"default"]
+10:"/_next/static/chunks/3ejzv8lylyrdd.js"
+11:I[5014,["$2","$3","$4","$5","$10"],"default"]
+12:I[56190,["$2","$3","$4","$5"],"Motion"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2","$3","$4","$5"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2","$3","$4","$5"],"$1d"]
+1f:"$Sreact.suspense"
+:HL["/_next/static/chunks/1yn96w5hagg0d.css","style"]
 :HL["/images/studio/icovin.webp","image"]
 :HL["/_next/static/chunks/2g9k0v3bpqgb5.css","style"]
+14:X
+17:X
+17:C
+18:[["children",{"s":"__PAGE__","h":160,"d":{"r":"$L19","p":"$@1a","v":null,"s":"$14"}}]]
+15:[["children",{"s":{"n":"info","t":"d","k":"ingredients","s":["account","admin","cart","checkout","compare","experience","login","orders","products","science","shop","signup"]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$Lc",null,{"parallelRouterKey":"children","template":["$","$Ld",null,{}]}]]}],"p":"$@16","v":"$17","s":"$14"},"c":"$Q18"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1yn96w5hagg0d.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3otr2187mkxpl.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/0hubv31bm3n_6.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/1fvmnkkt_e9xa.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/457b5uze2u9wa.js","async":true}]],["$","html",null,{"lang":"en-IN","children":[["$","head",null,{"children":["$","style",null,{"children":"@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}"}]}],["$","body",null,{"children":["$","$L6",null,{"children":[["$","a",null,{"href":"#content","className":"skip","children":"Skip to content"}],["$","header",null,{"className":"masthead","children":[["$","a",null,{"className":"wordmark","href":"/","aria-label":"Icovin home","children":["$","img",null,{"src":"/images/studio/icovin.webp","width":480,"height":212,"alt":"Icovin Premium Healthcare"}]}],["$","nav",null,{"className":"desktop","aria-label":"Main","children":["$","$L7",null,{}]}],["$","$L8",null,{}],["$","$L9",null,{}],["$","$La",null,{}],["$","$Lb",null,{"children":["$","$L7",null,{"mobile":true}]}]]}],["$","main",null,{"id":"content","children":["$","$Lc",null,{"parallelRouterKey":"children","template":["$","$Ld",null,{}],"notFound":[["$","$Lf",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2g9k0v3bpqgb5.css","precedence":"next"}]]]}]}],["$","footer",null,{"children":[["$","div",null,{"className":"satin","children":["$","img",null,{"src":"/images/satin.webp","alt":"","loading":"lazy"}]}],["$","div",null,{"className":"invitation","children":[["$","svg",null,{"className":"loop","viewBox":"0 0 1120 286","preserveAspectRatio":"none","aria-hidden":"true","children":[["$","path","0",{"d":"M-40 100 C235 440 630 164 555 98 C474 27 373 381 1160 23","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","1",{"d":"M-40 106 C235 426 630 160 555 98 C474 32 373 366 1160 29","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","2",{"d":"M-40 112 C235 412 630 156 555 98 C474 37 373 351 1160 35","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","3",{"d":"M-40 118 C235 398 630 152 555 98 C474 42 373 336 1160 41","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","4",{"d":"M-40 124 C235 384 630 148 555 98 C474 47 373 321 1160 47","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","5",{"d":"M-40 130 C235 370 630 144 555 98 C474 52 373 306 1160 53","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","6",{"d":"M-40 136 C235 356 630 140 555 98 C474 57 373 291 1160 59","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","7",{"d":"M-40 142 C235 342 630 136 555 98 C474 62 373 276 1160 65","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","8",{"d":"M-40 148 C235 328 630 132 555 98 C474 67 373 261 1160 71","stroke":"currentColor","strokeWidth":".9","fill":"none"}]]}],["$","$La",null,{"footer":true}]]}],["$","div",null,{"className":"signature","children":["$","svg",null,{"className":"star","width":"38","height":"38","viewBox":"0 0 80 80","fill":"currentColor","aria-hidden":"true","children":[["$","path",null,{"d":"M40 0C37 36 36 37 0 40C36 43 37 44 40 80C43 44 44 43 80 40C44 37 43 36 40 0"}],["$","path",null,{"d":"M20 20L40 38L60 20L42 40L60 60L40 42L20 60L38 40Z"}]]}]}],["$","div",null,{"className":"footRow","children":[["$","div",null,{"className":"footBrand","children":[["$","a",null,{"className":"wordmark","href":"/","aria-label":"Icovin home","children":["$","img",null,{"src":"/images/studio/icovin.webp","width":480,"height":212,"alt":"Icovin Premium Healthcare"}]}],["$","p",null,{"children":"Supplement strips that dissolve on your tongue, without water."}]]}],["$","nav",null,{"aria-label":"Footer","children":["$","$L7",null,{"footer":true}]}]]}],["$","div",null,{"className":"fineprint","children":[["$","span",null,{"children":"Icovin · Product preview · Illustrative sachets"}],["$","a",null,{"href":"#content","className":"totop","children":["Back to top ",["$","$L11",null,{"icon":{"name":"arrow-up","size":24,"node":[["path",{"d":"m5 12 7-7 7 7","key":"hav0vg"}],["path",{"d":"M12 19V5","key":"x0mq9r"}]]},"size":16,"aria-hidden":"true"}]]}]]}]]}],["$","$L12",null,{}]]}]}]]}]]}],"p":"$@13","v":null,"s":"$14"},"c":"$Q15"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Ingredient guide · Icovin"}],"$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30"]}]}],null]}],"$L31"]}],"p":"$@32","v":null,"s":"$14"}},"u":"$@33","b":"_Ep150nqxsbIQQQ-rrZf_"}
+34:I[26352,["$2","$3","$4","$5","$10"],"IngredientGuide"]
+35:I[97367,["$2","$3","$4","$5"],"OutletBoundary"]
+37:I[27201,["$2","$3","$4","$5"],"IconMark"]
 :HL["/_next/static/chunks/24ta26bhs7ltx.css","style"]
-10:X
-13:X
-13:C
-14:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L15",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/24ta26bhs7ltx.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2g9k0v3bpqgb5.css","precedence":"next"}],"$L16"],"$L17"]}],"p":"$@18","v":null,"s":"$10"}}]]
-11:[["children",{"s":{"n":"info","t":"d","k":"ingredients","s":["compare","experience","products","science"]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@12","v":"$13","s":"$10"},"c":"$Q14"}]]
-0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/132axnokulsny.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/03er68tdagnoq.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/2p2l8q5z2lcxy.js","async":true}]],["$","html",null,{"lang":"en-IN","children":[["$","head",null,{"children":["$","style",null,{"children":"@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}"}]}],["$","body",null,{"children":[["$","a",null,{"href":"#content","className":"skip","children":"Skip to content"}],["$","header",null,{"className":"masthead","children":[["$","a",null,{"className":"wordmark","href":"/","aria-label":"Icovin home","children":["$","img",null,{"src":"/images/studio/icovin.webp","width":480,"height":212,"alt":"Icovin Premium Healthcare"}]}],["$","nav",null,{"className":"desktop","aria-label":"Main","children":["$","$L4",null,{}]}],["$","$L5",null,{}],["$","$L6",null,{}],["$","$L7",null,{"children":["$","$L4",null,{"mobile":true}]}]]}],["$","main",null,{"id":"content","children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","$Lb",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2g9k0v3bpqgb5.css","precedence":"next"}]]]}]}],["$","footer",null,{"children":[["$","div",null,{"className":"satin","children":["$","img",null,{"src":"/images/satin.webp","alt":"","loading":"lazy"}]}],["$","div",null,{"className":"invitation","children":[["$","svg",null,{"className":"loop","viewBox":"0 0 1120 286","preserveAspectRatio":"none","aria-hidden":"true","children":[["$","path","0",{"d":"M-40 100 C235 440 630 164 555 98 C474 27 373 381 1160 23","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","1",{"d":"M-40 106 C235 426 630 160 555 98 C474 32 373 366 1160 29","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","2",{"d":"M-40 112 C235 412 630 156 555 98 C474 37 373 351 1160 35","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","3",{"d":"M-40 118 C235 398 630 152 555 98 C474 42 373 336 1160 41","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","4",{"d":"M-40 124 C235 384 630 148 555 98 C474 47 373 321 1160 47","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","5",{"d":"M-40 130 C235 370 630 144 555 98 C474 52 373 306 1160 53","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","6",{"d":"M-40 136 C235 356 630 140 555 98 C474 57 373 291 1160 59","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","7",{"d":"M-40 142 C235 342 630 136 555 98 C474 62 373 276 1160 65","stroke":"currentColor","strokeWidth":".9","fill":"none"}],["$","path","8",{"d":"M-40 148 C235 328 630 132 555 98 C474 67 373 261 1160 71","stroke":"currentColor","strokeWidth":".9","fill":"none"}]]}],["$","$L6",null,{"footer":true}]]}],["$","div",null,{"className":"signature","children":["$","svg",null,{"className":"star","width":"38","height":"38","viewBox":"0 0 80 80","fill":"currentColor","aria-hidden":"true","children":[["$","path",null,{"d":"M40 0C37 36 36 37 0 40C36 43 37 44 40 80C43 44 44 43 80 40C44 37 43 36 40 0"}],["$","path",null,{"d":"M20 20L40 38L60 20L42 40L60 60L40 42L20 60L38 40Z"}]]}]}],["$","div",null,{"className":"footRow","children":[["$","div",null,{"className":"footBrand","children":[["$","a",null,{"className":"wordmark","href":"/","aria-label":"Icovin home","children":["$","img",null,{"src":"/images/studio/icovin.webp","width":480,"height":212,"alt":"Icovin Premium Healthcare"}]}],["$","p",null,{"children":"Supplement strips that dissolve on your tongue, without water."}]]}],["$","nav",null,{"aria-label":"Footer","children":["$","$L4",null,{"footer":true}]}]]}],["$","div",null,{"className":"fineprint","children":[["$","span",null,{"children":"Icovin · Product preview · Illustrative sachets"}],["$","a",null,{"href":"#content","className":"totop","children":["Back to top ",["$","$Ld",null,{"icon":{"name":"arrow-up","size":24,"node":[["path",{"d":"m5 12 7-7 7 7","key":"hav0vg"}],["path",{"d":"M12 19V5","key":"x0mq9r"}]]},"size":16,"aria-hidden":"true"}]]}]]}]]}],["$","$Le",null,{}]]}]]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Ingredient guide · Icovin"}],["$","meta","1",{"name":"description","content":"Look up the ingredients listed on Icovin boxes, see which formulas include them and find independent reading."}],"$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d"]}]}],null]}],"$L2e"]}],"p":"$@2f","v":null,"s":"$10"}},"u":"$@30","b":"YANwUBgTyF1O74xr7T9D-"}
-31:I[97367,["$2","$3"],"OutletBoundary"]
-33:I[27201,["$2","$3"],"IconMark"]
-16:["$","script","script-0",{"src":"/_next/static/chunks/2voiamp2mlpnr.js","async":true}]
-17:["$","$L31",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@32"}]}]
-1e:["$","meta","2",{"name":"robots","content":"index, follow"}]
-1f:["$","link","3",{"rel":"canonical","href":"https://icovin.in/ingredients/"}]
-20:["$","meta","4",{"property":"og:title","content":"Ingredient guide · Icovin"}]
-21:["$","meta","5",{"property":"og:description","content":"Look up the ingredients listed on Icovin boxes, see which formulas include them and find independent reading."}]
-22:["$","meta","6",{"property":"og:url","content":"https://icovin.in/ingredients/"}]
-23:["$","meta","7",{"property":"og:site_name","content":"Icovin"}]
-24:["$","meta","8",{"property":"og:image","content":"https://icovin.in/images/studio/range.jpg"}]
-25:["$","meta","9",{"property":"og:type","content":"website"}]
-26:["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}]
-27:["$","meta","11",{"name":"twitter:title","content":"Ingredient guide · Icovin"}]
-28:["$","meta","12",{"name":"twitter:description","content":"Look up the ingredients listed on Icovin boxes, see which formulas include them and find independent reading."}]
-29:["$","meta","13",{"name":"twitter:image","content":"https://icovin.in/images/studio/range.jpg"}]
-2a:["$","link","14",{"rel":"icon","href":"/images/studio/icovin-mark-32.png","sizes":"32x32","type":"image/png"}]
-2b:["$","link","15",{"rel":"icon","href":"/images/studio/icovin-mark.svg","type":"image/svg+xml","sizes":"any"}]
-2c:["$","link","16",{"rel":"apple-touch-icon","href":"/images/studio/icovin-mark-180.png","sizes":"180x180","type":"image/png"}]
-2d:["$","$L33","17",{}]
-2e:["$","meta",null,{"name":"next-size-adjust","content":""}]
-10:300
-32:null
-30:true
-10:C
-12:"$undefined"
-f:"$undefined"
-2f:"$undefined"
-18:"$undefined"
+19:["$","$1","c",{"children":[["$","$L34",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/24ta26bhs7ltx.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2g9k0v3bpqgb5.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3ejzv8lylyrdd.js","async":true}]],["$","$L35",null,{"children":["$","$1f",null,{"name":"Next.MetadataOutlet","children":"$@36"}]}]]}]
+20:["$","meta","1",{"name":"description","content":"Look up the ingredients listed on Icovin boxes, see which formulas include them and find independent reading."}]
+21:["$","meta","2",{"name":"robots","content":"index, follow"}]
+22:["$","link","3",{"rel":"canonical","href":"https://icovin.in/ingredients/"}]
+23:["$","meta","4",{"property":"og:title","content":"Ingredient guide · Icovin"}]
+24:["$","meta","5",{"property":"og:description","content":"Look up the ingredients listed on Icovin boxes, see which formulas include them and find independent reading."}]
+25:["$","meta","6",{"property":"og:url","content":"https://icovin.in/ingredients/"}]
+26:["$","meta","7",{"property":"og:site_name","content":"Icovin"}]
+27:["$","meta","8",{"property":"og:image","content":"https://icovin.in/images/studio/range.jpg"}]
+28:["$","meta","9",{"property":"og:type","content":"website"}]
+29:["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}]
+2a:["$","meta","11",{"name":"twitter:title","content":"Ingredient guide · Icovin"}]
+2b:["$","meta","12",{"name":"twitter:description","content":"Look up the ingredients listed on Icovin boxes, see which formulas include them and find independent reading."}]
+2c:["$","meta","13",{"name":"twitter:image","content":"https://icovin.in/images/studio/range.jpg"}]
+2d:["$","link","14",{"rel":"icon","href":"/images/studio/icovin-mark-32.png","sizes":"32x32","type":"image/png"}]
+2e:["$","link","15",{"rel":"icon","href":"/images/studio/icovin-mark.svg","type":"image/svg+xml","sizes":"any"}]
+2f:["$","link","16",{"rel":"apple-touch-icon","href":"/images/studio/icovin-mark-180.png","sizes":"180x180","type":"image/png"}]
+30:["$","$L37","17",{}]
+31:["$","meta",null,{"name":"next-size-adjust","content":""}]
+14:300
+36:null
+33:true
+14:C
+16:"$undefined"
+13:"$undefined"
+32:"$undefined"
+1a:"$undefined"

@@ -19,6 +19,9 @@ import { MenuButton } from "./menu";
 import { Motion } from "./motion";
 import { SiteLinks } from "./site-nav";
 import { site } from "./site";
+import { StoreProvider } from "./shop/store";
+import { StoreActions } from "./shop/header";
+import "./store.css";
 import type { Metadata } from "next";
 
 const description =
@@ -71,6 +74,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </style>
       </head>
       <body>
+        <StoreProvider>
         <a href="#content" className="skip">
           Skip to content
         </a>
@@ -80,6 +84,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <SiteLinks />
           </nav>
           <Find />
+          <StoreActions />
           <Enquire />
           <MenuButton>
             <SiteLinks mobile />
@@ -131,6 +136,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </footer>
         <Motion />
+        </StoreProvider>
       </body>
     </html>
   );

@@ -1,0 +1,7 @@
+:HL["/_next/static/chunks/1yn96w5hagg0d.css","style"]
+:HC["/",""]
+:HL["/images/studio/icovin.webp","image"]
+:HL["/_next/static/chunks/2g9k0v3bpqgb5.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"signup","h":96,"c":"$Q2"}]]
+0:{"b":"_Ep150nqxsbIQQQ-rrZf_","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
